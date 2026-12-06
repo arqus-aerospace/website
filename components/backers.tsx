@@ -38,7 +38,7 @@ function Row({ copy = false }: { copy?: boolean }) {
       {BACKERS.map((b) => {
         const img = (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={`${BASE}/assets/backers/${b.src}`} alt={copy ? "" : b.name} style={{ height: b.h }} />
+          <img src={`${BASE}/assets/backers/${b.src}`} alt={copy ? "" : b.name} style={{ "--h": b.h } as React.CSSProperties} />
         );
         return (
           <li key={b.src} className="arq-backers__logo" data-fx={b.fx}>
@@ -60,7 +60,7 @@ function Row({ copy = false }: { copy?: boolean }) {
 export default function Backers({ className = "" }: { className?: string }) {
   return (
     <div className={`arq-backers ${className}`}>
-      <span className="arq-backers__kicker">Backed by</span>
+      <span className="arq-label arq-backers__kicker">Backed by</span>
       {/* the row twice, so the loop never shows a seam */}
       <div className="arq-backers__track">
         <div className="arq-backers__lane">

@@ -4,6 +4,7 @@ import StealthNav from "@/components/stealth-nav";
 import SiteFooter from "@/components/site-footer";
 import JobDescription from "@/components/job-description";
 import { postedRole, postedRoles, roleTitle } from "@/lib/roles/roles";
+import PageMotion from "@/components/page-motion";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -38,6 +39,7 @@ export default async function RolePage({ params }: Params) {
       <StealthNav />
       <JobDescription role={role} />
       <SiteFooter stealth />
+      <PageMotion />
       {/* film grain over the whole page */}
       <div className="arq-grain" aria-hidden="true" />
     </main>
