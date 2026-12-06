@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import "./site.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 const SITE_URL = "https://arqusaerospace.com";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -11,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Arqus Aerospace",
   },
   description:
-    "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
+    "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   authors: [{ name: "Arqus Aerospace" }],
@@ -24,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Arqus Aerospace",
     title: "Arqus Aerospace",
     description:
-      "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
+      "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
     images: [
       {
         url: "/logo/icon.png",
@@ -38,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arqus Aerospace",
     description:
-      "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
+      "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
     images: ["/logo/icon.png"],
   },
   robots: {
@@ -95,7 +110,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${inter.variable} ${instrumentSerif.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
