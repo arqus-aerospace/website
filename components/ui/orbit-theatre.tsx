@@ -60,7 +60,7 @@ export interface OrbitTheatreProps extends React.HTMLAttributes<HTMLDivElement> 
    * year and how many are up into `year` and `count`, for the page to show.
    * A ref, so the page can set it without a render.
    */
-  drive?: React.RefObject<{ zoom: number; shield: number; year?: number; count?: number }>;
+  drive?: React.RefObject<{ zoom: number; shield: number; fleet?: number; year?: number; count?: number }>;
   /** Seconds the camera takes to fly between targets. */
   slewSeconds?: number;
   /** Folder holding the Earth textures. */
@@ -270,20 +270,25 @@ const GRADE = {
 };
 
 /* --- the shield constellation ------------------------------------------- */
-// Our constellation, by family: perigee and apogee altitude (equal for a
-// circle), inclination, and planes spread evenly in node. The ellipses are
-// what make it a shield rather than a ring: they reach from low orbit up past
-// GEO, so nothing on the way up or down is out of sight. Illustrative.
-type Shell = { periKm: number; apoKm: number; inc: number; argp?: number; planes: number; per: number };
-export const SHELLS: Shell[] = [
-  { periKm: 550, apoKm: 550, inc: 53, planes: 24, per: 15 },
-  { periKm: 800, apoKm: 800, inc: 97.6, planes: 12, per: 12 },
-  { periKm: 1000, apoKm: 20000, inc: 30, argp: 0, planes: 8, per: 8 }, // inspection ellipses
-  { periKm: 8000, apoKm: 8000, inc: 60, planes: 8, per: 12 },
-  { periKm: 600, apoKm: 39700, inc: 63.4, argp: 270, planes: 6, per: 6 }, // Molniya-style
-  { periKm: 24000, apoKm: 47500, inc: 63.4, argp: 270, planes: 4, per: 4 }, // Tundra-style
-  { periKm: 35786, apoKm: 35786, inc: 0.1, planes: 1, per: 72 },
-];
+// Our fleet: about fifty sentinels, not a mega-constellation. Ten planes of
+// five, every one a long ellipse from 1,000 km up past GEO, and each plane
+// with its own tilt, its own node and its own apogee direction, so the apogees
+// fall all round the sky and the fleet reaches every regime from LEO to GEO.
+// When something moves, one of them is always close. Illustrative orbits,
+// not flight architecture.
+type Shell = {
+  periKm: number; apoKm: number; inc: number; argp?: number; planes: number; per: number;
+  /** Node of the first plane, in degrees (default 0, planes spread evenly from it). */
+  raan?: number;
+  /** Extra mean-anomaly offset for the whole shell, in degrees. */
+  phase?: number;
+};
+const FLEET_INC = [8, 20, 35];
+const FLEET_ARGP = [0, 72, 144, 216, 288];
+export const SHELLS: Shell[] = Array.from({ length: 10 }, (_, i) => ({
+  periKm: 1000, apoKm: 39500, inc: FLEET_INC[i % 3], argp: FLEET_ARGP[i % 5],
+  raan: i * 36, phase: i * 7.2, planes: 1, per: 5,
+}));
 /** How many lights the shield adds up to. */
 export const SHIELD_SIZE = SHELLS.reduce((n, sh) => n + sh.planes * sh.per, 0);
 
@@ -1516,6 +1521,7 @@ export function OrbitTheatre({
     let zoomS = 0;
     let shieldS = 0;
     let deployT = 0; // the shield's rollout, 0 at its first year, 1 at its last
+    let fleetHeld = false; // the opening fleet view is up, or still playing back
 
     // place everything once, so the first card can read a real altitude
     placeAll();
@@ -1611,7 +1617,7 @@ export function OrbitTheatre({
       const n = Math.sqrt(398600.4418 / Math.pow(a * 6378.137, 3)); // rad/s
       const inc = sh.inc * (Math.PI / 180);
       for (let p = 0; p < sh.planes; p++) {
-        const raan = (p / sh.planes) * TAU;
+        const raan = (p / sh.planes) * TAU + (sh.raan ?? 0) * (Math.PI / 180);
         // ellipses get their perigees turned a little plane to plane, so the
         // family fans out instead of stacking on one line of apsides
         const argp = ((sh.argp ?? 0) + (e > 0.05 ? p * (360 / sh.planes) * 0.35 : 0)) * (Math.PI / 180);
@@ -1619,7 +1625,7 @@ export function OrbitTheatre({
           lights.push({
             a, e, inc, raan, argp, n,
             // phase each plane a little against its neighbour, Walker-style
-            M0: (k / sh.per) * TAU + (p / sh.planes) * (TAU / sh.per) * 0.5,
+            M0: (k / sh.per) * TAU + (p / sh.planes) * (TAU / sh.per) * 0.5 + (sh.phase ?? 0) * (Math.PI / 180),
             order: shellNo * 0.22 + Math.random() * 0.8,
             rank: 0,
             // where in the light bar's cycle this one starts
@@ -1823,12 +1829,12 @@ export function OrbitTheatre({
      * with the terminator in frame, drifting slowly. Sat right of centre so
      * the copy has the left (on a phone, low, under the copy).
      */
-    function overviewPose(out: Pose, dist = narrow() ? 5.6 : 4.3, shift = 1.25, sun: THREE.Vector3 = sunW) {
+    function overviewPose(out: Pose, dist = narrow() ? 5.6 : 4.3, shift = 1.25, sun: THREE.Vector3 = sunW, lift = 0.32) {
       const t = performance.now() / 1000;
       // the opening shot drifts a little; the shield's far view holds still
       const drift = sun === sunW ? 0.12 * Math.sin(t * 0.04) : 0;
       const dir = new THREE.Vector3().copy(sun).applyAxisAngle(Y, -0.95 + drift + camX * 0.18);
-      dir.y += 0.32 + camY * 0.1;
+      dir.y += lift + camY * 0.1;
       dir.normalize();
       out.pos.copy(dir).multiplyScalar(dist);
       const f = tmpA.copy(out.pos).negate().normalize();
@@ -1884,13 +1890,20 @@ export function OrbitTheatre({
       // has played all the way back. The zoom also waits for a flight to land.
       const toward = (v: number, goal: number, secs: number) =>
         reduced ? goal : goal > v ? Math.min(goal, v + dt / secs) : Math.max(goal, v - dt / secs);
-      const zoomGoal = shieldS > 0 ? 1 : D?.zoom ?? 0;
-      const shieldGoal = zoomS >= 1 ? D?.shield ?? 0 : 0;
+      // `fleet` is the opening move: straight out to the far view with the
+      // whole fleet already up, no close-up first and no rollout. It holds the
+      // lights while it plays back, so the fleet fades with the pull-in.
+      const fleetGoal = to === null && at === -1 ? D?.fleet ?? 0 : 0;
+      if (fleetGoal > 0) fleetHeld = true;
+      else if (shieldS === 0) fleetHeld = false;
+      const zoomGoal = fleetHeld ? 0 : shieldS > 0 ? 1 : D?.zoom ?? 0;
+      const shieldGoal = fleetGoal > 0 ? 1 : zoomS >= 1 ? D?.shield ?? 0 : 0;
       if (to === null) zoomS = toward(zoomS, zoomGoal, ZOOM_SECONDS);
       shieldS = toward(shieldS, shieldGoal, SHIELD_SECONDS);
       // the rollout runs once the camera is out, and rewinds fast on leaving
       const rollout = SECONDS_PER_YEAR * (DEPLOY_SHARE.length - 1);
-      if (shieldGoal > 0 && shieldS >= 1) deployT = reduced ? 1 : Math.min(1, deployT + dt / rollout);
+      if (fleetHeld) deployT = 1;
+      else if (shieldGoal > 0 && shieldS >= 1) deployT = reduced ? 1 : Math.min(1, deployT + dt / rollout);
       else if (shieldGoal === 0) deployT = reduced ? 0 : Math.max(0, deployT - dt / 0.6);
       if (D) {
         D.year = DEPLOY_FROM + deployT * (DEPLOY_SHARE.length - 1);
@@ -1934,7 +1947,10 @@ export function OrbitTheatre({
       // light eases over from the real Sun, so nothing jumps.
       if (shieldS > 0) {
         if (!farFrozen) { farSun.copy(sunW); farFrozen = true; }
-        overviewPose(poseFar, narrow() ? 22 : 17, 0.8, farSun);
+        // the opening fleet view sits closer and higher, so the long
+        // ellipses open out and fill the frame; the rollout keeps its far view
+        if (fleetHeld) overviewPose(poseFar, narrow() ? 19 : 13.5, 1.6, farSun, 0.85);
+        else overviewPose(poseFar, narrow() ? 22 : 17, 0.8, farSun);
         const fwdV = new THREE.Vector3(0, 0, -1).applyQuaternion(poseFar.quat);
         const upV = new THREE.Vector3(0, 1, 0).applyQuaternion(poseFar.quat);
         const rightV = new THREE.Vector3(1, 0, 0).applyQuaternion(poseFar.quat);
@@ -1961,7 +1977,8 @@ export function OrbitTheatre({
 
       // Where the page wants us. Start a flight if that is somewhere new.
       const want = Math.max(-1, Math.min(SCENES.length - 1, Math.round(O.stage)));
-      if (want !== (to ?? at)) {
+      // no flight while the far view is up: it plays back first, then we fly
+      if (want !== (to ?? at) && shieldS === 0) {
         if (to !== null) {
           // redirected mid-air: fly on from exactly where the camera is
           from = { kind: "fixed", pos: camera.position.clone(), quat: camera.quaternion.clone() };
