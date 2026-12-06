@@ -84,7 +84,7 @@ export function makeOrbit(set: ElementSet): Orbit {
 }
 
 /** Kepler's equation, M = E − e sin E, by Newton's method. */
-export function eccentricAnomaly(M: number, e: number) {
+function eccentricAnomaly(M: number, e: number) {
   let m = M % TAU;
   if (m < 0) m += TAU;
   let E = e < 0.8 ? m : Math.PI;

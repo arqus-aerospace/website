@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import SiteFrame from "@/components/site/frame";
 
+// The legal notice (Impressum), German and English, on a plain orange page.
 export const metadata: Metadata = {
   title: "Imprint",
 };
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DIRECTORS = "Marnix Meersman, Anton Liegert, Stijn Lafontaine";
 const ODR = "https://ec.europa.eu/consumers/odr/";
 
@@ -19,8 +20,10 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 export default function Imprint() {
   return (
-    <SiteFrame>
-    <main id="content" className="arq-imprint site-sub">
+    <main className="arq-imprint">
+      <a className="arq-imprint__home" href={`${BASE}/`}>
+        ← Arqus
+      </a>
       <h1>Impressum · Imprint</h1>
 
       <div className="arq-imprint__cols">
@@ -101,6 +104,5 @@ export default function Imprint() {
         </div>
       </div>
     </main>
-    </SiteFrame>
   );
 }

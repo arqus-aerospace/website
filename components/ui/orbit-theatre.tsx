@@ -67,17 +67,6 @@ export interface OrbitTheatreProps extends React.HTMLAttributes<HTMLDivElement> 
   textureBase?: string;
   /** Let the pointer swing the camera. */
   interactive?: boolean;
-  /** Canvas width, px, under which the theatre frames for a phone. */
-  narrowBelow?: number;
-  /** Map the rendered frame onto the brand duotone. */
-  duotone?: boolean;
-  /**
-   * Called once, after the first frame drawn with every Earth texture
-   * loaded. Until then the canvases stay transparent, so whatever the page
-   * puts behind the theatre (a poster) shows instead of an unlit sphere.
-   * Never called when WebGL is unavailable.
-   */
-  onReady?: () => void;
 }
 
 /* --- Earth shading -------------------------------------------------------- */
@@ -178,11 +167,6 @@ const GRADE = {
     /** The Sun on screen, in uv, and how much of it is in play (0..1). */
     uSun: { value: new THREE.Vector2(0.5, 0.5) },
     uSunVis: { value: 0 },
-    /** 0 or 1: map the finished frame onto the brand duotone (page, cobalt, orange). */
-    uDuo: { value: 0 },
-    uDuoLow: { value: new THREE.Vector3(0.094, 0.102, 0.149) },
-    uDuoMid: { value: new THREE.Vector3(0.169, 0.247, 0.839) },
-    uDuoHigh: { value: new THREE.Vector3(0.961, 0.604, 0.235) },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -198,10 +182,6 @@ const GRADE = {
     uniform vec2 uTexel;
     uniform vec2 uSun;
     uniform float uSunVis;
-    uniform float uDuo;
-    uniform vec3 uDuoLow;
-    uniform vec3 uDuoMid;
-    uniform vec3 uDuoHigh;
     varying vec2 vUv;
 
     float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -284,15 +264,7 @@ const GRADE = {
 
       // a faint flicker in exposure, a few times a second
       float flicker = 1.0 + 0.025 * sin(uTime * 23.0) * sin(uTime * 7.3);
-      c = clamp(c * flicker, 0.0, 1.0);
-
-      // optional duotone: luminance through page, cobalt and orange
-      if (uDuo > 0.5) {
-        float l = luma(c);
-        vec3 d = l < 0.5 ? mix(uDuoLow, uDuoMid, l * 2.0) : mix(uDuoMid, uDuoHigh, l * 2.0 - 1.0);
-        c = d;
-      }
-      gl_FragColor = vec4(c, 1.0);
+      gl_FragColor = vec4(clamp(c * flicker, 0.0, 1.0), 1.0);
     }
   `,
 };
@@ -493,17 +465,14 @@ export function OrbitTheatre({
   drive,
   slewSeconds = 2.8,
   textureBase = "/assets/earth",
-  narrowBelow = 768,
-  duotone = false,
   interactive = true,
   className = "",
-  onReady,
   ...rest
 }: OrbitTheatreProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const opts = useRef({ warp, stage, drive, slewSeconds, interactive, onReady });
-  opts.current = { warp, stage, drive, slewSeconds, interactive, onReady };
+  const opts = useRef({ warp, stage, drive, slewSeconds, interactive });
+  opts.current = { warp, stage, drive, slewSeconds, interactive };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -529,13 +498,12 @@ export function OrbitTheatre({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     const gl = renderer.domElement;
-    // transparent until the first textured frame, then faded up
-    gl.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:${reduced ? "none" : "opacity 400ms cubic-bezier(0.22,1,0.36,1)"}`;
+    gl.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
     gl.setAttribute("aria-hidden", "true");
     host.appendChild(gl);
 
     const hud = document.createElement("canvas");
-    hud.style.cssText = `position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:${reduced ? "none" : "opacity 400ms cubic-bezier(0.22,1,0.36,1)"}`;
+    hud.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
     hud.setAttribute("aria-hidden", "true");
     host.appendChild(hud);
     const ctx = hud.getContext("2d")!;
@@ -578,11 +546,7 @@ export function OrbitTheatre({
     scene.add(glare);
 
     /* --- Earth -------------------------------------------------------------- */
-    // the theatre counts as live once these have all arrived and drawn
-    let texturesIn = false;
-    let live = false;
-    const manager = new THREE.LoadingManager(() => { texturesIn = true; });
-    const loader = new THREE.TextureLoader(manager);
+    const loader = new THREE.TextureLoader();
     const aniso = renderer.capabilities.getMaxAnisotropy();
     const tex = (file: string, srgb: boolean) => {
       const t = loader.load(`${textureBase}/${file}`);
@@ -792,7 +756,7 @@ export function OrbitTheatre({
 
     /* --- camera framing ----------------------------------------------------- */
     let width = 1, height = 1;
-    const narrow = () => width < narrowBelow;
+    const narrow = () => width < 768;
     /** When the swarm on screen began to leave its scene; Infinity while it stays. */
     let holdNow = Infinity;
     /** How much of the overlay to show: it fades out as the camera closes in. */
@@ -869,7 +833,6 @@ export function OrbitTheatre({
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
     const grade = new ShaderPass(GRADE);
-    grade.uniforms.uDuo.value = duotone ? 1 : 0;
     composer.addPass(grade);
 
     /* --- sizing --------------------------------------------------------------- */
@@ -894,9 +857,7 @@ export function OrbitTheatre({
       camera.updateProjectionMatrix();
     }
     resize();
-    // Resizing resets the drawing buffer; once live, draw the frame again at
-    // once so the canvas is never blank while it waits for the next tick.
-    const ro = new ResizeObserver(() => { resize(); measureCard(); if (live) step(0); });
+    const ro = new ResizeObserver(() => { resize(); measureCard(); });
     ro.observe(host);
 
     /* --- pointer ------------------------------------------------------------- */
@@ -2143,13 +2104,6 @@ export function OrbitTheatre({
       grade.uniforms.uSun.value.set(sunScreen.x * 0.5 + 0.5, sunScreen.y * 0.5 + 0.5);
       grade.uniforms.uSunVis.value = sunVis;
       composer.render();
-      if (texturesIn && !live) {
-        live = true;
-        gl.style.opacity = "1";
-        hud.style.opacity = "1";
-        host!.dataset.live = "";
-        opts.current.onReady?.();
-      }
 
       // The marks fade as we close in; the craft we zoom on loses its glow
       // once the cube can stand for it.
@@ -2195,12 +2149,12 @@ export function OrbitTheatre({
       gl.remove();
       hud.remove();
     };
-  }, [textureBase, narrowBelow, duotone]);
+  }, [textureBase]);
 
   return (
     <div
       ref={hostRef}
-      className={`relative isolate h-full w-full overflow-hidden ${className}`}
+      className={`relative isolate h-full w-full overflow-hidden bg-black ${className}`}
       {...rest}
     >
       {/* Filled in from the effect; the scramble is for the eye, so screen
