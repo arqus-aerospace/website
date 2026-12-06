@@ -1,5 +1,6 @@
-// The frame every remade page shares: the hairline nav, the footer and the
-// moving grain. Pages render their own <main> inside it.
+// The frame every remade page shares: the hairline nav and the footer.
+// Pages render their own <main> inside it.
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -24,12 +25,10 @@ export type LaunchTheme = "archival";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-/** The Arqus mark as the company draws it: the orbit icon and the wordmark. Never retyped. */
+/** The Arqus wordmark as supplied. No emblem (retired), never retyped. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`lp-logo ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="lp-logo__icon" src={`${BASE}/logo/logo_only.png`} alt="" width={630} height={630} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="lp-logo__word" src={`${BASE}/assets/arqus-wordmark-white-cropped.png`} alt="Arqus" width={2003} height={696} />
     </span>
@@ -39,11 +38,7 @@ export function Logo({ className = "" }: { className?: string }) {
 export const EMAIL = "contact@arqusaerospace.com";
 
 export function Arrow() {
-  return (
-    <svg className="lp-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
+  return <ArrowRight className="lp-arrow" size={14} aria-hidden="true" />;
 }
 
 export default function LaunchShell({ theme, children }: { theme: LaunchTheme; children: ReactNode }) {
@@ -79,7 +74,6 @@ export default function LaunchShell({ theme, children }: { theme: LaunchTheme; c
         </div>
       </footer>
 
-      <div className="lp-grain" aria-hidden="true" />
       <LaunchMotion />
     </div>
   );

@@ -37,9 +37,9 @@ Framing leans on "the space arsenal" (from the thesis: seas → airspace → orb
 
 ## Brand Commitments
 
-- Name: Arqus (Arqus Aerospace). Existing marks in public/logo (icon.png, logo_only.png).
+- Name: Arqus (Arqus Aerospace). Wordmark in public/assets; the old emblem in public/logo is retired.
 - Signature line: "You will never see us coming."
-- The logo is fixed: public/logo/logo_only.png (orbit icon) with public/assets/arqus-wordmark-white-cropped.png. Never retype or redraw it.
+- The logo is fixed: the wordmark public/assets/arqus-wordmark-white-cropped.png only. The circle emblem (public/logo) is retired; do not use it. Never retype or redraw the wordmark.
 - Direction: archival film print (didone, cream on near-black). Future medieval was tried and rejected (user: the blackletter is ugly).
 
 ## Evidence on Hand

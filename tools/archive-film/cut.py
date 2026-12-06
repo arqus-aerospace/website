@@ -107,25 +107,17 @@ def text_png(out, lines, font, size, color, spacing=18, extra=None):
 
 
 def logo_card(out, line, color):
-    """End card: the company's own logo files (icon + wordmark), never retyped, and one line."""
+    """End card: the company's own wordmark file (no emblem, never retyped) and one line."""
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    icon = Image.open(ROOT / "public" / "logo" / "logo_only.png").convert("RGBA")
     word = Image.open(ROOT / "public" / "assets" / "arqus-wordmark-white-cropped.png").convert("RGBA")
-    ih = 190
-    icon = icon.resize((round(icon.width * ih / icon.height), ih), Image.LANCZOS)
-    wh = 150
+    wh = 160
     word = word.resize((round(word.width * wh / word.height), wh), Image.LANCZOS)
-    gap = 36
-    total = icon.width + gap + word.width
-    x0 = (W - total) // 2
-    y0 = H // 2 - 130
-    img.alpha_composite(icon, (x0, y0))
-    img.alpha_composite(word, (x0 + icon.width + gap, y0 + (ih - wh) // 2))
+    img.alpha_composite(word, ((W - word.width) // 2, H // 2 - 130))
     d = ImageDraw.Draw(img)
     f = ImageFont.truetype(str(FONTS / "bodoni-moda" / "BodoniModa[opsz,wght].ttf"), 46)
     rgb = tuple(int(color[2:][i:i + 2], 16) for i in (0, 2, 4))
-    d.text((W / 2, H / 2 + 150), line, font=f, fill=rgb + (255,), anchor="mm")
+    d.text((W / 2, H / 2 + 120), line, font=f, fill=rgb + (255,), anchor="mm")
     img.save(out)
 
 
@@ -204,7 +196,7 @@ def main():
              "-i", lst, *extra, out])
 
     film = work / "film.mp4"
-    concat(film_parts, film, ["-c:v", "libx264", "-crf", "18", "-preset", "slow",
+    concat(film_parts, film, ["-c:v", "libx264", "-crf", "23", "-preset", "slow",
                               "-pix_fmt", "yuv420p", "-movflags", "+faststart"])
     hero = work / "hero.mp4"
     concat(hero_parts, hero, ["-vf", "scale=1280:720", "-c:v", "libx264", "-crf", "27",
