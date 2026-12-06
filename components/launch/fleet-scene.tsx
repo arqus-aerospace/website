@@ -247,9 +247,12 @@ export default function FleetScene() {
       // instrument grid: a few vertical hairlines, as on a plotting table
       // A callout: an elbow leader from the object to a small boxed label,
       // outlined or inverted, set in the pixel mono.
-      const tag = (x: number, y: number, text: string, color: string, solid: boolean, side: 1 | -1) => {
+      const tag = (x: number, y: number, text: string, color: string, solid: boolean, side: number) => {
         ctx!.font = `11px ${font}`;
         const tw = ctx!.measureText(text).width + 12;
+        // flip to the other side rather than run off the canvas
+        if (side < 0 && x - 36 - tw < 4) side = 1;
+        else if (side > 0 && x + 36 + tw > w - 4) side = -1;
         const ex = x + side * 22, ey = y - 22;
         const bx = side > 0 ? ex + 14 : ex - 14 - tw;
         ctx!.strokeStyle = color;
