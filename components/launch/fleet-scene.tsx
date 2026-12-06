@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MU, RE, eccentricAnomaly } from "@/lib/orbits/astro";
 
-// The fleet argument, told in orbit rather than over the map. About fifty
+// The fleet argument, told in orbit rather than over the map. Fifty
 // sentinels on highly elliptical, dispersed orbits sweep every regime from
 // LEO to GEO; when something threatens, one of them is always close enough
 // to turn onto an intercept. Scroll moves through four steps. Every position
@@ -13,12 +13,14 @@ import { MU, RE, eccentricAnomaly } from "@/lib/orbits/astro";
 const TAU = Math.PI * 2;
 const RAD = Math.PI / 180;
 
-const PLANES = 5;
-const PER_PLANE = 10;
+// Fully dispersed: ten planes of five, each plane its own tilt and its own
+// apogee direction, so apogees fall all around the sky between LEO and GEO.
+const PLANES = 10;
+const PER_PLANE = 5;
+const PLANE_INC = [8, 20, 35].map((d) => d * RAD);
+const PLANE_ARGP = [0, 72, 144, 216, 288].map((d) => d * RAD);
 const PERIGEE_ALT = 1000; // km
 const APOGEE_ALT = 39500; // km
-const INC = 63.4 * RAD;
-const ARGP = 270 * RAD;
 const RP = RE + PERIGEE_ALT;
 const RA = RE + APOGEE_ALT;
 const A = (RP + RA) / 2;
@@ -32,6 +34,8 @@ const VIEW_EL = 22 * RAD;
 const VIEW_AZ = -24 * RAD;
 
 type V3 = [number, number, number];
+
+const raanOf = (plane: number) => plane * (360 / PLANES) * RAD;
 
 type Step = { count: number; threat: boolean; lost: boolean; title: string; body: string };
 
@@ -66,10 +70,13 @@ export const FLEET_STEPS: Step[] = [
   },
 ];
 
-function toEci(raan: number, xp: number, yp: number): V3 {
+function toEci(plane: number, xp: number, yp: number): V3 {
+  const raan = raanOf(plane);
+  const inc = PLANE_INC[plane % PLANE_INC.length];
+  const argp = PLANE_ARGP[plane % PLANE_ARGP.length];
   const cO = Math.cos(raan), sO = Math.sin(raan);
-  const cw = Math.cos(ARGP), sw = Math.sin(ARGP);
-  const ci = Math.cos(INC), si = Math.sin(INC);
+  const cw = Math.cos(argp), sw = Math.sin(argp);
+  const ci = Math.cos(inc), si = Math.sin(inc);
   return [
     (cO * cw - sO * sw * ci) * xp + (-cO * sw - sO * cw * ci) * yp,
     (sO * cw + cO * sw * ci) * xp + (-sO * sw + cO * cw * ci) * yp,
@@ -77,12 +84,10 @@ function toEci(raan: number, xp: number, yp: number): V3 {
   ];
 }
 
-const raanOf = (plane: number) => plane * (360 / PLANES) * RAD;
-
 function satPosition(plane: number, slot: number, t: number): V3 {
   const M = (slot * (360 / PER_PLANE) + plane * 7.2) * RAD + N * t;
   const Ea = eccentricAnomaly(M, E);
-  return toEci(raanOf(plane), A * (Math.cos(Ea) - E), A * Math.sqrt(1 - E * E) * Math.sin(Ea));
+  return toEci(plane, A * (Math.cos(Ea) - E), A * Math.sqrt(1 - E * E) * Math.sin(Ea));
 }
 
 /** Inertial → view: screen right, screen up, depth toward the viewer. */
@@ -97,7 +102,7 @@ function view([x, y, z]: V3): V3 {
 const PATHS: V3[][] = Array.from({ length: PLANES }, (_, p) =>
   Array.from({ length: 241 }, (_, k) => {
     const Ea = (k / 240) * TAU;
-    return view(toEci(raanOf(p), A * (Math.cos(Ea) - E), A * Math.sqrt(1 - E * E) * Math.sin(Ea)));
+    return view(toEci(p, A * (Math.cos(Ea) - E), A * Math.sqrt(1 - E * E) * Math.sin(Ea)));
   }),
 );
 
@@ -239,7 +244,7 @@ export default function FleetScene() {
       line(GEO_RING, 0.3, [2, 5]);
       line(LEO_RING, 0.3, [2, 5]);
       const planesShown = n === 1 ? 1 : PLANES;
-      for (let p = 0; p < planesShown; p++) line(PATHS[p], n === 1 ? 0.4 : 0.15);
+      for (let p = 0; p < planesShown; p++) line(PATHS[p], n === 1 ? 0.4 : 0.12);
 
       // Earth, to scale
       ctx!.fillStyle = ink;
