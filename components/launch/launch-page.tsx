@@ -10,24 +10,14 @@ import news from "@/lib/news/news.json";
 import { OPEN_ROLES } from "@/lib/roles/roles";
 import FleetScene from "./fleet-scene";
 import FilmPlayer from "./film-player";
-import LaunchMotion from "./launch-motion";
-import "./launch.css";
+import LaunchShell, { Arrow, EMAIL, type LaunchTheme } from "./shell";
 
-export type LaunchTheme = "archival" | "medieval";
+export type { LaunchTheme };
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const EMAIL = "contact@arqusaerospace.com";
 
 type NewsItem = { url: string; title: string; source: string; date: string; image: string };
 const PRESS = (news.items as NewsItem[]).filter((n) => n.title && n.source !== "LinkedIn").slice(0, 4);
-
-function Arrow() {
-  return (
-    <svg className="lp-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
 
 function Ornament() {
   // A cross-pattée fleuron between double rules; the medieval rendition only.
@@ -56,24 +46,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
   const medieval = theme === "medieval";
 
   return (
-    <div className="lp" data-theme={theme}>
-      <header className="lp-nav">
-        <Link href={medieval ? "/medieval" : "/"} className="lp-nav__mark" aria-label="Arqus Aerospace, home">
-          Arqus
-        </Link>
-        <span className="lp-rule lp-rule--v" aria-hidden="true" />
-        <nav aria-label="Main">
-          <ul>
-            <li><Link href="/thesis">Thesis</Link></li>
-            <li><a href="#fleet">The fleet</a></li>
-            <li><Link href="/roles">Careers</Link></li>
-          </ul>
-        </nav>
-        <a className="lp-nav__contact" href={`mailto:${EMAIL}`}>
-          Contact
-        </a>
-      </header>
-
+    <LaunchShell theme={theme}>
       <main>
         <section className="lp-hero" aria-labelledby="lp-hero-title">
           <video
@@ -201,20 +174,6 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
           </a>
         </section>
       </main>
-
-      <footer className="lp-foot">
-        <span className="lp-rule" aria-hidden="true" />
-        <div className="lp-foot__row">
-          <span className="lp-nav__mark">Arqus</span>
-          <span>Munich · Europe</span>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <Link href="/imprint">Imprint</Link>
-          <span>{medieval ? "Anno MMXXVI" : "© 2026"}</span>
-        </div>
-      </footer>
-
-      <div className="lp-grain" aria-hidden="true" />
-      <LaunchMotion />
-    </div>
+    </LaunchShell>
   );
 }

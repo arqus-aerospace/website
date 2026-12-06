@@ -48,3 +48,5 @@ next-env.d.ts
 
 # archive-film working files (frames, renders)
 /tools/archive-film/work/
+__pycache__/
+/.parallel-edit-backup-*/

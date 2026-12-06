@@ -245,8 +245,8 @@ def render_picker(data):
 <style>
 body{{background:#0d0d0c;color:#F0EBDE;font:14px/1.4 ui-sans-serif,system-ui;margin:0;padding:32px 40px 120px}}
 h1{{font-weight:400;letter-spacing:.02em}} h2{{font:400 28px/1.15 Georgia,serif;margin:0}}
-section{{border-top:1px solid #F0EBDE33;padding:28px 0}} header p{{opacity:.6;margin:6px 0 16px}}
-.clip{{margin:14px 0}} .meta a{{color:#F0EBDE}} .meta em{{opacity:.5}} .meta small{{opacity:.4;margin-left:6px}}
+section{{border-top:1px solid #F0EBDE33;padding:28px 0}} header p{{color:#b9b4a8;margin:6px 0 16px}}
+.clip{{margin:14px 0}} .meta a{{color:#F0EBDE}} .meta em{{color:#a9a498}} .meta small{{color:#a9a498;margin-left:6px}}
 b{{font-weight:500;font-size:11px;padding:1px 6px;border-radius:9px;margin-left:6px}} b.ok{{background:#2f4f2f}} b.warn{{background:#7a3b14}}
 .row{{display:flex;gap:6px;overflow-x:auto;margin-top:6px}}
 .f{{position:relative;border:2px solid transparent;padding:0;background:none;cursor:pointer;flex:0 0 auto}}
@@ -256,7 +256,7 @@ b{{font-weight:500;font-size:11px;padding:1px 6px;border-radius:9px;margin-left:
 .bar button{{background:#DB2425;color:#FFFCEF;border:0;border-radius:99px;padding:10px 20px;font-size:14px;cursor:pointer}}
 </style></head><body>
 <h1>Pick one shot per beat · <i>{style}</i></h1>
-<p style="opacity:.6">Click a frame: the shot starts there. Orange badge = license unclear, check the Archive page before using.</p>
+<p style="color:#b9b4a8">Click a frame: the shot starts there. Orange badge = license unclear, check the Archive page before using.</p>
 {''.join(sections)}
 <div class="bar"><button id="exp">Download picks.json</button><span id="count"></span></div>
 <script>
