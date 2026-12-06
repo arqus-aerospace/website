@@ -41,9 +41,6 @@
 /* ── hairlines ────────────────────────────────────────────── */
 .lp-rule { display: block; flex: 1; height: 1px; background: var(--line); }
 .lp-rule--v { flex: 0 0 1px; width: 1px; height: 32px; }
-  height: 4px;
-  background: linear-gradient(var(--line) 0 1px, transparent 1px 3px, var(--line) 3px 4px);
-}
 
 /* ── type ─────────────────────────────────────────────────── */
 .lp-display {
