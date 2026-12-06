@@ -1,6 +1,6 @@
-/* The remade home page. Scoped under .lp so the old site's globals.css can
-   stay until a rendition is chosen. Two renditions share the structure:
-
+/* The remade home page, archival film-print direction. Scoped under .lp so
+   the old site's globals.css can stay alongside it. Fonts come from next/font
+   in shell.tsx (--font-display, --font-sans). */
 
 .lp {
   --bg: #0d0d0c;
