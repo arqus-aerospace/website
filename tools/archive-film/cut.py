@@ -48,6 +48,16 @@ STYLES = {
 W, H, FPS, FADE = 1920, 1080, 24, 0.6
 
 
+def black_bars(url, start):
+    """crop=w:h:x:y that removes letter/pillarbox bars, or None."""
+    r = subprocess.run(
+        ["ffmpeg", "-nostdin", "-hide_banner", "-ss", f"{start + 0.5:.2f}", "-t", "2", "-i", url,
+         "-vf", "cropdetect=limit=24:round=2:reset=0", "-an", "-f", "null", "-"],
+        capture_output=True, text=True, timeout=120)
+    crops = [ln.split("crop=")[-1].strip() for ln in r.stderr.splitlines() if "crop=" in ln]
+    return f"crop={crops[-1]}," if crops else ""
+
+
 def run(cmd):
     print("  $", " ".join(str(c) for c in cmd[:6]), "…", file=sys.stderr)
     subprocess.run([str(c) for c in cmd], check=True)
@@ -83,6 +93,29 @@ def text_png(out, lines, font, size, color, spacing=18, extra=None):
     img.save(out)
 
 
+def logo_card(out, line, color):
+    """End card: the company's own logo files (icon + wordmark), never retyped, and one line."""
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    icon = Image.open(ROOT / "public" / "logo" / "logo_only.png").convert("RGBA")
+    word = Image.open(ROOT / "public" / "assets" / "arqus-wordmark-white-cropped.png").convert("RGBA")
+    ih = 190
+    icon = icon.resize((round(icon.width * ih / icon.height), ih), Image.LANCZOS)
+    wh = 150
+    word = word.resize((round(word.width * wh / word.height), wh), Image.LANCZOS)
+    gap = 36
+    total = icon.width + gap + word.width
+    x0 = (W - total) // 2
+    y0 = H // 2 - 130
+    img.alpha_composite(icon, (x0, y0))
+    img.alpha_composite(word, (x0 + icon.width + gap, y0 + (ih - wh) // 2))
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype(str(FONTS / "bodoni-moda" / "BodoniModa[opsz,wght].ttf"), 46)
+    rgb = tuple(int(color[2:][i:i + 2], 16) for i in (0, 2, 4))
+    d.text((W / 2, H / 2 + 150), line, font=f, fill=rgb + (255,), anchor="mm")
+    img.save(out)
+
+
 def overlay(src, png, out, dur, delay=0.5, fin=0.8, fout=0.8, base_vf=None):
     fc = (f"[1:v]format=rgba,fade=t=in:st={delay}:d={fin}:alpha=1,"
           f"fade=t=out:st={dur - fout - 0.2:.2f}:d={fout}:alpha=1[c];"
@@ -103,11 +136,14 @@ def main():
     picks = json.loads(pathlib.Path(args.picks).expanduser().read_text())["picks"]
     # Clips may come from the public-domain search (work/<style>) or the
     # any-license one (work/<style>-open); load both when present.
+    # A film may borrow shots from any search run (e.g. medieval using the
+    # Apollo footage found for archival); this style's own runs win.
     clips = {}
-    for d in (HERE / "work" / f"{args.style}-open", work):
-        if (d / "candidates.json").exists():
-            cand = json.loads((d / "candidates.json").read_text())
-            clips.update({c["identifier"]: c for b in cand["beats"] for c in b["clips"]})
+    runs = sorted((HERE / "work").glob("*/candidates.json"))
+    runs.sort(key=lambda p: p.parent.name.startswith(args.style))
+    for p in runs:
+        cand = json.loads(p.read_text())
+        clips.update({c["identifier"]: c for b in cand["beats"] for c in b["clips"]})
     script = json.loads((HERE / "script.json").read_text())
 
     seg_dir = work / "segments"
@@ -125,7 +161,8 @@ def main():
         fades = f"fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.2f}:d={FADE}"
         clean = seg_dir / f"{beat['id']}_clean.mp4"
         run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-t", f"{dur}",
-             "-i", clip["render_url"], "-an", "-vf", f"{fit()},{st['grade']},{fades}",
+             "-i", clip["render_url"], "-an", "-vf",
+             f"{black_bars(clip['render_url'], start)}{fit()},{st['grade']},{fades}",
              "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", clean])
         png = seg_dir / f"{beat['id']}.png"
         text_png(png, beat["caption"], st["font"], st["size"], st["ink"])
@@ -141,9 +178,7 @@ def main():
     end = script["end_card"]
     ed = float(end["seconds"])
     png = seg_dir / "end.png"
-    text_png(png, end["wordmark"], st["font"], 200, st["end_word"],
-             extra=(end["line"], FONTS / "bricolage-grotesque" / "BricolageGrotesque[opsz,wdth,wght].ttf",
-                    36, st["ink"]))
+    logo_card(png, end["line"], st["ink"])
     endcard = seg_dir / "end.mp4"
     overlay(["-f", "lavfi", "-i", f"color=c={st['end_bg']}:s={W}x{H}:r={FPS}:d={ed}"], png, endcard, ed,
             delay=0.3, fin=1.0, fout=1.0, base_vf="noise=alls=14:allf=t+u,vignette=PI/4")

@@ -1,7 +1,5 @@
-// The remade home page, in two renditions of one structure and one set of
-// real copy, so they can be compared like for like:
-//   archival  — a projected film print: near-black, cream, a didone.
-//   medieval  — the same print, illuminated: blackletter, one red, manuscript rules.
+// The remade home page: a projected film print. Near-black, cream, a didone,
+// the company's own logo, and the launch film as the opening.
 // The hero and the "Watch the film" dialog play the launch film rendered by
 // tools/archive-film into public/assets/launch/<theme>/.
 import Link from "next/link";
@@ -19,22 +17,6 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type NewsItem = { url: string; title: string; source: string; date: string; image: string };
 const PRESS = (news.items as NewsItem[]).filter((n) => n.title && n.source !== "LinkedIn").slice(0, 4);
 
-function Ornament() {
-  // A cross-pattée fleuron between double rules; the medieval rendition only.
-  return (
-    <div className="lp-ornament" aria-hidden="true">
-      <span className="lp-rule" />
-      <svg viewBox="0 0 24 24" width="18" height="18">
-        <path
-          fill="currentColor"
-          d="M10 2h4l-1 6.2L19.8 7 22 10v4l-2.2 3-6.8-1.2L14 22h-4l1-6.2L4.2 17 2 14v-4l2.2-3 6.8 1.2z"
-        />
-      </svg>
-      <span className="lp-rule" />
-    </div>
-  );
-}
-
 const FRONTIERS = [
   { when: "Two hundred years ago", what: "The seas.", line: "Whoever controlled them controlled trade, power, and the future." },
   { when: "Fifty years ago", what: "The sky.", line: "The US spent roughly $2 trillion on air dominance, because the alternative was losing." },
@@ -43,7 +25,6 @@ const FRONTIERS = [
 
 export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
   const film = `${BASE}/assets/launch/${theme}`;
-  const medieval = theme === "medieval";
 
   return (
     <LaunchShell theme={theme}>
@@ -90,7 +71,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
               </li>
             ))}
           </ol>
-          <p className={`lp-thesis__close${medieval ? " lp-dropcap" : ""}`} data-reveal>
+          <p className="lp-thesis__close" data-reveal>
             Europe needs dominance in this final frontier. We&rsquo;re building the space arsenal.
           </p>
           <Link href="/thesis" className="lp-link">
@@ -98,13 +79,9 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
           </Link>
         </section>
 
-        {medieval ? <Ornament /> : null}
-
         <div id="fleet">
           <FleetScene />
         </div>
-
-        {medieval ? <Ornament /> : null}
 
         <section className="lp-section lp-proof" aria-labelledby="lp-backers-title">
           <h2 id="lp-backers-title" className="lp-display lp-proof__title" data-reveal>
@@ -152,7 +129,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
 
         <section className="lp-section lp-join" aria-labelledby="lp-join-title">
           <h2 id="lp-join-title" className="lp-display" data-reveal>
-            {medieval ? "Join the order." : "Build the fleet with us."}
+            Build the fleet with us.
           </h2>
           <div className="lp-join__side" data-reveal>
             <p>
@@ -167,7 +144,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
 
         <section className="lp-close" aria-labelledby="lp-close-title">
           <h2 id="lp-close-title" className="lp-display lp-display--xl" data-reveal>
-            {medieval ? "Hold the high ground." : "The high ground is moving."}
+            The high ground is moving.
           </h2>
           <a className="lp-button lp-button--solid" href={`mailto:${EMAIL}`}>
             Get in touch

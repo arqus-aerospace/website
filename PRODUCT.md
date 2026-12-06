@@ -16,13 +16,13 @@ Recruits still use the site (open roles live at /roles), but they are not the pr
 
 ## Product Purpose
 
-Arqus Aerospace (Munich) is building Europe's space arsenal: a constellation of spacecraft that watches what moves in orbit, so Europe can act early. The site exists to make that ambition feel inevitable and to start conversations (contact@arqusaerospace.com).
+Arqus Aerospace (Munich) is building Europe's space arsenal: a fleet of sentinels in orbit for in-orbit defence. The site exists to make that ambition feel inevitable and to start conversations (contact@arqusaerospace.com).
 
 ## Positioning
 
-**A fleet, not a satellite.** The capability comes from the constellation: many spacecraft working as one cover the globe, survive the loss of any single one, and scale quickly by adding more. A single exquisite spacecraft cannot. This must be obvious from the visuals and from bold text, not buried in prose.
+**A fleet, not a satellite.** Arqus works on in-orbit defence. The capability comes from a fleet of roughly 50 spacecraft on highly elliptical, fully dispersed orbits that together reach every regime from LEO to GEO. When something threatens, one sentinel is always close enough to move quickly onto an intercepting trajectory; losing one does not open a gap, and the fleet grows by launching more. It is not an Earth-observation constellation looking down. This must be obvious from the visuals and from bold text.
 
-Framing leans on "the space arsenal" (from the thesis: seas → airspace → orbit; Europe needs dominance in this final frontier). "Europe's guardian in orbit" is secondary.
+Framing leans on "the space arsenal" (from the thesis: seas → airspace → orbit; Europe needs dominance in this final frontier). Keep specifics vague beyond this: no mission names, no "inspector spacecraft" wording, no performance figures.
 
 ## Operating Context
 
@@ -33,13 +33,14 @@ Framing leans on "the space arsenal" (from the thesis: seas → airspace → orb
 
 - Real routes to keep: /thesis, /roles and /roles/[slug], /apply, /imprint.
 - Job applications are open to citizens of NATO member states (a fact, keep it on careers).
-- Constellation size, orbit, launch dates and performance numbers are **undecided / not given**. Do not invent specific figures; illustrative visuals are fine if they are not presented as specs.
+- Fleet size is about 50 (user, 2026-12-06). Orbit specifics, launch dates and performance numbers are not given: do not invent them; illustrative visuals are fine when labelled as such.
 
 ## Brand Commitments
 
 - Name: Arqus (Arqus Aerospace). Existing marks in public/logo (icon.png, logo_only.png).
 - Signature line: "You will never see us coming."
-- Two directions are being compared: archival (didone, cream on near-black) and future medieval (blackletter, one red).
+- The logo is fixed: public/logo/logo_only.png (orbit icon) with public/assets/arqus-wordmark-white-cropped.png. Never retype or redraw it.
+- Direction: archival film print (didone, cream on near-black). Future medieval was tried and rejected (user: the blackletter is ugly).
 
 ## Evidence on Hand
 

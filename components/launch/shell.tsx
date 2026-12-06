@@ -5,7 +5,21 @@ import type { ReactNode } from "react";
 import LaunchMotion from "./launch-motion";
 import "./launch.css";
 
-export type LaunchTheme = "archival" | "medieval";
+export type LaunchTheme = "archival";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** The Arqus mark as the company draws it: the orbit icon and the wordmark. Never retyped. */
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <span className={`lp-logo ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="lp-logo__icon" src={`${BASE}/logo/logo_only.png`} alt="" width={630} height={630} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="lp-logo__word" src={`${BASE}/assets/arqus-wordmark-white-cropped.png`} alt="Arqus" width={2003} height={696} />
+    </span>
+  );
+}
 
 export const EMAIL = "contact@arqusaerospace.com";
 
@@ -18,19 +32,17 @@ export function Arrow() {
 }
 
 export default function LaunchShell({ theme, children }: { theme: LaunchTheme; children: ReactNode }) {
-  const medieval = theme === "medieval";
-  const home = medieval ? "/medieval" : "/";
   return (
     <div className="lp" data-theme={theme}>
       <header className="lp-nav">
-        <Link href={home} className="lp-nav__mark" aria-label="Arqus Aerospace, home">
-          Arqus
+        <Link href="/" className="lp-nav__mark" aria-label="Arqus Aerospace, home">
+          <Logo />
         </Link>
         <span className="lp-rule lp-rule--v" aria-hidden="true" />
         <nav aria-label="Main">
           <ul>
             <li><Link href="/thesis">Thesis</Link></li>
-            <li><Link href={`${home === "/" ? "" : home}/#fleet`}>The fleet</Link></li>
+            <li><Link href="/#fleet">The fleet</Link></li>
             <li><Link href="/roles">Careers</Link></li>
           </ul>
         </nav>
@@ -44,11 +56,11 @@ export default function LaunchShell({ theme, children }: { theme: LaunchTheme; c
       <footer className="lp-foot">
         <span className="lp-rule" aria-hidden="true" />
         <div className="lp-foot__row">
-          <span className="lp-nav__mark">Arqus</span>
+          <Logo className="lp-foot__logo" />
           <span>Munich · Europe</span>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <Link href="/imprint">Imprint</Link>
-          <span>{medieval ? "Anno MMXXVI" : "© 2026"}</span>
+          <span>© 2026</span>
         </div>
       </footer>
 
