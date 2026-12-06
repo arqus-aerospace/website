@@ -45,3 +45,6 @@ next-env.d.ts
 
 # JetBrains project files are personal, not the project's.
 /.idea
+
+# archive-film working files (frames, renders)
+/tools/archive-film/work/

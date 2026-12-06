@@ -1,0 +1,147 @@
+{
+  "title": "Arqus — The High Ground",
+  "note": "Text-only launch film. Each beat is one caption over one archival shot. Edit captions and queries freely, then re-run find.py. Each beat's 'queries' feed the default archival style; 'styles.medieval' feeds --style medieval (future-medieval direction).",
+  "beats": [
+    {
+      "id": "seas",
+      "caption": "Two hundred years ago,\nwhoever held the seas\nheld the world.",
+      "seconds": 7,
+      "queries": [
+        "sailing ship",
+        "battleship fleet",
+        "navy fleet at sea"
+      ],
+      "styles": {
+        "medieval": [
+          "galleon",
+          "old sailing ships engraving",
+          "castle by the sea"
+        ]
+      }
+    },
+    {
+      "id": "sky",
+      "caption": "Fifty years ago,\nit was the sky.",
+      "seconds": 6,
+      "queries": [
+        "jet aircraft formation",
+        "air force jets",
+        "bomber formation"
+      ],
+      "styles": {
+        "medieval": [
+          "knights on horseback",
+          "medieval banners",
+          "falconry"
+        ]
+      }
+    },
+    {
+      "id": "arsenal",
+      "caption": "Every frontier\nhas had its arsenal.",
+      "seconds": 6,
+      "queries": [
+        "aircraft factory assembly line",
+        "factory production line",
+        "shipyard"
+      ],
+      "styles": {
+        "medieval": [
+          "blacksmith forge",
+          "armor making",
+          "sword forging"
+        ]
+      }
+    },
+    {
+      "id": "launch",
+      "caption": "Today, the high ground\nis moving again.",
+      "seconds": 7,
+      "queries": [
+        "rocket launch",
+        "missile launch",
+        "rocket liftoff"
+      ],
+      "styles": {
+        "medieval": [
+          "catapult",
+          "fireworks night",
+          "cathedral bells"
+        ]
+      }
+    },
+    {
+      "id": "orbit",
+      "caption": "Above us.\nQuietly.",
+      "seconds": 6,
+      "queries": [
+        "earth from space",
+        "satellite orbit",
+        "space age"
+      ],
+      "styles": {
+        "medieval": [
+          "astronomy old",
+          "stars night sky",
+          "astrolabe"
+        ]
+      }
+    },
+    {
+      "id": "unnoticed",
+      "caption": "And almost nobody\nhas noticed.",
+      "seconds": 6,
+      "queries": [
+        "crowd city street",
+        "people looking up at sky",
+        "commuters"
+      ],
+      "styles": {
+        "medieval": [
+          "medieval town crowd",
+          "market square",
+          "pilgrims"
+        ]
+      }
+    },
+    {
+      "id": "europe",
+      "caption": "Europe cannot\nwatch from the ground.",
+      "seconds": 6,
+      "queries": [
+        "europe city aerial",
+        "germany city",
+        "radar station"
+      ],
+      "styles": {
+        "medieval": [
+          "castle aerial",
+          "fortress walls",
+          "cathedral spires"
+        ]
+      }
+    },
+    {
+      "id": "building",
+      "caption": "We are building\nthe space arsenal.",
+      "seconds": 7,
+      "queries": [
+        "engineers laboratory",
+        "scientists working",
+        "welding machine shop"
+      ],
+      "styles": {
+        "medieval": [
+          "cathedral construction",
+          "stonemason",
+          "knight armor"
+        ]
+      }
+    }
+  ],
+  "end_card": {
+    "wordmark": "ARQUS",
+    "line": "You will never see us coming.",
+    "seconds": 5
+  }
+}

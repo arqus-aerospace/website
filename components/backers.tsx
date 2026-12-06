@@ -8,7 +8,7 @@
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type Backer = {
+export type Backer = {
   name: string;
   src: string;
   fx: "invert" | "none";
@@ -17,7 +17,7 @@ type Backer = {
   href?: string;
 };
 
-const BACKERS: Backer[] = [
+export const BACKERS: Backer[] = [
   { name: "ESA Business Incubation Centre Bavaria", src: "esa-bic.avif", fx: "invert", h: 84, href: "https://www.esa-bic.de/" },
   { name: "EXIST, Federal Ministry for Economic Affairs and Energy", src: "exist-bmwe.avif", fx: "invert", h: 96, href: "https://www.exist.de/" },
   { name: "Bayern Innovativ", src: "bayern-innovativ.png", fx: "none", h: 54, href: "https://www.bayern-innovativ.de/" },

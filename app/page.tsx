@@ -1,20 +1,7 @@
-import Hero from "@/components/hero";
-import StealthNav from "@/components/stealth-nav";
-import SiteFooter from "@/components/site-footer";
-import PageMotion from "@/components/page-motion";
+import LaunchPage from "@/components/launch/launch-page";
 
-// Stealth: only the opening screen, the bar (open roles, contact) and a bare
-// footer. The full site lives at /full, behind the hidden dot in the footer's
-// bottom-right corner.
+// The remade home page, archival direction. The future-medieval direction
+// of the same page is at /medieval for comparison.
 export default function Home() {
-  return (
-    <main>
-      <StealthNav />
-      <Hero stealth />
-      <SiteFooter stealth />
-      <PageMotion />
-      {/* film grain over the whole page */}
-      <div className="arq-grain" aria-hidden="true" />
-    </main>
-  );
+  return <LaunchPage theme="archival" />;
 }
