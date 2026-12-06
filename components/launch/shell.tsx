@@ -1,9 +1,24 @@
 // The frame every remade page shares: the hairline nav, the footer and the
 // moving grain. Pages render their own <main> inside it.
 import Link from "next/link";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import LaunchMotion from "./launch-motion";
 import "./launch.css";
+
+// next/font resolves and hashes the files, so they load under any base path.
+const display = localFont({
+  src: "../../public/fonts/bodoni-moda/BodoniModa[opsz,wght].ttf",
+  weight: "400 900",
+  variable: "--font-display",
+  display: "swap",
+});
+const sans = localFont({
+  src: "../../public/fonts/bricolage-grotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+  weight: "200 800",
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export type LaunchTheme = "archival";
 
@@ -33,7 +48,7 @@ export function Arrow() {
 
 export default function LaunchShell({ theme, children }: { theme: LaunchTheme; children: ReactNode }) {
   return (
-    <div className="lp" data-theme={theme}>
+    <div className={`lp ${display.variable} ${sans.variable}`} data-theme={theme}>
       <header className="lp-nav">
         <Link href="/" className="lp-nav__mark" aria-label="Arqus Aerospace, home">
           <Logo />

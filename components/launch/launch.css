@@ -1,8 +1,6 @@
 /* The remade home page. Scoped under .lp so the old site's globals.css can
    stay until a rendition is chosen. Two renditions share the structure:
 
-@font-face { font-family: "Bodoni Moda"; src: url("../../public/fonts/bodoni-moda/BodoniModa[opsz,wght].ttf") format("truetype"); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Bricolage Grotesque"; src: url("../../public/fonts/bricolage-grotesque/BricolageGrotesque[opsz,wdth,wght].ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
 
 .lp {
   --bg: #0d0d0c;
@@ -13,10 +11,10 @@
   --accent: #f0ebde;
   --fleet-lit: #f0ebde;
   --fleet-threat: #e8553f;
-  --display: "Bodoni Moda", "Didot", serif;
+  --display: var(--font-display), "Didot", serif;
   --display-weight: 400;
   --display-track: -0.015em;
-  --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 

@@ -63,6 +63,12 @@ def run(cmd):
     subprocess.run([str(c) for c in cmd], check=True)
 
 
+def trim(pick):
+    """Optional per-pick crop, e.g. "trim_bottom": 0.12 hides a burned-in timecode."""
+    f = float(pick.get("trim_bottom", 0))
+    return f"crop=iw:ih*{1 - f:.3f}:0:0," if f else ""
+
+
 def fit():
     return (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
             f"fps={FPS},setsar=1")
@@ -76,9 +82,16 @@ def text_png(out, lines, font, size, color, spacing=18, extra=None):
     rgb = tuple(int(color[2:][i:i + 2], 16) for i in (0, 2, 4))
     f = ImageFont.truetype(str(font), size)
     cy = H / 2 if not extra else H / 2 - 60
-    # soft shadow for legibility over bright footage
-    d.multiline_text((W / 2, cy + 3), lines, font=f, fill=(0, 0, 0, 120), anchor="mm",
-                     align="center", spacing=spacing)
+    # blurred dark halo so captions hold up over bright footage (sky, the Moon)
+    from PIL import ImageFilter
+    halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).multiline_text((W / 2, cy + 2), lines, font=f, fill=(0, 0, 0, 255),
+                                        anchor="mm", align="center", spacing=spacing,
+                                        stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    halo = halo.filter(ImageFilter.GaussianBlur(34))
+    halo.putalpha(halo.getchannel("A").point(lambda a: min(170, int(a * 2.2))))
+    img.alpha_composite(halo)
+    d = ImageDraw.Draw(img)
     d.multiline_text((W / 2, cy), lines, font=f, fill=rgb + (255,), anchor="mm",
                      align="center", spacing=spacing)
     if extra:
@@ -162,7 +175,7 @@ def main():
         clean = seg_dir / f"{beat['id']}_clean.mp4"
         run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-t", f"{dur}",
              "-i", clip["render_url"], "-an", "-vf",
-             f"{black_bars(clip['render_url'], start)}{fit()},{st['grade']},{fades}",
+             f"{black_bars(clip['render_url'], start)}{trim(p)}{fit()},{st['grade']},{fades}",
              "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", clean])
         png = seg_dir / f"{beat['id']}.png"
         text_png(png, beat["caption"], st["font"], st["size"], st["ink"])
