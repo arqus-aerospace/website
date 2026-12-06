@@ -21,6 +21,21 @@ const sans = localFont({
   display: "swap",
 });
 
+// Modular faces, accents only: Doto (built from dot modules) for numerals,
+// Departure Mono (pixel grid) for instrument tags and readouts.
+const modular = localFont({
+  src: "../../public/fonts/doto/Doto[ROND,wght].ttf",
+  weight: "100 900",
+  variable: "--font-modular",
+  display: "swap",
+});
+const mono = localFont({
+  src: "../../public/fonts/departure-mono/DepartureMono-Regular.woff2",
+  weight: "400",
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export type LaunchTheme = "archival";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -43,7 +58,7 @@ export function Arrow() {
 
 export default function LaunchShell({ theme, children }: { theme: LaunchTheme; children: ReactNode }) {
   return (
-    <div className={`lp ${display.variable} ${sans.variable}`} data-theme={theme}>
+    <div className={`lp ${display.variable} ${sans.variable} ${modular.variable} ${mono.variable}`} data-theme={theme}>
       <header className="lp-nav">
         <Link href="/" className="lp-nav__mark" aria-label="Arqus Aerospace, home">
           <Logo />

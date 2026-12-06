@@ -115,11 +115,15 @@ const LEO_RING = ring(LEO_R);
 const ORDER = Array.from({ length: PLANES * PER_PLANE }, (_, i) => ({ plane: i % PLANES, slot: Math.floor(i / PLANES) }));
 
 const round100 = (n: number) => Math.round(n / 100) * 100;
+const sentinelId = (i: number) => `SN-${String(i + 1).padStart(2, "0")}`;
+
+type Row = { id: string; km: number; state: "intercept" | "lost" | "standby" };
+type Hud = { count: number; nearest: number | null; rows: Row[] };
 
 export default function FleetScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [step, setStep] = useState(0);
-  const [hud, setHud] = useState<{ count: number; nearest: number | null }>({ count: 1, nearest: null });
+  const [hud, setHud] = useState<Hud>({ count: 1, nearest: null, rows: [] });
   const stepRef = useRef(0);
   const stepEls = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -148,7 +152,8 @@ export default function FleetScene() {
     const css = getComputedStyle(canvas);
     const ink = css.getPropertyValue("--ink").trim() || "#f0ebde";
     const threatColor = css.getPropertyValue("--fleet-threat").trim() || "#e8553f";
-    const font = css.getPropertyValue("--sans").trim() || "sans-serif";
+    const bg = css.getPropertyValue("--bg").trim() || "#0d0d0c";
+    const font = css.getPropertyValue("--mono").trim() || "monospace";
 
     let raf = 0;
     let w = 0, h = 0, dpr = 1;
@@ -239,8 +244,45 @@ export default function FleetScene() {
         ctx!.setLineDash([]);
       };
 
+      // instrument grid: a few vertical hairlines, as on a plotting table
+      // A callout: an elbow leader from the object to a small boxed label,
+      // outlined or inverted, set in the pixel mono.
+      const tag = (x: number, y: number, text: string, color: string, solid: boolean, side: 1 | -1) => {
+        ctx!.font = `11px ${font}`;
+        const tw = ctx!.measureText(text).width + 12;
+        const ex = x + side * 22, ey = y - 22;
+        const bx = side > 0 ? ex + 14 : ex - 14 - tw;
+        ctx!.strokeStyle = color;
+        ctx!.lineWidth = 1;
+        ctx!.beginPath();
+        ctx!.moveTo(x + side * 7, y - 7);
+        ctx!.lineTo(ex, ey);
+        ctx!.lineTo(ex + side * 14, ey);
+        ctx!.stroke();
+        if (solid) {
+          ctx!.fillStyle = color;
+          ctx!.fillRect(bx, ey - 9, tw, 18);
+          ctx!.fillStyle = bg;
+        } else {
+          ctx!.strokeRect(bx + 0.5, ey - 8.5, tw - 1, 17);
+          ctx!.fillStyle = color;
+        }
+        ctx!.textBaseline = "middle";
+        ctx!.fillText(text, bx + 6, ey + 1);
+        ctx!.textBaseline = "alphabetic";
+      };
+
       ctx!.strokeStyle = ink;
       ctx!.lineWidth = 1;
+      ctx!.globalAlpha = 0.07;
+      ctx!.beginPath();
+      for (const f of [0.08, 0.3, 0.335, 0.62, 0.86, 0.875]) {
+        const x = Math.round(w * f) + 0.5;
+        ctx!.moveTo(x, 0);
+        ctx!.lineTo(x, h);
+      }
+      ctx!.stroke();
+
       line(GEO_RING, 0.3, [2, 5]);
       line(LEO_RING, 0.3, [2, 5]);
       const planesShown = n === 1 ? 1 : PLANES;
@@ -254,7 +296,8 @@ export default function FleetScene() {
       ctx!.fill();
 
       ctx!.globalAlpha = 0.6;
-      ctx!.font = `12px ${font}`;
+      ctx!.font = `11px ${font}`;
+      ctx!.textBaseline = "alphabetic";
       const gl = P([GEO_R * Math.cos(-0.55), GEO_R * Math.sin(-0.55), 0]);
       ctx!.fillText("GEO", gl.x + 6, gl.y);
       const ll = P([LEO_R * Math.cos(-0.9), LEO_R * Math.sin(-0.9), 0]);
@@ -274,6 +317,8 @@ export default function FleetScene() {
         ctx!.beginPath();
         ctx!.arc(tq.x, tq.y, 6 + pulse * 22, 0, TAU);
         ctx!.stroke();
+        ctx!.globalAlpha = threatFade;
+        tag(tq.x, tq.y, "UNKNOWN OBJECT", threatColor, false, -1);
       }
 
       // sentinels
@@ -291,6 +336,8 @@ export default function FleetScene() {
           ctx!.lineTo(q.x - 6, q.y + 6);
           ctx!.stroke();
           ctx!.lineWidth = 1;
+          ctx!.globalAlpha = lostFade;
+          tag(q.x, q.y, "SIGNAL LOST", threatColor, false, 1);
           return;
         }
         const hot = threatFade > 0.01 && i === chaser;
@@ -325,18 +372,33 @@ export default function FleetScene() {
           }
           ctx!.stroke();
           ctx!.setLineDash([]);
+          ctx!.globalAlpha = threatFade;
+          tag(q.x, q.y, `${sentinelId(i)} INTERCEPT`, ink, true, 1);
         }
       });
       ctx!.globalAlpha = 1;
 
       if (++tick % 8 === 0 || reduce) {
-        setHud({ count: n - (target.lost ? 1 : 0), nearest: target.threat ? round100(chaseDist) : null });
+        let rows: Row[] = [];
+        if (target.threat && n > 1) {
+          rows = sats
+            .map((p, i) => ({ i, d: Math.hypot(p[0] - threat[0], p[1] - threat[1], p[2] - threat[2]) }))
+            .sort((a, b) => a.d - b.d)
+            .slice(0, 4)
+            .map(({ i, d }) => ({
+              id: sentinelId(i),
+              km: round100(d),
+              state: i === lostIdx ? "lost" : i === chaser ? "intercept" : "standby",
+            }));
+        }
+        setHud({ count: n - (target.lost ? 1 : 0), nearest: target.threat ? round100(chaseDist) : null, rows });
       }
       const settled = shown === target.count && Math.abs(threatFade - (target.threat ? 1 : 0)) < 0.01;
       if (!reduce || !settled) raf = requestAnimationFrame(frame);
     }
 
     raf = requestAnimationFrame(frame);
+    document.fonts?.ready.then(restart);
     window.addEventListener("lp-fleet-step", restart);
     return () => {
       cancelAnimationFrame(raf);
@@ -383,6 +445,18 @@ export default function FleetScene() {
               </dd>
             </div>
           </dl>
+          {hud.rows.length ? (
+            <ol className="lp-ledger-hud" aria-label="Nearest sentinels to the threat">
+              {hud.rows.map((r) => (
+                <li key={r.id} data-state={r.state}>
+                  <span>{r.id}</span>
+                  <span className="lp-ledger-hud__dots" aria-hidden="true" />
+                  <span>{r.km.toLocaleString("en-GB")} KM</span>
+                  <span className="lp-ledger-hud__state">{r.state === "intercept" ? "INTERCEPT" : r.state === "lost" ? "LOST" : "STANDBY"}</span>
+                </li>
+              ))}
+            </ol>
+          ) : null}
           <p className="lp-fleet__note">Illustrative orbits, not flight architecture.</p>
         </div>
         <ol className="lp-fleet__steps">

@@ -44,6 +44,13 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
             <source src={`${film}/hero.mp4`} type="video/mp4" />
           </video>
           <div className="lp-hero__shade" aria-hidden="true" />
+          <div className="lp-frame" aria-hidden="true">
+            <span /><span /><span /><span />
+          </div>
+          <p className="lp-hero__readout lp-mono" aria-hidden="true">
+            <span>Munich</span>
+            <span>48.14&deg; N &nbsp;11.58&deg; E</span>
+          </p>
           <div className="lp-hero__copy">
             <h1 id="lp-hero-title" className="lp-display lp-display--hero">
               You will never
@@ -65,7 +72,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
           <ol className="lp-frontiers">
             {FRONTIERS.map((f, i) => (
               <li key={f.what} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
-                <span className="lp-frontiers__when">{f.when}</span>
+                <span className="lp-frontiers__when lp-mono">{f.when}</span>
                 <span className="lp-display lp-frontiers__what">{f.what}</span>
                 <span className="lp-frontiers__line">{f.line}</span>
               </li>
@@ -117,7 +124,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
               {PRESS.map((n) => (
                 <li key={n.url} data-reveal>
                   <a href={n.url} target="_blank" rel="noopener noreferrer">
-                    <span className="lp-press__source">{n.source}</span>
+                    <span className="lp-press__source lp-mono">{n.source}</span>
                     <span className="lp-press__title">{n.title}</span>
                     <Arrow />
                   </a>
@@ -143,6 +150,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
         </section>
 
         <section className="lp-close" aria-labelledby="lp-close-title">
+          <div className="lp-close__horizon" aria-hidden="true" />
           <h2 id="lp-close-title" className="lp-display lp-display--xl" data-reveal>
             The high ground is moving.
           </h2>
