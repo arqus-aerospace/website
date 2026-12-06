@@ -3,81 +3,85 @@
 @tailwind utilities;
 
 /* ============================================================
-   Fonts: the brand's two families, self-hosted (SIL OFL, each licence in
-   the font's folder as OFL.txt), subset to Latin and Latin Extended-A.
-   Advercase (demo licence only) is retired.
+   Fonts: Bodoni Moda and Bricolage Grotesque, self-hosted (SIL OFL).
    ============================================================ */
-@font-face { font-family: "Instrument Serif"; src: url("../public/fonts/instrument-serif/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("../public/fonts/instrument-serif/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("../public/fonts/inter/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../public/fonts/bodoni-moda/BodoniModa[opsz,wght].ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../public/fonts/bricolage-grotesque/BricolageGrotesque[opsz,wdth,wght].ttf") format("truetype");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ============================================================
    DESIGN TOKENS: the one block every section reads from
    ============================================================ */
 :root {
-  --color-canvas: #04050F;
-  --color-surface: #0D0F17;
-  --color-surface-alt: #181A26;
-  --color-text: #E1E0CC;
-  --color-text-muted: #9C9EA8;
-  --color-divider: #2B2D38;
-  --color-control-border: #828596;
-  --color-accent: #F07427;
-  --color-accent-hover: #FF9156;
-  --color-on-accent: #000000;
-  --color-accent-text: #F38141;
-  --color-focus-ring: #F2762A;
+  --color-canvas: #FFFCEF;
+  --color-surface: #FFFDFB;
+  --color-surface-alt: #FEF4E9;
+  --color-text: #161616;
+  --color-text-muted: #524C44;
+  --color-divider: #CCC3B7;
+  --color-control-border: #70675D;
+  --color-accent: #DB2425;
+  --color-accent-hover: #C81E1F;
+  --color-on-accent: #FFFCEF;
+  --color-accent-text: #DB2425;
+  --color-focus-ring: #AC1A1B;
 
-  --font-primary: "Instrument Serif", serif;
-  --font-secondary: "Inter", sans-serif;
+  --font-primary: "Bodoni Moda", serif;
+  --font-secondary: "Bricolage Grotesque", sans-serif;
 
-  --text-display: clamp(3rem, 1.4rem + 5.2vw, 7.25rem);
-  --text-h1: clamp(2.75rem, 1.4rem + 4vw, 5.5rem);
-  --text-h2: clamp(2.25rem, 1.2rem + 3vw, 4.25rem);
-  --text-h3: clamp(1.5rem, 1.1rem + 1vw, 2rem);
-  --text-body: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
-  --text-small: 0.9375rem;
+  --text-display: clamp(4.25rem, 1.4rem + 7.4vw, 8.75rem);
+  --text-h1: clamp(2.5rem, 1.2rem + 3.2vw, 4.75rem);
+  --text-h2: clamp(2rem, 1rem + 2.4vw, 3.5rem);
+  --text-h3: clamp(1.35rem, 1.05rem + 0.8vw, 1.85rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
   --text-label: 0.75rem;
 
-  --radius-1: 0;
+  --radius-1: 0px;
   --radius-pill: 999px;
 
-  --space-section: clamp(5rem, 11vw, 10rem);
-  --space-gutter: clamp(1.25rem, 4vw, 4rem);
-  --space-stack: clamp(1rem, 1.5vw, 1.5rem);
+  --space-section: clamp(4.5rem, 11vh, 8.5rem);
+  --space-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --space-stack: clamp(0.75rem, 1.2vw, 1.25rem);
 
-  /* image duotone (brand image direction): never a UI accent */
-  --color-duotone-shadow: #2B3FD6;
-  --color-duotone-highlight: #F59A3C;
-
-  /* derived roles */
-  --page: var(--color-surface-alt);
+  /* derived roles older pages still read */
+  --page: var(--color-canvas);
   --line: color-mix(in srgb, var(--color-text) 16%, transparent);
   --line-strong: color-mix(in srgb, var(--color-text) 24%, transparent);
   --line-hover: color-mix(in srgb, var(--color-text) 48%, transparent);
   --text-soft: color-mix(in srgb, var(--color-text) 80%, transparent);
   --text-label-color: color-mix(in srgb, var(--color-text) 72%, transparent);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --feedback: 160ms;
 
-  /* aliases older pages and the orbit theatre still read */
   --bone: var(--color-text);
   --orange-500: var(--color-accent);
   --orange-400: var(--color-accent-hover);
   --orange-300: var(--color-accent-text);
   --font-display: var(--font-primary);
   --font-sans: var(--font-secondary);
-  --font-instrument-serif: "Instrument Serif";
-  --font-inter: "Inter";
+  --font-instrument-serif: var(--font-primary);
+  --font-inter: var(--font-secondary);
 }
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 88%;
+    --background: 48 100% 97%;
+    --foreground: 0 0% 9%;
     --border: 0 0% 14%;
     --input: 0 0% 14%;
-    --ring: 0 0% 88%;
+    --ring: 0 0% 9%;
     --radius: 0;
   }
 }

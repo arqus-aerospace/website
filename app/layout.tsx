@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./site.css";
 
 const SITE_URL = "https://arqusaerospace.com";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Arqus Aerospace",
   },
   description:
-    "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
+    "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   authors: [{ name: "Arqus Aerospace" }],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "Arqus Aerospace",
     title: "Arqus Aerospace",
     description:
-      "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
+      "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
     images: [
       {
         url: "/logo/icon.png",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arqus Aerospace",
     description:
-      "Europe's guardian in orbit. Arqus Aerospace watches what moves in space, so Europe can act early and calmly. Based in Munich.",
+      "Arqus Aerospace in Munich builds inspector spacecraft and the software that plans their missions.",
     images: ["/logo/icon.png"],
   },
   robots: {

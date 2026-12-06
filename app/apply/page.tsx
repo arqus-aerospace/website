@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import StealthNav from "@/components/stealth-nav";
-import SiteFooter from "@/components/site-footer";
 import ApplyForm from "@/components/apply-form";
 import { SectionHead } from "@/components/info-sections";
-import PageMotion from "@/components/page-motion";
+import SiteFrame from "@/components/site/frame";
 
 // For the people the postings do not cover. The same form the postings use,
 // with the CRM's catch-all discipline sent quietly: nobody is asked to file
@@ -17,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function Apply() {
   return (
-    <main className="arq-roles">
-      <StealthNav />
+    <SiteFrame>
+      <main id="content" className="arq-roles site-sub">
       <section className="arq-section" aria-labelledby="apply-title">
         <SectionHead
           id="apply-title"
@@ -52,10 +50,7 @@ export default function Apply() {
           <ApplyForm email="contact@arqusaerospace.com" area="Something else" />
         </div>
       </section>
-      <SiteFooter stealth />
-      <PageMotion />
-      {/* film grain over the whole page */}
-      <div className="arq-grain" aria-hidden="true" />
-    </main>
+      </main>
+    </SiteFrame>
   );
 }
