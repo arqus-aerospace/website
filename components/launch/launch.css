@@ -263,7 +263,7 @@
 /* readout rows with dotted leaders: SN-07 ........ 9,300 KM  INTERCEPT */
 .lp-ledger-hud { position: absolute; right: 0; top: 18vh; margin: 0; padding: 0; list-style: none; width: min(360px, 60%);
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-faint); }
-.lp-ledger-hud li { display: grid; grid-template-columns: 5ch minmax(16px, 1fr) max-content max-content; gap: 8px; align-items: center; padding: 3px 0; }
+.lp-ledger-hud li { display: grid; grid-template-columns: max-content minmax(16px, 1fr) max-content max-content; white-space: nowrap; gap: 8px; align-items: center; padding: 3px 0; }
 .lp-ledger-hud__dots { border-bottom: 1px dotted currentColor; opacity: 0.6; transform: translateY(-3px); }
 .lp-ledger-hud__state { min-width: 11ch; text-align: center; padding: 1px 5px; border: 1px solid transparent; }
 .lp-ledger-hud li[data-state="intercept"] { color: var(--ink); }
