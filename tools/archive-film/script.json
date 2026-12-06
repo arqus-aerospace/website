@@ -1,6 +1,6 @@
 {
   "title": "Arqus — The High Ground",
-  "note": "Text-only launch film. Each beat is one caption over one archival shot. Edit captions and queries freely, then re-run find.py. Each beat's 'queries' feed the default archival style; 'styles.medieval' feeds --style medieval (future-medieval direction).",
+  "note": "Text-only launch film. Each beat is one caption over one archival shot. Edit captions and queries freely, then re-run find.py. Each beat's 'queries' feed the default archival style; 'styles.medieval' feeds --style medieval (future-medieval direction). 'pin' lists Archive identifiers per style to always include (more frames are pulled from those).",
   "beats": [
     {
       "id": "seas",
@@ -16,6 +16,14 @@
           "galleon",
           "old sailing ships engraving",
           "castle by the sea"
+        ]
+      },
+      "pin": {
+        "archival": [
+          "BattleshipPotemkin"
+        ],
+        "medieval": [
+          "BattleshipPotemkin"
         ]
       }
     },
@@ -34,6 +42,14 @@
           "medieval banners",
           "falconry"
         ]
+      },
+      "pin": {
+        "archival": [
+          "74182StoryOfWillowRun"
+        ],
+        "medieval": [
+          "die-nibelungen-siegfried-1924-restored-movie-576p-sd"
+        ]
       }
     },
     {
@@ -50,6 +66,15 @@
           "blacksmith forge",
           "armor making",
           "sword forging"
+        ]
+      },
+      "pin": {
+        "archival": [
+          "74182StoryOfWillowRun"
+        ],
+        "medieval": [
+          "die-nibelungen-siegfried-1924-restored-movie-576p-sd",
+          "Metropolis1927EnglishVersion"
         ]
       }
     },
@@ -68,6 +93,14 @@
           "fireworks night",
           "cathedral bells"
         ]
+      },
+      "pin": {
+        "archival": [
+          "APOLLO16MMLAUNCHVIEWS"
+        ],
+        "medieval": [
+          "APOLLO16MMLAUNCHVIEWS"
+        ]
       }
     },
     {
@@ -84,6 +117,41 @@
           "astronomy old",
           "stars night sky",
           "astrolabe"
+        ]
+      },
+      "pin": {
+        "archival": [
+          "Gemini4",
+          "MercuryGeminiApolloHdResourceReel"
+        ],
+        "medieval": [
+          "Gemini4"
+        ]
+      }
+    },
+    {
+      "id": "fleet",
+      "caption": "One is a target.\nA fleet is a force.",
+      "seconds": 6,
+      "queries": [
+        "bomber formation",
+        "squadron aircraft formation",
+        "fleet of warships"
+      ],
+      "styles": {
+        "medieval": [
+          "army marching",
+          "cavalry charge",
+          "knights battle"
+        ]
+      },
+      "pin": {
+        "archival": [
+          "74182StoryOfWillowRun"
+        ],
+        "medieval": [
+          "Metropolis1927EnglishVersion",
+          "silent-die-nibelungen-kriemhilds-revenge"
         ]
       }
     },
@@ -102,6 +170,14 @@
           "market square",
           "pilgrims"
         ]
+      },
+      "pin": {
+        "archival": [
+          "BerlinSymphonyofaGreatCity"
+        ],
+        "medieval": [
+          "Metropolis1927EnglishVersion"
+        ]
       }
     },
     {
@@ -119,6 +195,15 @@
           "fortress walls",
           "cathedral spires"
         ]
+      },
+      "pin": {
+        "archival": [
+          "Sciencei1956_5",
+          "BerlinSymphonyofaGreatCity"
+        ],
+        "medieval": [
+          "die-nibelungen-siegfried-1924-restored-movie-576p-sd"
+        ]
       }
     },
     {
@@ -135,6 +220,15 @@
           "cathedral construction",
           "stonemason",
           "knight armor"
+        ]
+      },
+      "pin": {
+        "archival": [
+          "VJSC_1425F",
+          "MercuryGeminiApolloHdResourceReel"
+        ],
+        "medieval": [
+          "Metropolis1927EnglishVersion"
         ]
       }
     }

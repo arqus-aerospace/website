@@ -1,14 +1,15 @@
-// The remade home page, in two directions that share one structure and one
-// set of real copy, so they can be compared like for like:
-//   archival  — Arsenals-like: near-black, cream hairlines, a didone, sparse.
-//   medieval  — "future medieval": blackletter display, one red, manuscript
-//               rules, roman numerals.
-// The hero is the archival launch film (tools/archive-film), published to
-// public/assets/launch/<theme>/. Until it is rendered the hero falls back to
-// a dark grained field.
+// The remade home page, in two renditions of one structure and one set of
+// real copy, so they can be compared like for like:
+//   archival  — a projected film print: near-black, cream, a didone.
+//   medieval  — the same print, illuminated: blackletter, one red, manuscript rules.
+// The hero and the "Watch the film" dialog play the launch film rendered by
+// tools/archive-film into public/assets/launch/<theme>/.
 import Link from "next/link";
 import { BACKERS } from "@/components/backers";
-import { OPEN_ROLES, UNSOLICITED_TILE, roleTile } from "@/lib/roles/roles";
+import news from "@/lib/news/news.json";
+import { OPEN_ROLES } from "@/lib/roles/roles";
+import FleetScene from "./fleet-scene";
+import FilmPlayer from "./film-player";
 import LaunchMotion from "./launch-motion";
 import "./launch.css";
 
@@ -16,21 +17,20 @@ export type LaunchTheme = "archival" | "medieval";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const EMAIL = "contact@arqusaerospace.com";
-const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
-function Index({ theme, n, label }: { theme: LaunchTheme; n: number; label: string }) {
-  const num = theme === "medieval" ? ROMAN[n - 1] : String(n).padStart(2, "0");
+type NewsItem = { url: string; title: string; source: string; date: string; image: string };
+const PRESS = (news.items as NewsItem[]).filter((n) => n.title && n.source !== "LinkedIn").slice(0, 4);
+
+function Arrow() {
   return (
-    <p className="lp-index" data-reveal>
-      <span className="lp-index__n">{num}</span>
-      <span className="lp-rule lp-rule--short" aria-hidden="true" />
-      <span>{label}</span>
-    </p>
+    <svg className="lp-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
   );
 }
 
 function Ornament() {
-  // A cross-pattée fleuron between hairlines; medieval only.
+  // A cross-pattée fleuron between double rules; the medieval rendition only.
   return (
     <div className="lp-ornament" aria-hidden="true">
       <span className="lp-rule" />
@@ -45,29 +45,36 @@ function Ornament() {
   );
 }
 
+const FRONTIERS = [
+  { when: "Two hundred years ago", what: "The seas.", line: "Whoever controlled them controlled trade, power, and the future." },
+  { when: "Fifty years ago", what: "The sky.", line: "The US spent roughly $2 trillion on air dominance, because the alternative was losing." },
+  { when: "Today", what: "Orbit.", line: "The high ground is moving again. And almost nobody has noticed." },
+];
+
 export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
-  const roles = [...OPEN_ROLES.map(roleTile), UNSOLICITED_TILE];
   const film = `${BASE}/assets/launch/${theme}`;
   const medieval = theme === "medieval";
 
   return (
     <div className="lp" data-theme={theme}>
       <header className="lp-nav">
-        <Link href="/" className="lp-nav__mark" aria-label="Arqus Aerospace, home">
+        <Link href={medieval ? "/medieval" : "/"} className="lp-nav__mark" aria-label="Arqus Aerospace, home">
           Arqus
         </Link>
         <span className="lp-rule lp-rule--v" aria-hidden="true" />
         <nav aria-label="Main">
           <ul>
             <li><Link href="/thesis">Thesis</Link></li>
-            <li><a href="#roles">Careers</a></li>
-            <li><a href={`mailto:${EMAIL}`}>Contact</a></li>
+            <li><a href="#fleet">The fleet</a></li>
+            <li><Link href="/roles">Careers</Link></li>
           </ul>
         </nav>
+        <a className="lp-nav__contact" href={`mailto:${EMAIL}`}>
+          Contact
+        </a>
       </header>
 
       <main>
-        {/* Hero: the film, full bleed, with one line over it. */}
         <section className="lp-hero" aria-labelledby="lp-hero-title">
           <video
             className="lp-hero__film"
@@ -75,7 +82,7 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={`${film}/poster.jpg`}
             aria-hidden="true"
           >
@@ -89,61 +96,46 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
               <br />
               see us coming.
             </h1>
-            <p className="lp-caption">
-              Arqus Aerospace. Munich, Europe. Building the space arsenal.
-            </p>
+            <p className="lp-caption">Arqus Aerospace is building Europe&rsquo;s space arsenal: a fleet in orbit.</p>
+            <FilmPlayer src={`${film}/film.mp4`} poster={`${film}/poster.jpg`} />
           </div>
-          <a href="#thesis" className="lp-scroll">
-            <span>Scroll to explore</span>
+          <a href="#thesis" className="lp-scroll" aria-label="Scroll to the thesis">
             <span className="lp-rule lp-rule--v lp-rule--grow" aria-hidden="true" />
           </a>
         </section>
 
-        {/* I. Thesis: the manifesto, in the company's own words. */}
-        <section id="thesis" className="lp-section lp-manifesto" aria-labelledby="lp-thesis-title">
-          <Index theme={theme} n={1} label="Our thesis" />
-          <h2 id="lp-thesis-title" className="lp-display" data-reveal>
-            Building the
-            <br />
-            space arsenal.
+        <section id="thesis" className="lp-section lp-thesis" aria-labelledby="lp-thesis-title">
+          <h2 id="lp-thesis-title" className="lp-display lp-thesis__title" data-reveal>
+            Every frontier has had its arsenal.
           </h2>
-          <div className="lp-prose" data-reveal>
-            <p className={medieval ? "lp-dropcap" : undefined}>
-              Two hundred years ago, whoever controlled the seas controlled trade, power, and the
-              future. Fifty years ago, the same was true of airspace, and the US spent roughly
-              $2&nbsp;trillion on air dominance because the alternative was losing. Today, that
-              high ground is moving to orbit. And almost nobody has noticed.
-            </p>
-            <p className="lp-strong">
-              Europe needs dominance in this final frontier. We&rsquo;re building the space
-              arsenal.
-            </p>
-            <Link href="/thesis" className="lp-link">
-              Read the thesis <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <ol className="lp-frontiers">
+            {FRONTIERS.map((f, i) => (
+              <li key={f.what} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+                <span className="lp-frontiers__when">{f.when}</span>
+                <span className="lp-display lp-frontiers__what">{f.what}</span>
+                <span className="lp-frontiers__line">{f.line}</span>
+              </li>
+            ))}
+          </ol>
+          <p className={`lp-thesis__close${medieval ? " lp-dropcap" : ""}`} data-reveal>
+            Europe needs dominance in this final frontier. We&rsquo;re building the space arsenal.
+          </p>
+          <Link href="/thesis" className="lp-link">
+            Read the thesis <Arrow />
+          </Link>
         </section>
 
         {medieval ? <Ornament /> : null}
 
-        {/* II. What Arqus is, in one line. */}
-        <section className="lp-section lp-statement" aria-labelledby="lp-mission-title">
-          <Index theme={theme} n={2} label="The mission" />
-          <h2 id="lp-mission-title" className="lp-display lp-display--xl" data-reveal>
-            Europe&rsquo;s guardian
-            <br />
-            in orbit.
-          </h2>
-          <p className="lp-lede" data-reveal>
-            Arqus Aerospace watches what moves in space, so Europe can act early and calmly.
-          </p>
-        </section>
+        <div id="fleet">
+          <FleetScene />
+        </div>
 
-        {/* III. Backers, as their own marks. */}
-        <section className="lp-section lp-backers" aria-labelledby="lp-backers-title">
-          <Index theme={theme} n={3} label="Backed by" />
-          <h2 id="lp-backers-title" className="sr-only">
-            Backers and programmes
+        {medieval ? <Ornament /> : null}
+
+        <section className="lp-section lp-proof" aria-labelledby="lp-backers-title">
+          <h2 id="lp-backers-title" className="lp-display lp-proof__title" data-reveal>
+            In good company.
           </h2>
           <ul className="lp-backers__grid">
             {BACKERS.map((b) => {
@@ -169,42 +161,42 @@ export default function LaunchPage({ theme }: { theme: LaunchTheme }) {
               );
             })}
           </ul>
+
+          {PRESS.length ? (
+            <ul className="lp-press" aria-label="In the press">
+              {PRESS.map((n) => (
+                <li key={n.url} data-reveal>
+                  <a href={n.url} target="_blank" rel="noopener noreferrer">
+                    <span className="lp-press__source">{n.source}</span>
+                    <span className="lp-press__title">{n.title}</span>
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
-        {medieval ? <Ornament /> : null}
-
-        {/* IV. Open roles, as a ledger. */}
-        <section id="roles" className="lp-section lp-roles" aria-labelledby="lp-roles-title">
-          <Index theme={theme} n={4} label="Careers" />
-          <h2 id="lp-roles-title" className="lp-display" data-reveal>
-            {medieval ? "Join the order." : "Build it with us."}
+        <section className="lp-section lp-join" aria-labelledby="lp-join-title">
+          <h2 id="lp-join-title" className="lp-display" data-reveal>
+            {medieval ? "Join the order." : "Build the fleet with us."}
           </h2>
-          <p className="lp-lede" data-reveal>
-            On site in Munich. Applications are open to citizens of NATO member states.
-          </p>
-          <ol className="lp-ledger">
-            {roles.map((r) => (
-              <li key={r.title} data-reveal>
-                <a
-                  href={r.external ? r.href : `${BASE}${r.href}`}
-                  {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  <span className="lp-ledger__title">{r.title}</span>
-                  <span className="lp-ledger__meta">{r.team}</span>
-                  <span className="lp-ledger__meta">{r.place}</span>
-                  <span className="lp-ledger__go" aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div className="lp-join__side" data-reveal>
+            <p>
+              {OPEN_ROLES.length} open roles in Munich, from embedded systems to optics. Open to citizens of NATO
+              member states.
+            </p>
+            <Link href="/roles" className="lp-link">
+              See open roles <Arrow />
+            </Link>
+          </div>
         </section>
 
-        {/* Close. */}
         <section className="lp-close" aria-labelledby="lp-close-title">
           <h2 id="lp-close-title" className="lp-display lp-display--xl" data-reveal>
             {medieval ? "Hold the high ground." : "The high ground is moving."}
           </h2>
-          <a className="lp-button" href={`mailto:${EMAIL}`}>
+          <a className="lp-button lp-button--solid" href={`mailto:${EMAIL}`}>
             Get in touch
           </a>
         </section>

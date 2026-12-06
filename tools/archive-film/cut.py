@@ -100,13 +100,18 @@ def main():
     args = ap.parse_args()
     st = STYLES[args.style]
     work = HERE / "work" / args.style
-    cand = json.loads((work / "candidates.json").read_text())
     picks = json.loads(pathlib.Path(args.picks).expanduser().read_text())["picks"]
-    clips = {c["identifier"]: c for b in cand["beats"] for c in b["clips"]}
-    script = cand["script"]
+    # Clips may come from the public-domain search (work/<style>) or the
+    # any-license one (work/<style>-open); load both when present.
+    clips = {}
+    for d in (HERE / "work" / f"{args.style}-open", work):
+        if (d / "candidates.json").exists():
+            cand = json.loads((d / "candidates.json").read_text())
+            clips.update({c["identifier"]: c for b in cand["beats"] for c in b["clips"]})
+    script = json.loads((HERE / "script.json").read_text())
 
     seg_dir = work / "segments"
-    seg_dir.mkdir(exist_ok=True)
+    seg_dir.mkdir(parents=True, exist_ok=True)
     film_parts, hero_parts, credits = [], [], []
     for beat in script["beats"]:
         p = picks.get(beat["id"])
@@ -166,7 +171,7 @@ def main():
     if args.publish:
         dest = ROOT / "public" / "assets" / "launch" / args.style
         dest.mkdir(parents=True, exist_ok=True)
-        for f in ("hero.mp4", "hero.webm", "poster.jpg", "CREDITS.txt"):
+        for f in ("film.mp4", "hero.mp4", "hero.webm", "poster.jpg", "CREDITS.txt"):
             shutil.copy2(work / f, dest / f)
         print(f"published to {dest}")
 

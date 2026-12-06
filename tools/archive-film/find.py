@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 UA = {"User-Agent": "archive-film-picker/1.0"}
 SEARCH = "https://archive.org/advancedsearch.php"
 FRAMES_PER_CLIP = 6
+PINNED_FRAMES = 24  # pinned films are long; sample them densely
 CLIPS_PER_BEAT = 8
 ROWS_PER_QUERY = 8
 
@@ -46,10 +47,10 @@ def get_json(url, params=None, timeout=30):
     return json.loads(out.stdout)
 
 
-def search(query):
+def search(query, any_license=False):
     words = " ".join(w for w in query.replace('"', "").split())
     q = (
-        f"mediatype:movies AND {SOURCE_FILTER} AND "
+        f"mediatype:movies AND {'' if any_license else SOURCE_FILTER + ' AND '}"
         f"(title:({words}) OR subject:({words}) OR description:({words}))"
     )
     data = get_json(SEARCH, {
@@ -129,10 +130,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--style", default="archival", help="archival | medieval")
     ap.add_argument("--script", default=str(HERE / "script.json"))
+    ap.add_argument("--any-license", action="store_true",
+                    help="search all of archive.org, not only public-domain sources; "
+                         "clips still carry a license badge, check before publishing")
     args = ap.parse_args()
 
     script = json.loads(pathlib.Path(args.script).read_text())
-    work = HERE / "work" / args.style
+    work = HERE / "work" / (args.style + ("-open" if args.any_license else ""))
     frames_dir = work / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
 
@@ -142,9 +146,12 @@ def main():
         queries = beat.get("styles", {}).get(args.style) if args.style != "archival" else None
         queries = queries or beat["queries"]
         seen, ids = set(), []
+        for pid in beat.get("pin", {}).get(args.style, []):
+            seen.add(pid)
+            ids.append((pid, "pinned"))
         for q in queries:
             try:
-                for d in search(q):
+                for d in search(q, args.any_license):
                     if d["identifier"] not in seen:
                         seen.add(d["identifier"])
                         ids.append((d["identifier"], q))
@@ -152,7 +159,7 @@ def main():
                 print(f"  search failed for {q!r}: {e}", file=sys.stderr)
         clips = []
         for ident, q in ids:
-            if len(clips) >= CLIPS_PER_BEAT:
+            if len(clips) >= CLIPS_PER_BEAT + len(beat.get("pin", {}).get(args.style, [])):
                 break
             if ident not in meta_cache:
                 try:
@@ -188,8 +195,9 @@ def main():
     for beat in beats_out:
         for clip in beat["clips"]:
             L = clip["length"]
-            for i in range(FRAMES_PER_CLIP):
-                t = L * (0.08 + 0.84 * i / (FRAMES_PER_CLIP - 1))
+            nf = PINNED_FRAMES if clip["query"] == "pinned" else FRAMES_PER_CLIP
+            for i in range(nf):
+                t = L * (0.04 + 0.92 * i / (nf - 1))
                 name = f"{clip['identifier']}_{int(t)}.jpg".replace("/", "_")
                 clip["frames"].append({"t": round(t, 2), "img": f"frames/{name}"})
                 jobs.append((clip["preview_url"], t, frames_dir / name))
