@@ -25,7 +25,7 @@ import {
   type Orbit,
   type Vec3,
 } from "@/lib/orbits/astro";
-import { ALL_TRACKED, LUNAR, PATROL, SCENES, THREAT_WORDS } from "@/lib/orbits/scenes";
+import { ALL_TRACKED, LUNAR, SCENES, THREAT_WORDS } from "@/lib/orbits/scenes";
 import { SatModel } from "@/components/ui/sat-model";
 
 /* -------------------------------------------------------------------------- */
@@ -326,7 +326,8 @@ const TAU = Math.PI * 2;
 const ASSET_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Canvas text uses the page's Inter; filled in from its CSS variable on mount. */
 let SANS = "Inter, system-ui, sans-serif";
-const ARQUS_RGB = "216,236,255";
+/** Everything of ours, in one colour: friendly cyan, against the threats' warm hues. */
+const ARQUS_RGB = "92,214,255";
 
 /** Inertial (Earth radii) → three.js world. */
 function toWorld(p: Vec3, out: THREE.Vector3) {
@@ -412,7 +413,7 @@ type Craft = {
 const SWARM_FAN: Array<[number, number]> = [[24, 35], [12, 145], [32, 250], [18, 80], [38, 190]];
 const SWARM_ECC = [0.3, 0.16, 0.38, 0.22, 0.12];
 const SWARM_ORDER = [2, 0, 4, 1, 3];
-const SWARM_RGB = ["216,236,255", "127,208,255", "225,224,204", "159,184,255", "95,224,240"];
+const SWARM_RGB = Array.from({ length: 5 }, () => ARQUS_RGB);
 
 /** Seconds per orbit for a craft of size 0.6; the rest scale by Kepler. */
 const SWARM_PERIOD = 6.2;
@@ -670,7 +671,6 @@ export function OrbitTheatre({
       }
       b.line.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
     }
-    for (const p of PATROL) addBody({ ...p, name: "" }, "", "arqus");
 
     // Each target gets its own swarm, named once per load.
     const swarms: Craft[][] = SCENES.map(() =>
@@ -747,9 +747,9 @@ export function OrbitTheatre({
           mat.color.copy(c);
           mat.opacity = b.orbit.set.norad === sc!.norad[0] ? 0.75 : 0.35;
         } else if (b.kind === "tracked") {
-          col = new THREE.Color(sc ? "#a08878" : "#d08a5c");
-          mat.color.set("#ffb38a");
-          mat.opacity = sc ? 0.07 : 0.16;
+          col = new THREE.Color(sc ? "#a08878" : "#6f6a62");
+          mat.color.set(sc ? "#ffb38a" : "#9a948a");
+          mat.opacity = sc ? 0.07 : 0.05;
         } else {
           col = new THREE.Color("#7fa8d8");
           mat.opacity = 0.05;
@@ -1521,7 +1521,7 @@ export function OrbitTheatre({
     let zoomS = 0;
     let shieldS = 0;
     let deployT = 0; // the shield's rollout, 0 at its first year, 1 at its last
-    let fleetHeld = false; // the opening fleet view is up, or still playing back
+    let lightsVis = 0; // how much of the fleet's lights to show, 0..1
 
     // place everything once, so the first card can read a real altitude
     placeAll();
@@ -1565,11 +1565,11 @@ export function OrbitTheatre({
     let zoomPick = -1;
     const cube = new THREE.Mesh(
       new THREE.BoxGeometry(1, 1, 1),
-      new THREE.MeshStandardMaterial({ color: 0xd4a548, metalness: 0.85, roughness: 0.32 })
+      new THREE.MeshStandardMaterial({ color: 0xb9bec7, metalness: 0.8, roughness: 0.36 })
     );
     cube.add(new THREE.LineSegments(
       new THREE.EdgesGeometry(cube.geometry),
-      new THREE.LineBasicMaterial({ color: 0xf07427, transparent: true, opacity: 0.6 })
+      new THREE.LineBasicMaterial({ color: 0x5cd6ff, transparent: true, opacity: 0.7 })
     ));
     cube.scale.setScalar(CUBE);
     cube.visible = false;
@@ -1581,9 +1581,8 @@ export function OrbitTheatre({
     scene.add(new THREE.AmbientLight(0x51607a, 0.9));
     // a soft fill from the lens, as a film crew would light a model, so the
     // cube still reads when its sunlit side faces away
-    // the light bar on our craft: a point light just above it, red or blue
-    // as the bar flashes, so the cube's faces catch each pulse
-    const barLight = new THREE.PointLight(0xff3020, 0, CUBE * 8, 0);
+    // our beacon: a steady cyan point light just above the craft
+    const barLight = new THREE.PointLight(0x5cd6ff, 0, CUBE * 8, 0);
     scene.add(barLight);
     const fillLight = new THREE.DirectionalLight(0xa9bcff, 1.6);
     scene.add(fillLight);
@@ -1603,7 +1602,7 @@ export function OrbitTheatre({
     };
     type Light = {
       a: number; e: number; inc: number; raan: number; argp: number; M0: number; n: number;
-      order: number; rank: number; period: number; onAt: number;
+      order: number; rank: number; onAt: number;
       /** Share of its orbit a trail covers: at most two gaps back to the light behind. */
       trail: number;
     };
@@ -1628,8 +1627,6 @@ export function OrbitTheatre({
             M0: (k / sh.per) * TAU + (p / sh.planes) * (TAU / sh.per) * 0.5 + (sh.phase ?? 0) * (Math.PI / 180),
             order: shellNo * 0.22 + Math.random() * 0.8,
             rank: 0,
-            // where in the light bar's cycle this one starts
-            period: 2.6 + Math.random() * 2.4,
             onAt: -1,
             trail: Math.min(TRAIL_SHARE, 2 / sh.per),
           });
@@ -1650,6 +1647,31 @@ export function OrbitTheatre({
     trails.frustumCulled = false;
     trails.visible = false;
     scene.add(trails);
+    const fleetOrbitMat = new THREE.LineBasicMaterial({
+      color: new THREE.Color(`rgb(${ARQUS_RGB})`), transparent: true, opacity: 0,
+      depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const fleetOrbits = new THREE.Group();
+    {
+      const seen = new Set<string>();
+      const at = new THREE.Vector3();
+      for (const L of lights) {
+        const key = [L.a, L.e, L.inc, L.raan, L.argp].map((v) => v.toFixed(4)).join();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const pts: number[] = [];
+        for (let q = 0; q <= 240; q++) {
+          const E = (q / 240) * TAU;
+          perifocalToWorld(L.a * (Math.cos(E) - L.e), L.a * Math.sqrt(1 - L.e * L.e) * Math.sin(E), L.argp, L.inc, L.raan, at);
+          pts.push(at.x, at.y, at.z);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+        fleetOrbits.add(new THREE.Line(g, fleetOrbitMat));
+      }
+    }
+    fleetOrbits.visible = false;
+    scene.add(fleetOrbits);
     /** Seconds of shield time-lapse so far: how far our satellites have flown. */
     let shieldClock = 0;
     const trailA = new THREE.Vector3();
@@ -1658,7 +1680,6 @@ export function OrbitTheatre({
     /** Screen-space state per light, for the overlay to draw. */
     const shieldPos = new Float32Array(lights.length * 3);
     const shieldOn = new Float32Array(lights.length); // 0 down, else seconds up
-    const shieldBeep = new Float32Array(lights.length);
 
     /** Perifocal (x toward perigee) → three.js world, into out. */
     function perifocalToWorld(xp: number, yp: number, argp: number, inc: number, raan: number, out: THREE.Vector3) {
@@ -1672,25 +1693,11 @@ export function OrbitTheatre({
     }
 
     /**
-     * A police light bar, as a signal: two short red pulses, a gap, two short
-     * blue pulses, every LIGHT_BAR_S seconds. Positive is red, negative blue,
-     * the size how bright. Each light reads it at its own offset, so the sky
-     * never flashes in unison.
+     * Our craft's beacon in the overlay. Close up it is a steady cyan light
+     * just above the cube, sized with it; as the camera pulls back it shrinks
+     * to one more marked sentinel, drawn just as the fleet's are.
      */
-    const LIGHT_BAR_S = 1.4;
-    function lightBar(t: number) {
-      const f = (t % LIGHT_BAR_S) / LIGHT_BAR_S;
-      const pulse = (at: number) => Math.max(0, 1 - Math.abs(f - at) / 0.035);
-      return pulse(0.05) + pulse(0.17) - pulse(0.55) - pulse(0.67);
-    }
-
-    /**
-     * Our craft's light bar in the overlay. Close up it is a beacon sat just
-     * above the cube, sized with it; as the camera pulls back the cube shrinks
-     * away and the beacon with it, until it is one more small point flashing
-     * red and blue among the constellation, drawn just as they are.
-     */
-    function drawOwnBeacon(head: THREE.Vector3, bar: number) {
+    function drawOwnBeacon(head: THREE.Vector3) {
       const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
       const at = sample.copy(head).addScaledVector(up, CUBE * 0.9 * (1 - smooth(0.5, 0.95, shieldS)));
       if (hiddenByEarth(camera.position, at)) return;
@@ -1700,18 +1707,21 @@ export function OrbitTheatre({
       const d = Math.max(1e-9, camera.position.distanceTo(head));
       const cubePx = (CUBE / d) * (height / (2 * Math.tan((camera.fov * Math.PI) / 360)));
       const scale = Math.max(0, Math.min(1, cubePx / 40));
+      // a slow breath, never a flash
+      const breath = reduced ? 1 : 0.85 + 0.15 * Math.sin(performance.now() / 700);
       ctx.globalCompositeOperation = "lighter";
-      // the steady core, shrinking to the constellation's small dim point
-      const core = 2.5 + 10 * scale;
-      ctx.globalAlpha = 0.5 + 0.4 * scale;
-      ctx.drawImage(coreSprite, s.x - core, s.y - core, core * 2, core * 2);
-      if (Math.abs(bar) > 0.02) {
-        const r = (3 + 5 * Math.abs(bar)) * (1 + 9 * scale);
-        ctx.globalAlpha = Math.abs(bar) * 0.9;
-        ctx.drawImage(bar > 0 ? redSprite : blueSprite, s.x - r, s.y - r, r * 2, r * 2);
+      const core = (5 + 14 * scale) * breath;
+      ctx.globalAlpha = 0.7 + 0.3 * scale;
+      ctx.drawImage(oursSprite, s.x - core, s.y - core, core * 2, core * 2);
+      ctx.globalCompositeOperation = "source-over";
+      // far out, the same diamond every sentinel wears
+      if (scale < 0.4) {
+        ctx.globalAlpha = 0.85 * (1 - scale / 0.4);
+        ctx.strokeStyle = `rgb(${ARQUS_RGB})`;
+        ctx.lineWidth = 1;
+        diamond(s.x, s.y, 5, false);
       }
       ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
     }
 
     /** Kepler's equation for the eccentric anomaly; a few Newton steps. */
@@ -1747,7 +1757,6 @@ export function OrbitTheatre({
         if (L.onAt < 0) L.onAt = now;
         const age = now - L.onAt;
         shieldOn[k] = Math.max(1e-3, age);
-        shieldBeep[k] = lightBar(age + L.period);
         // the trail: back along the orbit, a fixed share of its period,
         // growing in over the first second so a new light drags it out
         const span = ((TAU / L.n) * L.trail) * Math.min(1, age);
@@ -1761,7 +1770,7 @@ export function OrbitTheatre({
           const a0 = Math.pow(1 - q / TRAIL_SEGMENTS, 1.6) * 0.3 * grow;
           const a1 = Math.pow(1 - (q + 1) / TRAIL_SEGMENTS, 1.6) * 0.3 * grow;
           const c = (k * TRAIL_SEGMENTS + q) * 8;
-          trailCol.set([0.5, 0.66, 0.85, a0, 0.5, 0.66, 0.85, a1], c);
+          trailCol.set([0.36, 0.84, 1, a0, 0.36, 0.84, 1, a1], c);
           trailB.copy(trailA);
         }
       });
@@ -1773,6 +1782,8 @@ export function OrbitTheatre({
     function hideShield() {
       trails.visible = false;
       shieldOn.fill(0);
+      // so the trails draw out again next time the fleet comes up
+      for (const L of lights) L.onAt = -1;
     }
 
     // sprites, drawn once: a soft round light in a given colour
@@ -1789,18 +1800,16 @@ export function OrbitTheatre({
       g.fillRect(0, 0, 64, 64);
       return c;
     };
-    const coreSprite = sprite("rgba(225,232,245,1)", "rgba(170,190,220,0.6)", "rgba(120,140,180,0.12)");
-    const redSprite = sprite("rgba(255,235,230,1)", "rgba(255,50,40,0.95)", "rgba(255,30,20,0.3)");
-    const blueSprite = sprite("rgba(230,240,255,1)", "rgba(40,110,255,0.95)", "rgba(30,90,255,0.3)");
+    const oursSprite = sprite("rgba(235,250,255,1)", "rgba(92,214,255,0.9)", "rgba(92,214,255,0.22)");
 
     /**
-     * Draws the shield in the overlay, not the 3D scene, so the grade and
-     * the blur leave it crisp: every light that is up is a small dim point,
-     * flashing red then blue like a police light bar.
+     * Draws the fleet in the overlay, not the 3D scene, so the grade and the
+     * blur leave it crisp. Every sentinel is a steady cyan light in a hollow
+     * diamond: the one mark that means "ours" everywhere on the page.
      */
-    function drawShield() {
+    function drawShield(vis: number) {
       const camPos = camera.position;
-      ctx.globalCompositeOperation = "lighter";
+      const pts: number[] = [];
       for (let k = 0; k < lights.length; k++) {
         const on = shieldOn[k];
         if (!on) continue;
@@ -1808,20 +1817,21 @@ export function OrbitTheatre({
         if (hiddenByEarth(camPos, sample)) continue;
         const s = toScreen(sample);
         if (!s || s.x < -10 || s.y < -10 || s.x > width + 10 || s.y > height + 10) continue;
-        const settle = Math.min(1, on / 0.2);
-        // the steady light: small and dim, so the sky does not glitter
-        ctx.globalAlpha = 0.5 * settle;
-        ctx.drawImage(coreSprite, s.x - 2.5, s.y - 2.5, 5, 5);
-        // the light bar: red then blue (none with reduced motion)
-        const bar = reduced ? 0 : shieldBeep[k];
-        if (Math.abs(bar) > 0.02) {
-          const r = 3 + 5 * Math.abs(bar);
-          ctx.globalAlpha = settle * Math.abs(bar) * 0.9;
-          ctx.drawImage(bar > 0 ? redSprite : blueSprite, s.x - r, s.y - r, r * 2, r * 2);
-        }
+        pts.push(s.x, s.y, Math.min(1, on / 0.35) * vis);
+      }
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < pts.length; i += 3) {
+        ctx.globalAlpha = 0.95 * pts[i + 2];
+        ctx.drawImage(oursSprite, pts[i] - 5, pts[i + 1] - 5, 10, 10);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = `rgb(${ARQUS_RGB})`;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i += 3) {
+        ctx.globalAlpha = 0.7 * pts[i + 2];
+        diamond(pts[i], pts[i + 1], 5, false);
       }
       ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
     }
 
     /**
@@ -1846,9 +1856,15 @@ export function OrbitTheatre({
       out.quat.setFromRotationMatrix(lookM);
     }
 
+    const fleetOn = () => (opts.current.drive?.current?.fleet ?? 0) > 0;
+    /** The opening fleet view: far enough out for the long ellipses, and high. */
+    const fleetPose = (out: Pose) => overviewPose(out, narrow() ? 17 : 13.5, narrow() ? 0.45 : 1.6, sunW, 0.85);
+
     function poseOf(s: number, out: Pose) {
-      if (s < 0) overviewPose(out);
-      else poseFor(s, out);
+      if (s < 0) {
+        if (fleetOn()) fleetPose(out);
+        else overviewPose(out);
+      } else poseFor(s, out);
     }
 
     /** Blends two poses the way the flights do: log radius, bowed out. */
@@ -1858,8 +1874,22 @@ export function OrbitTheatre({
       const qb = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tmpB.copy(B.pos).normalize());
       const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(qa.slerp(qb, e));
       const r = Math.exp(Math.log(rA) + (Math.log(rB) - Math.log(rA)) * e) * (1 + bow * Math.sin(Math.PI * e));
+      // Aim at a blend of what each pose looks at, not a slerp of the two
+      // orientations, which can face empty space halfway through.
+      const fA = new THREE.Vector3(0, 0, -1).applyQuaternion(A.quat);
+      const fB = new THREE.Vector3(0, 0, -1).applyQuaternion(B.quat);
+      // the aim follows the distance covered, not the time: on a long dive
+      // in, most of the closing comes late, and the eye must be on the
+      // target by then
+      const rNow = Math.exp(Math.log(rA) + (Math.log(rB) - Math.log(rA)) * e);
+      const w = Math.abs(rB - rA) > 0.5 ? Math.max(0, Math.min(1, (rNow - rA) / (rB - rA))) : e;
+      const look = new THREE.Vector3().copy(A.pos).addScaledVector(fA, rA)
+        .lerp(new THREE.Vector3().copy(B.pos).addScaledVector(fB, rB), w);
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(A.quat)
+        .lerp(new THREE.Vector3(0, 1, 0).applyQuaternion(B.quat), w).normalize();
       out.pos.copy(dir).multiplyScalar(r);
-      out.quat.copy(A.quat).slerp(B.quat, e);
+      lookM.lookAt(out.pos, look, up);
+      out.quat.setFromRotationMatrix(lookM);
     }
 
     /**
@@ -1890,21 +1920,21 @@ export function OrbitTheatre({
       // has played all the way back. The zoom also waits for a flight to land.
       const toward = (v: number, goal: number, secs: number) =>
         reduced ? goal : goal > v ? Math.min(goal, v + dt / secs) : Math.max(goal, v - dt / secs);
-      // `fleet` is the opening move: straight out to the far view with the
-      // whole fleet already up, no close-up first and no rollout. It holds the
-      // lights while it plays back, so the fleet fades with the pull-in.
-      const fleetGoal = to === null && at === -1 ? D?.fleet ?? 0 : 0;
-      if (fleetGoal > 0) fleetHeld = true;
-      else if (shieldS === 0) fleetHeld = false;
-      const zoomGoal = fleetHeld ? 0 : shieldS > 0 ? 1 : D?.zoom ?? 0;
-      const shieldGoal = fleetGoal > 0 ? 1 : zoomS >= 1 ? D?.shield ?? 0 : 0;
+      const zoomGoal = shieldS > 0 ? 1 : D?.zoom ?? 0;
+      const shieldGoal = zoomS >= 1 ? D?.shield ?? 0 : 0;
       if (to === null) zoomS = toward(zoomS, zoomGoal, ZOOM_SECONDS);
-      shieldS = toward(shieldS, shieldGoal, SHIELD_SECONDS);
+      // in flight the far view's light and sky hand back quickly
+      shieldS = toward(shieldS, shieldGoal, to === null ? SHIELD_SECONDS : 1.4);
+      // The fleet is up in the opening view (the stage itself, when the page
+      // asks for it) and in the shield. Its lights fade, never pop.
+      const fleetView = fleetOn() && (to ?? at) === -1;
+      lightsVis = toward(lightsVis, fleetView || shieldS > 0 ? 1 : 0, fleetView ? 1.6 : 0.9);
       // the rollout runs once the camera is out, and rewinds fast on leaving
       const rollout = SECONDS_PER_YEAR * (DEPLOY_SHARE.length - 1);
-      if (fleetHeld) deployT = 1;
-      else if (shieldGoal > 0 && shieldS >= 1) deployT = reduced ? 1 : Math.min(1, deployT + dt / rollout);
-      else if (shieldGoal === 0) deployT = reduced ? 0 : Math.max(0, deployT - dt / 0.6);
+      if (fleetView) deployT = reduced ? 1 : Math.min(1, deployT + dt / 0.9);
+      else if (shieldGoal > 0 && shieldS >= 0.7) deployT = reduced ? 1 : Math.min(1, deployT + dt / rollout);
+      else if (shieldGoal === 0 && shieldS > 0) deployT = reduced ? 0 : Math.max(0, deployT - dt / 0.6);
+      else if (lightsVis === 0) deployT = 0;
       if (D) {
         D.year = DEPLOY_FROM + deployT * (DEPLOY_SHARE.length - 1);
         D.count = shieldS > 0 ? Math.round(deployedShare(deployT) * SHIELD_SIZE) : 0;
@@ -1947,10 +1977,7 @@ export function OrbitTheatre({
       // light eases over from the real Sun, so nothing jumps.
       if (shieldS > 0) {
         if (!farFrozen) { farSun.copy(sunW); farFrozen = true; }
-        // the opening fleet view sits closer and higher, so the long
-        // ellipses open out and fill the frame; the rollout keeps its far view
-        if (fleetHeld) overviewPose(poseFar, narrow() ? 19 : 13.5, 1.6, farSun, 0.85);
-        else overviewPose(poseFar, narrow() ? 22 : 17, 0.8, farSun);
+        overviewPose(poseFar, narrow() ? 22 : 17, 0.8, farSun);
         const fwdV = new THREE.Vector3(0, 0, -1).applyQuaternion(poseFar.quat);
         const upV = new THREE.Vector3(0, 1, 0).applyQuaternion(poseFar.quat);
         const rightV = new THREE.Vector3(1, 0, 0).applyQuaternion(poseFar.quat);
@@ -1977,14 +2004,19 @@ export function OrbitTheatre({
 
       // Where the page wants us. Start a flight if that is somewhere new.
       const want = Math.max(-1, Math.min(SCENES.length - 1, Math.round(O.stage)));
-      // no flight while the far view is up: it plays back first, then we fly
-      if (want !== (to ?? at) && shieldS === 0) {
-        if (to !== null) {
-          // redirected mid-air: fly on from exactly where the camera is
+      // One flight, from exactly where the camera is, whatever it was doing:
+      // mid-air, closed in, or out in the far view. Nothing unwinds first.
+      // a jump back past the close-up (the nav, a link) flies straight home
+      // too, instead of replaying the shield and the zoom in reverse
+      const skipBack = to === null && shieldS > 0 && (D?.zoom ?? 0) === 0;
+      if (want !== (to ?? at) || skipBack) {
+        if (to !== null || zoomS > 0 || shieldS > 0) {
           from = { kind: "fixed", pos: camera.position.clone(), quat: camera.quaternion.clone() };
         } else {
           from = { kind: "stage", s: at };
         }
+        zoomS = 0;
+        zoomPick = -1;
         to = want;
         slewT = 0;
         if (swarmIdx >= 0 && holdNow === Infinity) holdNow = phase; // the swarm starts to leave
@@ -2020,7 +2052,10 @@ export function OrbitTheatre({
         if (from.kind === "stage") poseOf(from.s, poseA);
         else { poseA.pos.copy(from.pos); poseA.quat.copy(from.quat); }
         poseOf(to, poseB);
-        blendPose(poseA, poseB, e, 1.1, poseA);
+        // swing out round the Earth between scenes; from or to the far view,
+        // fly nearly straight
+        const far = Math.max(poseA.pos.length(), poseB.pos.length()) > 8;
+        blendPose(poseA, poseB, e, far ? 0.12 : 1.1, poseA);
         camera.position.copy(poseA.pos);
         camera.quaternion.copy(poseA.quat);
         // hand the colours over halfway through the flight
@@ -2041,7 +2076,7 @@ export function OrbitTheatre({
       // order of arrival, that the camera can actually see, so the push-in
       // never runs through the Earth. Scrolling back to zero lets it go.
       if (zoomS === 0 && shieldS === 0) zoomPick = -1;
-      else if (zoomPick < 0 && F && swarmIdx >= 0) {
+      else if (to === null && zoomPick < 0 && F && swarmIdx >= 0) {
         const swarm = swarms[swarmIdx];
         // a fast scroll can outrun the swarm: bring it in, so there is one to pick
         phase = Math.max(phase, Math.max(...swarm.map((c) => c.delay)) + SWARM_ARRIVE);
@@ -2069,7 +2104,11 @@ export function OrbitTheatre({
           const e = ease(shieldS);
           blendPose(poseZ, poseFar, e, 0, poseA);
           const farLook = new THREE.Vector3(0, 0, -1).applyQuaternion(poseFar.quat).multiplyScalar(poseFar.pos.length()).add(poseFar.pos);
-          const look = new THREE.Vector3().copy(head ?? farLook).lerp(farLook, ease(Math.min(1, shieldS * 4)));
+          // eye on the craft, then the Earth while still close (so the frame
+          // is never empty), then out to the far view's own framing
+          const look = new THREE.Vector3().copy(head ?? ORIGIN)
+            .lerp(ORIGIN, smooth(0.08, 0.45, shieldS))
+            .lerp(farLook, smooth(0.45, 1, shieldS));
           const up = new THREE.Vector3(0, 1, 0).applyQuaternion(poseZ.quat)
             .lerp(new THREE.Vector3(0, 1, 0).applyQuaternion(poseFar.quat), e).normalize();
           lookM.lookAt(poseA.pos, look, up);
@@ -2091,17 +2130,19 @@ export function OrbitTheatre({
       sunLight.target.position.copy(cube.position);
       fillLight.position.copy(camera.position);
       fillLight.target.position.copy(cube.position);
-      // our craft's light bar, the same one each sentinel in the shield runs
-      const ownBar = reduced || !head ? 0 : lightBar(performance.now() / 1000);
+      // our craft's beacon: steady, the colour of the fleet
       if (head) barLight.position.copy(head).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), CUBE * 1.1);
-      barLight.color.set(ownBar >= 0 ? 0xff3020 : 0x2a6cff);
-      barLight.intensity = cube.visible ? 6 * Math.abs(ownBar) : 0;
-      const shieldUp = shieldS > 0.001;
+      barLight.intensity = cube.visible ? 0.8 : 0;
+      const shieldUp = lightsVis > 0.001;
       if (shieldUp) {
-        if (!reduced) shieldClock += dt * SHIELD_TIMELAPSE;
+        // calmer in the opening view; quick in the rollout
+        if (!reduced) shieldClock += dt * (shieldS > 0 ? SHIELD_TIMELAPSE : 700);
         updateShield(deployT);
+        (trails.material as THREE.LineBasicMaterial).opacity = lightsVis;
       }
       else hideShield();
+      fleetOrbits.visible = shieldUp;
+      fleetOrbitMat.opacity = 0.14 * lightsVis;
 
       camera.updateMatrixWorld();
       sunView.copy(sunW).transformDirection(camera.matrixWorldInverse);
@@ -2116,8 +2157,11 @@ export function OrbitTheatre({
         const over = Math.max(Math.abs(sunScreen.x), Math.abs(sunScreen.y)) - 1;
         wantFlare = Math.max(0, Math.min(1, 1 - over / 0.6));
       }
+      // no flare while the camera pulls back from the close-up: the light is
+      // still swinging round, and a flare there whites out the frame
+      if (shieldS > 0 && shieldS < 1) wantFlare = 0;
       // quick to rise in the shield, where the Sun only crosses for a moment
-      sunVis += (wantFlare - sunVis) * Math.min(1, dt * (shieldS > 0 ? 14 : 4));
+      sunVis += (wantFlare - sunVis) * Math.min(1, dt * (shieldS >= 1 ? 14 : 3));
       grade.uniforms.uSun.value.set(sunScreen.x * 0.5 + 0.5, sunScreen.y * 0.5 + 0.5);
       grade.uniforms.uSunVis.value = sunVis;
       composer.render();
@@ -2128,8 +2172,8 @@ export function OrbitTheatre({
       hudFade = 1 - smooth(0, 0.25, zoomS + shieldS);
       zoomCraft = zoomS > 0.12 || shieldS > 0 ? zoomPick : -1;
       drawHud(swarmIdx, phase, settled, F);
-      if (shieldUp) drawShield();
-      if (head && (zoomS > 0.02 || shieldS > 0)) drawOwnBeacon(head, ownBar);
+      if (shieldUp) drawShield(lightsVis);
+      if (head && (zoomS > 0.02 || shieldS > 0)) drawOwnBeacon(head);
       tickCard(performance.now());
     }
 

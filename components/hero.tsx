@@ -13,6 +13,22 @@ const LOGO = `${BASE}/assets/arqus-wordmark-white-cropped.png`;
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 
 /** The opening readout: a terminal printout, one dotted leader per line. */
+/** The key: one mark means ours everywhere on the page. */
+function Key({ threat = false, className = "" }: { threat?: boolean; className?: string }) {
+  return (
+    <ul className={`arq-key ${className}`} aria-label="Key">
+      <li>
+        <i className="arq-key__ours" aria-hidden="true" />
+        Arqus sentinel
+      </li>
+      <li>
+        <i className={threat ? "arq-key__threat" : "arq-key__other"} aria-hidden="true" />
+        {threat ? "Threat" : "Other satellites"}
+      </li>
+    </ul>
+  );
+}
+
 const FLEET_READOUT: [string, string][] = [
   ["Sentinels", String(SHIELD_SIZE)],
   ["Reach", "LEO to GEO"],
@@ -99,7 +115,6 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
       const step = Math.round(window.scrollY / window.innerHeight);
       setInThreats(step >= 1);
       setKeysOn(step === 1);
-      drive.current.fleet = step === 0 ? 1 : 0;
       drive.current.zoom = step >= 2 ? 1 : 0;
       drive.current.shield = step >= 3 ? 1 : 0;
     };
@@ -224,6 +239,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                 </div>
               ))}
             </dl>
+            <Key />
             <p className="arq-tag">Illustrative orbits</p>
           </div>
           <div className="arq-hero__bottom arq-hero__copy">
@@ -242,6 +258,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
               single satellite to dodge, but a fleet that keeps order: wherever something moves, one
               of them is already close.
             </p>
+            <Key className="arq-key--phone" />
           </div>
           <Backers />
           <span className="arq-hero__cue" aria-hidden="true">
@@ -283,6 +300,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                   {pad(idx + 1)} / {pad(SCENES.length)}
                 </span>
               </div>
+              <Key threat />
               <p className="arq-tag arq-tag--quiet">Public reporting · readings illustrative</p>
             </div>
           </section>
@@ -292,7 +310,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
             <div className="arq-hero__bottom arq-hero__copy">
               <h2 className="arq-threats__title">Within reach.</h2>
               <p className="arq-threats__story">
-                Every light you saw around that target is one of ours. When it moves, the nearest
+                Every cyan light around that target is one of ours. When it moves, the nearest
                 sentinel is already close enough to turn and meet it.
               </p>
               <p className="arq-tag arq-tag--quiet">Stand-in model · our spacecraft is not shown</p>
@@ -307,6 +325,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                 <span className="arq-shield__of">/ {pad(SHIELD_SIZE, 3)}</span>
               </span>
               <span className="arq-tag">Sentinels in orbit</span>
+              <Key />
             </div>
             <div className="arq-hero__bottom arq-hero__copy">
               <h2 className="arq-threats__title">

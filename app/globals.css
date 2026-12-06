@@ -698,6 +698,8 @@ html { scroll-behavior: smooth; }
 @font-face { font-family: "Tektur"; src: url("/fonts/tektur/Tektur[wdth,wght].ttf") format("truetype"); font-weight: 400 900; font-stretch: 75% 100%; font-display: swap; }
 @font-face { font-family: "Departure Mono"; src: url("/fonts/departure-mono/DepartureMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 :root {
+  /* everything of ours, on the canvas and off it: friendly cyan */
+  --ours: #5CD6FF;
   --font-count: "Tektur", var(--font-sans);
   --font-readout: "Departure Mono", ui-monospace, monospace;
 }
@@ -723,7 +725,7 @@ html { scroll-behavior: smooth; }
 }
 .arq-readout__row:first-child dd {
   font-family: var(--font-count); font-weight: 700; font-size: 34px; line-height: 0.9;
-  letter-spacing: 0; color: var(--orange-300); font-variant-numeric: tabular-nums;
+  letter-spacing: 0; color: var(--ours); font-variant-numeric: tabular-nums;
   text-shadow: 0 0 24px rgba(240,116,39,0.35);
 }
 
@@ -759,8 +761,8 @@ html { scroll-behavior: smooth; }
 .arq-shield__count {
   display: flex; align-items: baseline; gap: 12px;
   font-family: var(--font-count); font-weight: 700; font-variant-numeric: tabular-nums;
-  font-size: clamp(88px, 11vw, 176px); line-height: 0.86; color: var(--orange-300);
-  text-shadow: 0 0 40px rgba(240,116,39,0.35);
+  font-size: clamp(88px, 11vw, 176px); line-height: 0.86; color: var(--ours);
+  text-shadow: 0 0 40px rgba(92,214,255,0.3);
 }
 .arq-shield__of { font-size: 0.24em; font-weight: 500; color: rgba(225,224,204,0.6); letter-spacing: 0.04em; }
 
@@ -1134,3 +1136,26 @@ html { scroll-behavior: smooth; }
    way the postings mark it in their details */
 .arq-section__require { max-width: 52ch; margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: var(--bone); }
 .arq-section__require u { text-decoration-color: var(--orange-500); text-underline-offset: 4px; }
+
+/* the key: a hollow diamond is ours, everywhere on the page */
+.arq-key {
+  display: flex; gap: 18px; margin: 0; padding: 0; list-style: none;
+  font-family: var(--font-readout); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(225,224,204,0.7);
+}
+.arq-key li { display: flex; align-items: center; gap: 8px; }
+.arq-key i { display: block; flex: none; }
+.arq-key__ours {
+  width: 8px; height: 8px; border: 1px solid var(--ours); transform: rotate(45deg);
+  background: radial-gradient(circle, var(--ours) 0 1.5px, transparent 2px);
+  box-shadow: 0 0 8px rgba(92,214,255,0.55);
+}
+.arq-key__other { width: 4px; height: 4px; border-radius: 50%; background: #8f897f; }
+.arq-key__threat { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #FF5E8A; }
+.arq-hero__copy .arq-key { margin: 18px 0 10px; }
+.arq-key--phone { display: none; }
+@media (max-width: 767px) {
+  /* on a phone the readout would sit on the backers: the key moves under the copy */
+  .arq-fleet__readout { display: none; }
+  .arq-key--phone { display: flex; }
+}
