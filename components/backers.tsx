@@ -8,7 +8,7 @@
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type Backer = {
+export type Backer = {
   name: string;
   src: string;
   fx: "invert" | "none";
@@ -17,7 +17,7 @@ type Backer = {
   href?: string;
 };
 
-const BACKERS: Backer[] = [
+export const BACKERS: Backer[] = [
   { name: "ESA Business Incubation Centre Bavaria", src: "esa-bic.avif", fx: "invert", h: 84, href: "https://www.esa-bic.de/" },
   { name: "EXIST, Federal Ministry for Economic Affairs and Energy", src: "exist-bmwe.avif", fx: "invert", h: 96, href: "https://www.exist.de/" },
   { name: "Bayern Innovativ", src: "bayern-innovativ.png", fx: "none", h: 54, href: "https://www.bayern-innovativ.de/" },
@@ -38,7 +38,7 @@ function Row({ copy = false }: { copy?: boolean }) {
       {BACKERS.map((b) => {
         const img = (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={`${BASE}/assets/backers/${b.src}`} alt={copy ? "" : b.name} style={{ height: b.h }} />
+          <img src={`${BASE}/assets/backers/${b.src}`} alt={copy ? "" : b.name} style={{ "--h": b.h } as React.CSSProperties} />
         );
         return (
           <li key={b.src} className="arq-backers__logo" data-fx={b.fx}>
@@ -60,7 +60,7 @@ function Row({ copy = false }: { copy?: boolean }) {
 export default function Backers({ className = "" }: { className?: string }) {
   return (
     <div className={`arq-backers ${className}`}>
-      <span className="arq-backers__kicker">Backed by</span>
+      <span className="arq-label arq-backers__kicker">Backed by</span>
       {/* the row twice, so the loop never shows a seam */}
       <div className="arq-backers__track">
         <div className="arq-backers__lane">
