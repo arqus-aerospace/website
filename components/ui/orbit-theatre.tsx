@@ -1571,6 +1571,14 @@ export function OrbitTheatre({
       new THREE.EdgesGeometry(cube.geometry),
       new THREE.LineBasicMaterial({ color: 0x5cd6ff, transparent: true, opacity: 0.7 })
     ));
+    {
+      const wing = new THREE.MeshStandardMaterial({ color: 0x22355a, metalness: 0.55, roughness: 0.4 });
+      for (const side of [-1, 1]) {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.05, 0.62), wing);
+        w.position.x = side * 1.12;
+        cube.add(w);
+      }
+    }
     cube.scale.setScalar(CUBE);
     cube.visible = false;
     scene.add(cube);
@@ -1834,6 +1842,145 @@ export function OrbitTheatre({
       ctx.globalAlpha = 1;
     }
 
+    /* --- the close-up, redacted: our spacecraft is never shown ------------- */
+    const mosaic = document.createElement("canvas");
+    const mctx = mosaic.getContext("2d")!;
+    const MONO = '"Departure Mono", ui-monospace, monospace';
+    const corner = new THREE.Vector3();
+    /** Extent of the craft in its own units: body and wings. */
+    const CRAFT_X = 1.7, CRAFT_Y = 0.55, CRAFT_Z = 0.55;
+    const CAPS = [
+      { label: "DIRECTED ENERGY", at: new THREE.Vector3(0, 0.5, 0), icon: "beam" as const },
+      { label: "ELECTRONIC WARFARE", at: new THREE.Vector3(1.6, 0, 0), icon: "waves" as const },
+    ];
+
+    function capIcon(kind: "beam" | "waves", x: number, y: number) {
+      ctx.beginPath();
+      if (kind === "beam") {
+        // an emitter and its beam
+        ctx.rect(x, y - 3.5, 4, 7);
+        ctx.moveTo(x + 6, y); ctx.lineTo(x + 18, y);
+        ctx.moveTo(x + 14, y - 3); ctx.lineTo(x + 18, y); ctx.lineTo(x + 14, y + 3);
+        ctx.moveTo(x + 7, y - 3.5); ctx.lineTo(x + 13, y - 3.5);
+        ctx.moveTo(x + 7, y + 3.5); ctx.lineTo(x + 13, y + 3.5);
+        ctx.stroke();
+      } else {
+        // a source and its waves
+        ctx.arc(x + 2, y, 1.6, 0, TAU);
+        ctx.fill();
+        ctx.beginPath();
+        for (const r of [5, 9, 13]) {
+          ctx.moveTo(x + 2 + r * Math.cos(-0.7), y + r * Math.sin(-0.7));
+          ctx.arc(x + 2, y, r, -0.7, 0.7);
+        }
+        ctx.stroke();
+      }
+    }
+
+    /**
+     * Over the close-up: the craft's patch of the frame, resampled into
+     * coarse blocks, with corner brackets, a REDACTED chip, and callouts
+     * pinned to points on the craft, so they follow it as it turns.
+     */
+    function drawCraftIntel(vis: number) {
+      if (!cube.visible || vis <= 0.01) return;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const sx of [-CRAFT_X, CRAFT_X]) for (const sy of [-CRAFT_Y, CRAFT_Y]) for (const sz of [-CRAFT_Z, CRAFT_Z]) {
+        const s = toScreen(corner.set(sx, sy, sz).applyMatrix4(cube.matrixWorld));
+        if (!s) return;
+        x0 = Math.min(x0, s.x); y0 = Math.min(y0, s.y); x1 = Math.max(x1, s.x); y1 = Math.max(y1, s.y);
+      }
+      const pad = 0.06 * Math.max(x1 - x0, y1 - y0);
+      x0 = Math.max(0, Math.floor(x0 - pad)); y0 = Math.max(0, Math.floor(y0 - pad));
+      x1 = Math.min(width, Math.ceil(x1 + pad)); y1 = Math.min(height, Math.ceil(y1 + pad));
+      const w = x1 - x0, h = y1 - y0;
+      if (w < 8 || h < 8) return;
+      const size = Math.max(w, h);
+      const fade = vis * smooth(50, 140, size);
+      if (fade <= 0.01) return;
+
+      // the mosaic, sampled from the frame just rendered
+      const gl = renderer.domElement;
+      const k = gl.width / width;
+      const block = Math.max(6, size / 15);
+      const nx = Math.max(2, Math.round(w / block)), ny = Math.max(2, Math.round(h / block));
+      mosaic.width = nx; mosaic.height = ny;
+      mctx.imageSmoothingEnabled = true;
+      mctx.drawImage(gl, x0 * k, y0 * k, w * k, h * k, 0, 0, nx, ny);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = fade;
+      ctx.drawImage(mosaic, 0, 0, nx, ny, x0, y0, w, h);
+      // a faint grid on the blocks, so it reads as deliberate
+      ctx.strokeStyle = "rgba(0,0,0,0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 1; i < nx; i++) { const gx = x0 + (i * w) / nx; ctx.moveTo(gx, y0); ctx.lineTo(gx, y1); }
+      for (let j = 1; j < ny; j++) { const gy = y0 + (j * h) / ny; ctx.moveTo(x0, gy); ctx.lineTo(x1, gy); }
+      ctx.stroke();
+
+      // corner brackets and the chip
+      const cy = `rgba(${ARQUS_RGB},${0.9 * fade})`;
+      ctx.strokeStyle = cy;
+      ctx.fillStyle = cy;
+      const L = Math.min(18, size * 0.12);
+      ctx.beginPath();
+      for (const [cx, cyy, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+        ctx.moveTo(cx + dx * L, cyy); ctx.lineTo(cx, cyy); ctx.lineTo(cx, cyy + dy * L);
+      }
+      ctx.stroke();
+      ctx.font = `400 10px ${MONO}`;
+      ctx.letterSpacing = "0.12em";
+      ctx.textBaseline = "middle";
+      const chip = "REDACTED";
+      const cw = ctx.measureText(chip).width + 12;
+      const chipY = y0 > 22 ? y0 - 12 : y0 + 12;
+      ctx.fillRect(x0, chipY - 8, cw, 16);
+      ctx.fillStyle = `rgba(3,6,17,${fade})`;
+      ctx.fillText(chip, x0 + 6, chipY + 0.5);
+
+      // the callouts: a column beside the box, or under it if there is no room
+      ctx.font = `400 11px ${MONO}`;
+      const tw = Math.max(...CAPS.map((c) => ctx.measureText(c.label).width)) + 30;
+      const right = width - x1 > tw + 40;
+      const left = !right && x0 > tw + 40;
+      CAPS.forEach((c, i) => {
+        const a = toScreen(corner.copy(c.at).applyMatrix4(cube.matrixWorld));
+        if (!a) return;
+        let lx: number, ly: number;
+        if (right || left) {
+          lx = right ? x1 + 34 : x0 - 34 - tw;
+          ly = y0 + h * (i === 0 ? 0.28 : 0.72);
+        } else {
+          lx = Math.max(16, Math.min(width - tw - 16, x0));
+          ly = Math.min(height - 90 - 24 * (CAPS.length - 1), y1 + 24) + i * 24;
+        }
+        const ex = right ? lx - 8 : left ? lx + tw + 8 : lx - 8;
+        // pin on the craft, leader to the label
+        ctx.strokeStyle = cy;
+        ctx.fillStyle = cy;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 3.5, 0, TAU);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(ex, ly);
+        ctx.lineTo(right || (!left) ? lx - 2 : lx + tw + 2, ly);
+        ctx.stroke();
+        // a dark plate, so the label reads over a bright limb
+        ctx.fillStyle = `rgba(3,6,17,${0.72 * fade})`;
+        ctx.fillRect(lx - 4, ly - 10, tw + 4, 20);
+        ctx.fillStyle = cy;
+        capIcon(c.icon, lx, ly);
+        ctx.fillStyle = `rgba(225,224,204,${fade})`;
+        ctx.fillText(c.label, lx + 28, ly + 0.5);
+      });
+      ctx.restore();
+      ctx.letterSpacing = "0px";
+      ctx.textBaseline = "alphabetic";
+    }
+
     /**
      * The opening shot: the whole Earth from a few radii out, mostly day side
      * with the terminator in frame, drifting slowly. Sat right of centre so
@@ -1902,7 +2049,7 @@ export function OrbitTheatre({
       const back = new THREE.Vector3().copy(base.pos).sub(head);
       const d0 = Math.max(1e-6, back.length());
       back.divideScalar(d0);
-      const d = Math.exp(Math.log(d0) + (Math.log(CUBE * 4.2) - Math.log(d0)) * e);
+      const d = Math.exp(Math.log(d0) + (Math.log(CUBE * (narrow() ? 13 : 9)) - Math.log(d0)) * e);
       out.pos.copy(head).addScaledVector(back, d);
       const up = new THREE.Vector3(0, 1, 0).applyQuaternion(base.quat);
       lookM.lookAt(out.pos, head, up);
@@ -2123,8 +2270,8 @@ export function OrbitTheatre({
       cube.visible = !!head && (zoomS > 0.02 || shieldS > 0) && shieldS < 0.98;
       if (cube.visible && head) {
         cube.position.copy(head);
-        cube.rotation.x += dt * 0.35;
-        cube.rotation.y += dt * 0.6;
+        cube.rotation.x += dt * 0.12;
+        cube.rotation.y += dt * 0.3;
       }
       sunLight.position.copy(sunW).multiplyScalar(10).add(cube.position);
       sunLight.target.position.copy(cube.position);
@@ -2174,6 +2321,7 @@ export function OrbitTheatre({
       drawHud(swarmIdx, phase, settled, F);
       if (shieldUp) drawShield(lightsVis);
       if (head && (zoomS > 0.02 || shieldS > 0)) drawOwnBeacon(head);
+      drawCraftIntel(smooth(0.55, 0.95, zoomS) * (1 - smooth(0, 0.2, shieldS)));
       tickCard(performance.now());
     }
 

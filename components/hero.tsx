@@ -313,7 +313,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                 Every cyan light around that target is one of ours. When it moves, the nearest
                 sentinel is already close enough to turn and meet it.
               </p>
-              <p className="arq-tag arq-tag--quiet">Stand-in model · our spacecraft is not shown</p>
+              <p className="arq-tag arq-tag--quiet">Our spacecraft · redacted</p>
             </div>
           </section>
 
