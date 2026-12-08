@@ -1,0 +1,17 @@
+Imagery in this folder: NASA, public domain (not subject to US copyright).
+NASA media usage guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/
+No NASA endorsement is stated or implied. None of it shows Arqus hardware.
+Source: NASA Image and Video Library, https://images.nasa.gov/details/<id>
+
+orbit.mp4, orbit-poster.jpg    jsc2022m000172_Earth_in_4K_Expedition_65_Edition, 32:28-32:46, cropped, 1080p
+sunrise.mp4, sunrise-poster.jpg jsc2022m000172_Earth_in_4K_Expedition_65_Edition, 27:36-27:49, 1080p
+europe-night.jpg     iss067e302248   (ISS, Expedition 67, 2022)
+med-night.jpg        iss072e000922   Night Lights Along the Mediterranean Sea (2024)
+smallsat-deploy.jpg  iss068e025794   (ISS, Expedition 68, 2022)
+array-limb.jpg       iss052e004998   (ISS, Expedition 52, 2017)
+aurora.jpg           iss072e159172   The aurora borealis blankets the Earth (2024)
+sunrise-limb.jpg     iss023e057948   (ISS, Expedition 23, 2010)
+laser-moon.jpg       GSFC_20171208_Archive_e001974  NASA Goddard laser ranging, Observe the Moon Night
+laser-beams.jpg      GSFC_20171208_Archive_e001973  NASA Goddard laser show, Observe the Moon Night
+dish-night.jpg       PIA17792        Goldstone 70-m antenna (NASA/JPL-Caltech)
+dishes-madrid.jpg    PIA26147        Deep Space Network antennas, Madrid (NASA/JPL-Caltech)

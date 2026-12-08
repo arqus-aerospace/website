@@ -1,0 +1,26 @@
+Image credits for /assets/thesis/
+filename | title | creator | date | licence | source page URL
+All images were downloaded from Wikimedia Commons and resized to about 2400 px on the long side. Two of them were also cropped, as marked.
+
+altdorfer-issus.jpg | The Battle of Alexander at Issus (Alexanderschlacht), Alte Pinakothek, Munich | Albrecht Altdorfer | 1529 | Public domain | https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg
+altdorfer-issus-detail.jpg | The Battle of Alexander at Issus, detail of the sky and curving horizon (cropped by us) | Albrecht Altdorfer | 1529 | Public domain | https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg
+bayeux-tapestry-hastings.jpg | Bayeux Tapestry, scene 51: Battle of Hastings, Norman knights and archers | Anonymous (embroidery); photograph by Myrabella (released into the public domain) | 1070s; photo 2013 | Public domain | https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg
+uccello-san-romano.jpg | The Battle of San Romano (Niccolo Mauruzi da Tolentino), National Gallery, London | Paolo Uccello | c. 1438-40 | Public domain | https://commons.wikimedia.org/wiki/File:San_Romano_Battle_(Paolo_Uccello,_London)_01.jpg
+kaulbach-salamis.jpg | Die Seeschlacht bei Salamis (The Battle of Salamis) | Wilhelm von Kaulbach | 1868 | Public domain | https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG
+turner-trafalgar.jpg | The Battle of Trafalgar, 21 October 1805, Royal Museums Greenwich (BHC0565) | J. M. W. Turner | 1822-24 | Public domain | https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805_RMG_BHC0565.tiff
+wright-first-flight-1903.jpg | First powered flight of the Wright Flyer, Kitty Hawk, North Carolina (Library of Congress ppprs.00626) | John T. Daniels | 1903-12-17 | Public domain | https://commons.wikimedia.org/wiki/File:First_flight2.jpg
+spad-xiii-94th-aero-1918.jpg | 94th Aero Squadron pilots with SPAD XIII fighters, Rembercourt, France (Gorrell's History, US National Archives) | Air Service, United States Army | 1918 | Public domain | https://commons.wikimedia.org/wiki/File:94th_Aero_Squadron_-_SPAD_XIII_Rembercourt.jpg
+b17-formation-contrails.jpg | Boeing B-17F Flying Fortresses in flight with contrails (Smithsonian NASM) | Sgt. Stanley M. Smith, United States Army Air Forces | 1943-09-27 | Public domain | https://commons.wikimedia.org/wiki/File:Boeing_B-17F_Flying_Fortresses_in_flight_with_contrails.jpg
+v2-bumper8-launch-1950.jpg | Bumper 8 (captured V-2 with WAC Corporal upper stage), first launch from Cape Canaveral (GPN-2000-000613) | NASA / U.S. Army | 1950-07-24 | Public domain | https://commons.wikimedia.org/wiki/File:Bumper8_launch-GPN-2000-000613.jpg
+sputnik-1.jpg | Sputnik 1 (replica) on black background | NSSDC, NASA | 2004 (photo); satellite launched 1957 | Public domain | https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg
+earthrise-apollo8.jpg | Earthrise (AS08-14-2383), Apollo 8 | NASA / Bill Anders | 1968-12-24 | Public domain | https://commons.wikimedia.org/wiki/File:NASA_Earthrise_AS08-14-2383_Apollo_8_1968-12-24.jpg
+iss-earth-limb-night.jpg | ISS-47: Earth's limb during a starry night pass above the Indian Ocean | NASA | 2016-03-02 | Public domain | https://commons.wikimedia.org/wiki/File:ISS-47_Earth%E2%80%99s_limb_during_a_starry_night_pass_above_the_Indian_Ocean.jpg
+gps-iii-satellite.jpg | GPS Block IIIA satellite in orbit (artist's rendering) | U.S. Air Force | 2010-08-25 | Public domain | https://commons.wikimedia.org/wiki/File:GPS_Block_IIIA.jpg
+falcon9-starlink-launch.jpg | Falcon 9 Starlink 4-43 launch, Vandenberg (USSF ID 240310-X-KD758-1002) | U.S. Space Force photo by Joshua Conti | 2024-03-10 | Public domain | https://commons.wikimedia.org/wiki/File:Falcon_9_Starlink_4-43_Launch_(8281484).jpg
+esa-cebreros-antenna.jpg | Cebreros 35 m deep-space antenna, Spain (ESTRACK) | ESA | 2006-11-03 | CC BY-SA 3.0 IGO | https://commons.wikimedia.org/wiki/File:Cebreros_antenna_ESA231119.jpg
+nasa-tracked-debris.jpg | Tracking Satellites and Space Debris in Earth Orbit (Feb 2024), "all trackable" (still frame, cropped by us to remove a caption) | NASA Scientific Visualization Studio (Kel Elkins, Jessica Ende, Charles Fisher, Christina Mitchell) | 2024 | Public domain | https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_2160p60).webm
+nasa-starlink-constellation.jpg | Tracking Satellites and Space Debris in Earth Orbit (Feb 2024), Starlink constellation (still frame) | NASA Scientific Visualization Studio (Kel Elkins, Jessica Ende, Charles Fisher, Christina Mitchell) | 2024 | Public domain | https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_starlink_2160p60).webm
+
+Required attribution on the page:
+esa-cebreros-antenna.jpg: "ESA, CC BY-SA 3.0 IGO". The licence also requires saying that the image was resized.
+All other images are public domain, so attribution is not legally required. A credit line is still good practice.

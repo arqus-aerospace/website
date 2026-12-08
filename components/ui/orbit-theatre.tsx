@@ -8,6 +8,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { buildEffects, buildSentinel, buildTarget } from "./orbit-craft";
 import {
   MOON_RADIUS_KM,
   MU,
@@ -67,6 +68,14 @@ export interface OrbitTheatreProps extends React.HTMLAttributes<HTMLDivElement> 
   textureBase?: string;
   /** Let the pointer swing the camera. */
   interactive?: boolean;
+  /**
+   * A quiet backdrop: a smaller constellation (AMBIENT_SHELLS), each satellite
+   * launched from the ground to its perigee, its whole orbit then drawn as a
+   * ring and its name (Arqus 0, Arqus 1, ...) beside it. Steady lights (no red
+   * and blue light bars), no red launch, and it plays once: the complete fleet
+   * then stays, flying its rings.
+   */
+  ambient?: boolean;
 }
 
 /* --- Earth shading -------------------------------------------------------- */
@@ -274,7 +283,11 @@ const GRADE = {
 // circle), inclination, and planes spread evenly in node. The ellipses are
 // what make it a shield rather than a ring: they reach from low orbit up past
 // GEO, so nothing on the way up or down is out of sight. Illustrative.
-type Shell = { periKm: number; apoKm: number; inc: number; argp?: number; planes: number; per: number };
+type Shell = {
+  periKm: number; apoKm: number; inc: number; argp?: number; planes: number; per: number;
+  /** Offsets, in degrees, for the first plane's node and the first light's place on its orbit. */
+  raan?: number; phase?: number;
+};
 export const SHELLS: Shell[] = [
   { periKm: 550, apoKm: 550, inc: 53, planes: 24, per: 15 },
   { periKm: 800, apoKm: 800, inc: 97.6, planes: 12, per: 12 },
@@ -284,6 +297,25 @@ export const SHELLS: Shell[] = [
   { periKm: 24000, apoKm: 47500, inc: 63.4, argp: 270, planes: 4, per: 4 }, // Tundra-style
   { periKm: 35786, apoKm: 35786, inc: 0.1, planes: 1, per: 72 },
 ];
+/**
+ * The ambient backdrop's constellation: 50 satellites, each alone on a highly
+ * elliptical orbit (perigee 600-1,500 km, apogee 28,000-42,000 km). Nodes step
+ * by the golden angle and inclination, perigee direction and starting place are
+ * spread by low-discrepancy sequences, so the orbits fan out evenly round the
+ * Earth instead of bunching. Illustrative.
+ */
+const frac = (x: number) => x - Math.floor(x);
+export const AMBIENT_SHELLS: Shell[] = Array.from({ length: 50 }, (_, i) => ({
+  periKm: 600 + 900 * frac(i * 0.7548776662),
+  apoKm: 28000 + 14000 * frac(i * 0.5698402910),
+  // mostly prograde 45-80 degrees, every fifth one retrograde, for crossing tracks
+  inc: i % 5 === 4 ? 100 + 20 * frac(i * 0.381966) : 45 + 35 * frac(i * 0.618034),
+  argp: 360 * frac(i * 0.2763932),
+  raan: (i * 137.50776) % 360,
+  phase: 360 * frac(i * 0.4142136),
+  planes: 1,
+  per: 1,
+}));
 /** How many lights the shield adds up to. */
 export const SHIELD_SIZE = SHELLS.reduce((n, sh) => n + sh.planes * sh.per, 0);
 
@@ -466,13 +498,14 @@ export function OrbitTheatre({
   slewSeconds = 2.8,
   textureBase = "/assets/earth",
   interactive = true,
+  ambient = false,
   className = "",
   ...rest
 }: OrbitTheatreProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const opts = useRef({ warp, stage, drive, slewSeconds, interactive });
-  opts.current = { warp, stage, drive, slewSeconds, interactive };
+  const opts = useRef({ warp, stage, drive, slewSeconds, interactive, ambient });
+  opts.current = { warp, stage, drive, slewSeconds, interactive, ambient };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -637,6 +670,8 @@ export function OrbitTheatre({
         new THREE.BufferGeometry(),
         lineMat(kind === "arqus" ? "#9fc6ff" : "#ffb38a", kind === "arqus" ? 0.05 : 0.08)
       );
+      // the backdrop shows only our own fleet, not the tracked catalogue
+      line.visible = !opts.current.ambient;
       scene.add(line);
       bodies.push({ orbit, label, kind, pos: new THREE.Vector3(), line });
     }
@@ -712,6 +747,7 @@ export function OrbitTheatre({
       size: 9 * dpr, sizeAttenuation: false, vertexColors: true, map: dot,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     }));
+    dots.visible = !opts.current.ambient;
     scene.add(dots);
 
     function rebuildPaths() {
@@ -1462,7 +1498,7 @@ export function OrbitTheatre({
         ctx.fillText(label, dx > 0 ? ex + 3 : end + 3, ey - 4);
       }
 
-      drawVulkan(hits, taken);
+      if (!opts.current.ambient) drawVulkan(hits, taken);
 
       // the clock, bottom right
       const d = new Date(simMs);
@@ -1513,7 +1549,8 @@ export function OrbitTheatre({
     let phase = 0;
     holdNow = Infinity;
     // the scroll-driven moves, eased toward what the page asks for
-    let zoomS = 0;
+    // ambient skips the close-up and starts on its way out to the shield
+    let zoomS = opts.current.ambient ? 1 : 0;
     let shieldS = 0;
     let deployT = 0; // the shield's rollout, 0 at its first year, 1 at its last
 
@@ -1584,6 +1621,39 @@ export function OrbitTheatre({
     scene.add(fillLight.target);
     const craftPos = new THREE.Vector3();
 
+    /* --- ambient's opening: ARQUS 0 chasing another satellite --------------- */
+    // A rig at ARQUS 0's perigee, its axes along the track (+x), up from the
+    // Earth (+y) and to the side (+z), scaled to model size. Both craft, the
+    // effects and the chase camera are laid out in its units, so the shot is
+    // the same wherever the hero light happens to be.
+    const INTRO_HOLD = 7.6; // seconds of chase before the pull-back starts
+    const rig = new THREE.Group();
+    rig.matrixAutoUpdate = false;
+    rig.visible = false;
+    const ours = buildSentinel();
+    const theirs = buildTarget();
+    const fx = buildEffects();
+    rig.add(ours.group, theirs.group, fx.group);
+    scene.add(rig);
+    let introT = 0;
+    /** The hero's own name label: held back while the chase callout has it. */
+    let heroLabel = 1;
+    /** The light the opening follows: picked once the Sun is known. */
+    let hero = -1;
+    const rigPos = new THREE.Vector3();
+    const rigQuat = new THREE.Quaternion();
+    const rigScale = new THREE.Vector3(CUBE, CUBE, CUBE);
+    const rigX = new THREE.Vector3();
+    const rigY = new THREE.Vector3();
+    const rigZ = new THREE.Vector3();
+    const aimRest = new THREE.Quaternion();
+    const aimAt = new THREE.Quaternion();
+    const fxFrom = new THREE.Vector3();
+    const fxTo = new THREE.Vector3();
+    const fxArray = new THREE.Vector3();
+    /** HUD callouts for this frame: world position, text, alpha. */
+    const callouts: { p: THREE.Vector3; text: string; a: number }[] = [];
+
     /* --- the shield: our constellation, launched year by year -------------- */
     // Each light gets a place in the launch order (low shells first, the high
     // ellipses and GEO last, shuffled within and a little across), a light
@@ -1603,7 +1673,7 @@ export function OrbitTheatre({
     };
     const lights: Light[] = [];
     let shellNo = 0;
-    for (const sh of SHELLS) {
+    for (const sh of opts.current.ambient ? AMBIENT_SHELLS : SHELLS) {
       const rp = 1 + sh.periKm / 6378.137;
       const ra = 1 + sh.apoKm / 6378.137;
       const a = (rp + ra) / 2;
@@ -1611,7 +1681,7 @@ export function OrbitTheatre({
       const n = Math.sqrt(398600.4418 / Math.pow(a * 6378.137, 3)); // rad/s
       const inc = sh.inc * (Math.PI / 180);
       for (let p = 0; p < sh.planes; p++) {
-        const raan = (p / sh.planes) * TAU;
+        const raan = ((sh.raan ?? 0) * Math.PI) / 180 + (p / sh.planes) * TAU;
         // ellipses get their perigees turned a little plane to plane, so the
         // family fans out instead of stacking on one line of apsides
         const argp = ((sh.argp ?? 0) + (e > 0.05 ? p * (360 / sh.planes) * 0.35 : 0)) * (Math.PI / 180);
@@ -1619,7 +1689,7 @@ export function OrbitTheatre({
           lights.push({
             a, e, inc, raan, argp, n,
             // phase each plane a little against its neighbour, Walker-style
-            M0: (k / sh.per) * TAU + (p / sh.planes) * (TAU / sh.per) * 0.5,
+            M0: ((sh.phase ?? 0) * Math.PI) / 180 + (k / sh.per) * TAU + (p / sh.planes) * (TAU / sh.per) * 0.5,
             order: shellNo * 0.22 + Math.random() * 0.8,
             rank: 0,
             // where in the light bar's cycle this one starts
@@ -1715,6 +1785,253 @@ export function OrbitTheatre({
       return E;
     }
 
+    /* --- ambient: each one launched from the ground, then its whole ring --- */
+    // A light goes up from a pad under its orbit, climbing steeply and then
+    // swinging over to arrive at perigee, where it is inserted. Its ring then
+    // draws itself round from perigee and stays; the climb's exhaust fades.
+    const amb = opts.current.ambient;
+    const LAUNCH_S = 2.4; // seconds from the pad to perigee
+    const RING_S = 1.8; // seconds for a new ring to close
+    const RING_SEG = 160;
+    const RING_RGB = [0.95, 0.16, 0.12]; // the rings' colour
+    const perigee = new Float32Array(lights.length * 3);
+    const pad = new Float32Array(lights.length * 3);
+    const inserted = new Uint8Array(lights.length);
+    let rings: THREE.LineSegments | null = null;
+    let ringCol: Float32Array | null = null;
+    /** The orbit at eccentric anomaly E (0 is perigee). */
+    const onOrbit = (L: Light, E: number, out: THREE.Vector3) =>
+      perifocalToWorld(L.a * (Math.cos(E) - L.e), L.a * Math.sqrt(1 - L.e * L.e) * Math.sin(E), L.argp, L.inc, L.raan, out);
+    if (amb) {
+      const ringPos = new Float32Array(lights.length * RING_SEG * 6);
+      ringCol = new Float32Array(lights.length * RING_SEG * 8);
+      lights.forEach((L, k) => {
+        for (let q = 0; q < RING_SEG; q++) {
+          onOrbit(L, (q / RING_SEG) * TAU, trailA);
+          onOrbit(L, ((q + 1) / RING_SEG) * TAU, trailB);
+          ringPos.set([trailA.x, trailA.y, trailA.z, trailB.x, trailB.y, trailB.z], (k * RING_SEG + q) * 6);
+        }
+        onOrbit(L, 0, trailA);
+        perigee.set([trailA.x, trailA.y, trailA.z], k * 3);
+        // the pad: on the ground under a point a little before perigee
+        onOrbit(L, -0.45, trailB).normalize();
+        pad.set([trailB.x, trailB.y, trailB.z], k * 3);
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(ringPos, 3));
+      g.setAttribute("color", new THREE.BufferAttribute(ringCol, 4));
+      rings = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      }));
+      rings.frustumCulled = false;
+      rings.visible = false;
+      scene.add(rings);
+    }
+    const padV = new THREE.Vector3();
+    const periV = new THREE.Vector3();
+    /** The climb, u 0 on the pad to 1 at perigee: up first, then over. */
+    function ascentAt(k: number, u: number, out: THREE.Vector3) {
+      padV.fromArray(pad, k * 3);
+      periV.fromArray(perigee, k * 3);
+      const rp = periV.length();
+      out.copy(padV).lerp(periV.normalize(), u * u).normalize();
+      return out.multiplyScalar(1 + (rp - 1) * (1 - (1 - u) * (1 - u)));
+    }
+
+    /**
+     * Which light the opening chases: one whose perigee is over the day side
+     * with the Sun low (the limb lit, long shadows), the Sun not ahead of the
+     * camera (no backlit models), and low (the Earth big). It becomes ARQUS 0,
+     * and the rig is set at its perigee.
+     */
+    function pickHero() {
+      const per = new THREE.Vector3();
+      const ahead = new THREE.Vector3();
+      let best = 0, score = -Infinity;
+      lights.forEach((L, k) => {
+        per.fromArray(perigee, k * 3);
+        const alt = per.length() - 1;
+        onOrbit(L, 0.01, ahead);
+        ahead.sub(per).normalize();
+        per.normalize();
+        // the camera looks in from the craft's side (+z = along × up): light from there
+        const side = new THREE.Vector3().crossVectors(ahead, per);
+        const sc = -Math.abs(per.dot(sunW) - 0.45) * 2 + side.dot(sunW) * 1.2 - alt * 4;
+        if (sc > score) { score = sc; best = k; }
+      });
+      hero = best;
+      const was = lights.find((L) => L.rank === 0)!;
+      [was.rank, lights[hero].rank] = [lights[hero].rank, was.rank];
+      rigPos.fromArray(perigee, hero * 3);
+      rigY.copy(rigPos).normalize();
+      onOrbit(lights[hero], 0.01, rigX);
+      rigX.sub(rigPos);
+      rigX.addScaledVector(rigY, -rigX.dot(rigY)).normalize();
+      rigZ.crossVectors(rigX, rigY);
+      rigQuat.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rigX, rigY, rigZ));
+      rig.matrix.compose(rigPos, rigQuat, rigScale);
+      rig.matrixWorldNeedsUpdate = true;
+      aimRest.setFromAxisAngle(Y, Math.PI / 2); // barrel (+z) along the track (+x)
+    }
+
+    /**
+     * The chase-cam, in the rig's units: behind, above and a little to the
+     * side of ARQUS 0, creeping in over the hold, tilted down so the Earth's
+     * limb runs across the lower frame. The pair is then framed clear of the
+     * copy: right of centre on a desktop, high on a phone.
+     */
+    function chasePose(out: Pose) {
+      const e = ease(Math.min(1, introT / INTRO_HOLD));
+      // desktop: three-quarters from the side, the pair side by side; a phone
+      // is too narrow for that, so there it looks along the track from behind
+      if (narrow()) out.pos.set(-6.2 + 1.0 * e, 2.4 - 0.3 * e, 3.4 - 0.6 * e);
+      else out.pos.set(-1.2 + 0.9 * e, 1.5 - 0.2 * e, 8.4 - 1.1 * e);
+      out.pos.applyMatrix4(rig.matrix);
+      const look = (narrow() ? new THREE.Vector3(2.0, -1.6, -0.2) : new THREE.Vector3(2.0, -1.05, -0.2)).applyMatrix4(rig.matrix);
+      lookM.lookAt(out.pos, look, rigY);
+      out.quat.setFromRotationMatrix(lookM);
+      out.quat.multiply(narrow()
+        ? new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.12)
+        : new THREE.Quaternion().setFromAxisAngle(Y, 0.15));
+    }
+
+    const smoothT = (a: number, b: number) => smooth(a, b, introT);
+    const calloutAt = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+
+    /**
+     * The chase, by the clock: the target closes, the turret slews on, the
+     * laser dazzles its optics, the EW array jams it (its beacon dies), and
+     * ARQUS 0 is named. All of it non-kinetic: nothing breaks.
+     */
+    function updateChase() {
+      const t = introT;
+      rig.visible = shieldS < 0.95;
+      heroLabel = smooth(0.15, 0.35, shieldS);
+      if (!rig.visible) return;
+      const e = ease(Math.min(1, t / INTRO_HOLD));
+      theirs.group.position.set(4.4 - 0.8 * e, -0.05, -0.45);
+      theirs.group.rotation.set(0.08 * Math.sin(t * 0.3), 0.25 + 0.03 * t, 0.05);
+      ours.group.rotation.set(0, 0, 0.02 * Math.sin(t * 0.5));
+      rig.updateMatrixWorld(true);
+
+      // the turret: at rest along the track, then onto the target's optics
+      theirs.optics.getWorldPosition(fxTo);
+      ours.turret.quaternion.identity();
+      ours.turret.updateMatrixWorld(true);
+      ours.turret.lookAt(fxTo);
+      aimAt.copy(ours.turret.quaternion);
+      ours.turret.quaternion.copy(aimRest).slerp(aimAt, smoothT(2.1, 2.9));
+      ours.turret.updateMatrixWorld(true);
+
+      const laser = smoothT(3.0, 3.15) * (1 - smoothT(3.95, 4.15));
+      const ew = smoothT(4.5, 4.8) * (1 - smoothT(6.3, 6.6));
+      ours.laserOrigin.getWorldPosition(fxFrom);
+      ours.arrayFace.getWorldPosition(fxArray);
+      calloutAt[0].copy(fxFrom);
+      calloutAt[1].copy(fxArray);
+      calloutAt[2].copy(fxTo);
+      // ARQUS 0's name hangs above the turret, clear of the hull
+      calloutAt[3].set(-0.1, 1.05, 0).applyMatrix4(rig.matrixWorld);
+      rig.worldToLocal(fxFrom);
+      rig.worldToLocal(fxArray);
+      rig.worldToLocal(fxTo);
+      fx.update({ from: fxFrom, to: fxTo, arrayAt: fxArray, laser, ew, t });
+      ours.lens.emissiveIntensity = 0.15 + 4 * laser;
+      ours.arrayGlow.emissiveIntensity = 0.05 + 1.8 * ew * (0.8 + 0.2 * Math.sin(t * 22));
+
+      // their beacon blinks until the jamming lands, stutters, and goes out
+      const bm = theirs.beacon.material as THREE.SpriteMaterial;
+      bm.opacity = t < 5.3
+        ? (Math.sin(t * TAU * 0.9) > 0.35 ? 1 : 0.08)
+        : t < 6 ? (Math.random() < 0.45 ? 0.9 : 0) * (1 - (t - 5.3) / 0.7) : 0;
+
+      callouts.push(
+        { p: calloutAt[2], text: "UNIDENTIFIED", a: smoothT(0.8, 1.3) * (1 - smoothT(2.4, 2.8)) },
+        { p: calloutAt[0], text: "LASER · DAZZLE", a: smoothT(2.9, 3.2) * (1 - smoothT(4.4, 4.8)) },
+        { p: calloutAt[1], text: "EW · JAM", a: smoothT(4.6, 4.9) * (1 - smoothT(6.3, 6.7)) },
+        { p: calloutAt[3], text: "ARQUS 0", a: smoothT(6.5, 6.9) * (1 - smooth(0.04, 0.2, shieldS)) },
+      );
+    }
+
+    /** The chase's labels: a dot on the part, a leader up and right, the name. */
+    function drawCallouts() {
+      if (!callouts.length) return;
+      ctx.font = `600 10.5px ${SANS}`;
+      ctx.letterSpacing = "0.16em";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 1;
+      for (const c of callouts) {
+        if (c.a < 0.01) continue;
+        const s = toScreen(c.p);
+        if (!s) continue;
+        ctx.globalAlpha = c.a;
+        ctx.strokeStyle = "rgba(225,224,204,0.75)";
+        ctx.fillStyle = "rgb(225,224,204)";
+        ctx.fillRect(s.x - 2, s.y - 2, 4, 4);
+        ctx.beginPath();
+        ctx.moveTo(s.x + 4, s.y - 4);
+        ctx.lineTo(s.x + 30, s.y - 30);
+        ctx.lineTo(s.x + 46, s.y - 30);
+        ctx.stroke();
+        ctx.fillText(c.text, s.x + 52, s.y - 30);
+      }
+      ctx.globalAlpha = 1;
+      callouts.length = 0;
+    }
+
+    function updateAmbient(count: number) {
+      const now = performance.now() / 1000;
+      lights.forEach((L, k) => {
+        const tb = k * TRAIL_SEGMENTS * 8;
+        const rb = k * RING_SEG * 8;
+        // ambient: ARQUS 0 is already up, it is the one the opening chases
+        if (L.rank >= Math.max(count, 1)) {
+          L.onAt = -1;
+          inserted[k] = 0;
+          shieldOn[k] = 0;
+          trailCol.fill(0, tb, tb + TRAIL_SEGMENTS * 8);
+          ringCol!.fill(0, rb, rb + RING_SEG * 8);
+          return;
+        }
+        if (L.onAt < 0) L.onAt = L.rank === 0 ? now - LAUNCH_S : now;
+        const age = now - L.onAt;
+        shieldOn[k] = Math.max(1e-3, age);
+        const u = reduced ? 1 : Math.min(1, age / LAUNCH_S);
+        if (u < 1) ascentAt(k, u, tmpA);
+        else {
+          // inserted: from here it flies its orbit, starting at perigee
+          if (!inserted[k]) { inserted[k] = 1; L.M0 = -L.n * shieldClock; }
+          const E = keplerE((((L.M0 + L.n * shieldClock) % TAU) + TAU) % TAU, L.e);
+          onOrbit(L, E, tmpA);
+        }
+        shieldPos[k * 3] = tmpA.x; shieldPos[k * 3 + 1] = tmpA.y; shieldPos[k * 3 + 2] = tmpA.z;
+        // the exhaust: the climb so far, fading once the light is inserted
+        const fade = reduced || L.rank === 0 ? 0 : u < 1 ? 1 : Math.max(0, 1 - (age - LAUNCH_S) / 1.2);
+        for (let q = 0; q < TRAIL_SEGMENTS; q++) {
+          ascentAt(k, u * (1 - q / TRAIL_SEGMENTS), trailB);
+          ascentAt(k, u * (1 - (q + 1) / TRAIL_SEGMENTS), trailA);
+          const o = (k * TRAIL_SEGMENTS + q) * 6;
+          trailPos[o] = trailB.x; trailPos[o + 1] = trailB.y; trailPos[o + 2] = trailB.z;
+          trailPos[o + 3] = trailA.x; trailPos[o + 4] = trailA.y; trailPos[o + 5] = trailA.z;
+          const a0 = Math.pow(1 - q / TRAIL_SEGMENTS, 1.2) * 0.55 * fade;
+          const a1 = Math.pow(1 - (q + 1) / TRAIL_SEGMENTS, 1.2) * 0.55 * fade;
+          trailCol.set([0.9, 0.89, 0.82, a0, 0.9, 0.89, 0.82, a1], (k * TRAIL_SEGMENTS + q) * 8);
+        }
+        // the ring, closing round from perigee
+        const rev = reduced ? 1 : u < 1 ? 0 : Math.min(1, (age - LAUNCH_S) / RING_S);
+        for (let q = 0; q < RING_SEG; q++) {
+          // red, a touch stronger than white needs to read on the dark sky
+          const a = q / RING_SEG < rev ? 0.32 : 0;
+          ringCol!.set([RING_RGB[0], RING_RGB[1], RING_RGB[2], a, RING_RGB[0], RING_RGB[1], RING_RGB[2], a], rb + q * 8);
+        }
+      });
+      trailGeo.attributes.position.needsUpdate = true;
+      trailGeo.attributes.color.needsUpdate = true;
+      rings!.geometry.attributes.color.needsUpdate = true;
+      trails.visible = true;
+      rings!.visible = true;
+    }
+
     /**
      * Places every light, its trail and its beep. `deploy` is the rollout,
      * 0..1; a light is up once the count has passed its rank, and its first
@@ -1723,6 +2040,8 @@ export function OrbitTheatre({
      */
     function updateShield(deploy: number) {
       const now = performance.now() / 1000;
+      // ambient: an even cadence, one launch after another
+      if (amb) return updateAmbient(deploy * lights.length);
       const count = deployedShare(deploy) * lights.length;
       const where = (L: Light, t: number, out: THREE.Vector3) => {
         const E = keplerE((L.M0 + L.n * t) % TAU, L.e);
@@ -1766,6 +2085,7 @@ export function OrbitTheatre({
 
     function hideShield() {
       trails.visible = false;
+      if (rings) rings.visible = false;
       shieldOn.fill(0);
     }
 
@@ -1807,16 +2127,41 @@ export function OrbitTheatre({
         ctx.globalAlpha = 0.5 * settle;
         ctx.drawImage(coreSprite, s.x - 2.5, s.y - 2.5, 5, 5);
         // the light bar: red then blue (none with reduced motion)
-        const bar = reduced ? 0 : shieldBeep[k];
+        const bar = reduced || opts.current.ambient ? 0 : shieldBeep[k];
         if (Math.abs(bar) > 0.02) {
           const r = 3 + 5 * Math.abs(bar);
           ctx.globalAlpha = settle * Math.abs(bar) * 0.9;
           ctx.drawImage(bar > 0 ? redSprite : blueSprite, s.x - r, s.y - r, r * 2, r * 2);
         }
+        if (amb) {
+          // a short flare as it reaches orbit
+          const since = on - LAUNCH_S;
+          if (since > 0 && since < 0.9 && !reduced && lights[k].rank > 0) {
+            const f = 1 - since / 0.9;
+            const r = 3 + 11 * f;
+            ctx.globalAlpha = 0.85 * f;
+            ctx.drawImage(coreSprite, s.x - r, s.y - r, r * 2, r * 2);
+          }
+          named.push(s.x, s.y, lights[k].rank, settle * (lights[k].rank === 0 ? heroLabel : 1));
+        }
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
+      // ambient: each light's name beside it, Arqus 0 the first one up
+      if (named.length) {
+        ctx.font = `500 9.5px ${SANS}`;
+        ctx.letterSpacing = "0.14em";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgb(225,224,204)";
+        for (let i = 0; i < named.length; i += 4) {
+          ctx.globalAlpha = 0.7 * named[i + 3];
+          ctx.fillText(`ARQUS ${named[i + 2]}`, named[i] + 7, named[i + 1] - 7);
+        }
+        ctx.globalAlpha = 1;
+        named.length = 0;
+      }
     }
+    const named: number[] = [];
 
     /**
      * The opening shot: the whole Earth from a few radii out, mostly day side
@@ -1885,11 +2230,14 @@ export function OrbitTheatre({
       const toward = (v: number, goal: number, secs: number) =>
         reduced ? goal : goal > v ? Math.min(goal, v + dt / secs) : Math.max(goal, v - dt / secs);
       const zoomGoal = shieldS > 0 ? 1 : D?.zoom ?? 0;
-      const shieldGoal = zoomS >= 1 ? D?.shield ?? 0 : 0;
+      // ambient: the chase plays first, then the pull-back may start
+      if (O.ambient) introT = reduced ? INTRO_HOLD + 10 : introT + dt;
+      const shieldGoal = zoomS >= 1 && (!O.ambient || introT >= INTRO_HOLD) ? D?.shield ?? 0 : 0;
       if (to === null) zoomS = toward(zoomS, zoomGoal, ZOOM_SECONDS);
       shieldS = toward(shieldS, shieldGoal, SHIELD_SECONDS);
       // the rollout runs once the camera is out, and rewinds fast on leaving
-      const rollout = SECONDS_PER_YEAR * (DEPLOY_SHARE.length - 1);
+      // ambient: slower, and it plays once; the complete fleet then stays
+      const rollout = SECONDS_PER_YEAR * (DEPLOY_SHARE.length - 1) * (O.ambient ? 2.6 : 1);
       if (shieldGoal > 0 && shieldS >= 1) deployT = reduced ? 1 : Math.min(1, deployT + dt / rollout);
       else if (shieldGoal === 0) deployT = reduced ? 0 : Math.max(0, deployT - dt / 0.6);
       if (D) {
@@ -1914,7 +2262,7 @@ export function OrbitTheatre({
       // a day-night cycle racing round the globe; it ramps up and back down
       // with the rollout, and winds on to a whole turn once the shield is
       // gone, so the ground under the tracked satellites is right again.
-      if (shieldS > 0 && deployT > 0 && deployT < 1) {
+      if (shieldS > 0 && deployT > 0 && deployT < 1 && !O.ambient) {
         spinExtra += dt * EARTH_SPIN * TAU * Math.sin(Math.PI * deployT);
       } else if (spinExtra > 0 && (D?.shield ?? 0) === 0) {
         const whole = Math.ceil(spinExtra / TAU) * TAU;
@@ -1925,6 +2273,7 @@ export function OrbitTheatre({
       earthUniforms.uCloudShift.value = ((simMs - t0) / 86400000) * 0.02;
       Object.assign(sunI, sunDirection(simMs));
       toWorld(sunI, sunW);
+      if (amb && hero < 0) pickHero();
       // While the shield runs the camera holds still and the sky turns
       // instead. The far view is fixed from where the Sun was as the shield
       // began; then the stars and the Sun go once round the camera's own
@@ -1934,7 +2283,9 @@ export function OrbitTheatre({
       // light eases over from the real Sun, so nothing jumps.
       if (shieldS > 0) {
         if (!farFrozen) { farSun.copy(sunW); farFrozen = true; }
-        overviewPose(poseFar, narrow() ? 22 : 17, 0.8, farSun);
+        // ambient leaves room for the copy: the Earth further right, or on a
+        // phone up in the top half (there the shift runs along the vertical)
+        overviewPose(poseFar, narrow() ? 22 : 17, O.ambient ? (narrow() ? -1.5 : 1.7) : 0.8, farSun);
         const fwdV = new THREE.Vector3(0, 0, -1).applyQuaternion(poseFar.quat);
         const upV = new THREE.Vector3(0, 1, 0).applyQuaternion(poseFar.quat);
         const rightV = new THREE.Vector3(1, 0, 0).applyQuaternion(poseFar.quat);
@@ -1946,9 +2297,13 @@ export function OrbitTheatre({
           .addScaledVector(fwdV, Math.cos(SUN_RISE) * Math.cos(phi))
           .addScaledVector(rightV, Math.cos(SUN_RISE) * Math.sin(phi))
           .addScaledVector(upV, Math.sin(SUN_RISE));
-        sunW.lerp(swept, smooth(0, 1, shieldS)).normalize();
-        // the stars turn with it: carrying forward toward right is a turn of -phi about up
-        skyQuat.setFromAxisAngle(upV, -turn);
+        // ambient: the Sun and the stars hold still (the sweep makes people dizzy)
+        if (O.ambient) { sunW.copy(farSun); skyQuat.identity(); }
+        else {
+          sunW.lerp(swept, smooth(0, 1, shieldS)).normalize();
+          // the stars turn with it: carrying forward toward right is a turn of -phi about up
+          skyQuat.setFromAxisAngle(upV, -turn);
+        }
       } else {
         farFrozen = false;
         skyQuat.identity();
@@ -2039,9 +2394,11 @@ export function OrbitTheatre({
         const c = swarms[swarmIdx][zoomPick];
         head = craftAt(c, F, craftBasis(c, F), phase, 0, craftPos);
       }
+      if (O.ambient && hero >= 0) head = craftPos.fromArray(shieldClock > 0 ? shieldPos : perigee, hero * 3);
       if (to === null && (zoomS > 0 || shieldS > 0)) {
         const base: Pose = { pos: camera.position.clone(), quat: camera.quaternion.clone() };
-        if (head) zoomPose(base, head, zoomS, poseZ);
+        if (O.ambient && hero >= 0) chasePose(poseZ);
+        else if (head) zoomPose(base, head, zoomS, poseZ);
         else { poseZ.pos.copy(base.pos); poseZ.quat.copy(base.quat); }
         if (shieldS > 0) {
           // The far view: the whole Earth with the GEO ring round it. The
@@ -2058,22 +2415,33 @@ export function OrbitTheatre({
           lookM.lookAt(poseA.pos, look, up);
           camera.position.copy(poseA.pos);
           camera.quaternion.setFromRotationMatrix(lookM);
+          // ambient: a slow sway round the Earth and a gentle push in and out,
+          // never a full turn, so there is life without spin
+          if (O.ambient && !reduced) {
+            const t = performance.now() / 1000;
+            const sway = new THREE.Quaternion().setFromAxisAngle(Y, 0.16 * e * Math.sin((t * TAU) / 70));
+            camera.position.applyQuaternion(sway).multiplyScalar(1 + 0.07 * e * Math.sin((t * TAU) / 47));
+            camera.quaternion.premultiply(sway);
+          }
         } else {
           camera.position.copy(poseZ.pos);
           camera.quaternion.copy(poseZ.quat);
         }
       }
       // the cube rides on the craft, turning
-      cube.visible = !!head && (zoomS > 0.02 || shieldS > 0) && shieldS < 0.98;
+      cube.visible = !O.ambient && !!head && (zoomS > 0.02 || shieldS > 0) && shieldS < 0.98;
       if (cube.visible && head) {
         cube.position.copy(head);
         cube.rotation.x += dt * 0.35;
         cube.rotation.y += dt * 0.6;
       }
-      sunLight.position.copy(sunW).multiplyScalar(10).add(cube.position);
-      sunLight.target.position.copy(cube.position);
+      // the lights follow whichever model is on screen
+      const lit = O.ambient ? rigPos : cube.position;
+      sunLight.position.copy(sunW).multiplyScalar(10).add(lit);
+      sunLight.target.position.copy(lit);
       fillLight.position.copy(camera.position);
-      fillLight.target.position.copy(cube.position);
+      fillLight.target.position.copy(lit);
+      if (O.ambient && hero >= 0) updateChase();
       // our craft's light bar, the same one each sentinel in the shield runs
       const ownBar = reduced || !head ? 0 : lightBar(performance.now() / 1000);
       if (head) barLight.position.copy(head).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), CUBE * 1.1);
@@ -2081,7 +2449,8 @@ export function OrbitTheatre({
       barLight.intensity = cube.visible ? 6 * Math.abs(ownBar) : 0;
       const shieldUp = shieldS > 0.001;
       if (shieldUp) {
-        if (!reduced) shieldClock += dt * SHIELD_TIMELAPSE;
+        // ambient: ARQUS 0 holds at perigee until the chase has shrunk away
+        if (!reduced && (!amb || shieldS > 0.6)) shieldClock += dt * SHIELD_TIMELAPSE;
         updateShield(deployT);
       }
       else hideShield();
@@ -2112,7 +2481,8 @@ export function OrbitTheatre({
       zoomCraft = zoomS > 0.12 || shieldS > 0 ? zoomPick : -1;
       drawHud(swarmIdx, phase, settled, F);
       if (shieldUp) drawShield();
-      if (head && (zoomS > 0.02 || shieldS > 0)) drawOwnBeacon(head, ownBar);
+      drawCallouts();
+      if (head && !O.ambient && (zoomS > 0.02 || shieldS > 0)) drawOwnBeacon(head, ownBar);
       tickCard(performance.now());
     }
 

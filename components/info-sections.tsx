@@ -14,7 +14,7 @@ const imageSrc = (src: string) => (src.startsWith("/") ? BASE + src : src);
 
 // Only the RF role is open; add a Role here to open another
 // (our own form is https://arqus-crm-swqv.swedencentral.cloudapp.azure.com/apply).
-const ROLES: Role[] = [
+export const ROLES: Role[] = [
   {
     title: "RF Engineer",
     team: "Space antenna",
