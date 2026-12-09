@@ -615,3 +615,6 @@
   .mr-es__hero > .mr-es__credit, .mr-es__chapter > .mr-es__credit { left: var(--mr-gutter); text-align: left; bottom: 10px; font-size: 10px; }
   .mr-es__fig--full img { height: 56svh; }
 }
+
+/* long product names (ELECTRONIC WARFARE, SATELLITE PLATFORM) fit a phone */
+@media (max-width: 640px) { .mr-display--xl { font-size: 12.5vw; } }
