@@ -157,7 +157,7 @@ const home: Page = {
     {
       type: "homeHero",
       media: img.shield,
-      title: "A guardian fleet in orbit.",
+      title: "Building the space arsenal.",
       lede: "Arqus watches what moves in space, so Europe can act early and calmly.",
       film: { src: a("/assets/film/film.mp4"), poster: a("/assets/film/poster.jpg"), label: "Watch the film" },
     },
@@ -182,7 +182,7 @@ const home: Page = {
     {
       type: "arsenalList",
       tone: "gray",
-      title: "Building the space arsenal",
+      title: "Explore",
       items: [
         { title: "Orbital Defense", subtitle: "See, decide, act: the whole system", href: r("orbital-defense") },
         { title: "Thesis", subtitle: "Why the high ground is moving to orbit", href: r("thesis") },
