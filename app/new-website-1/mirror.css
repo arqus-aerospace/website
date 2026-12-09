@@ -631,3 +631,6 @@
 .mr-gate__box[data-wrong] .mr-gate__input { animation: mr-gate-shake 420ms; }
 @keyframes mr-gate-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .mr-gate__box[data-wrong] .mr-gate__input { animation: none; } }
+
+/* long product names (ELECTRONIC WARFARE, SATELLITE PLATFORM) fit a phone */
+@media (max-width: 640px) { .mr-display--xl { font-size: 12.5vw; } }
