@@ -469,7 +469,7 @@
 /* the scroll reveal */
 [data-mr-motion] .mr-root :is(
   .mr-hero__copy > :not(dialog), .mr-announce__copy > *, .mr-caphead__grid > *, .mr-band .mr-h2, .mr-band .mr-display, .mr-statement .mr-line, .mr-lede, .mr-card, .mr-row__media, .mr-pa__stage, .mr-index, .mr-qualities, .mr-acc, .mr-places, .mr-merch, .mr-backers, .mr-newsgrid, .mr-newslist, .mr-pa__facts, .mr-prose, .mr-medialink, .mr-contact, .mr-gallery, .mr-var,
-  .mr-es__herocopy > *, .mr-es__chapcopy > *, .mr-es__fig, .mr-es__pair, .mr-es__quote, .mr-es__stats, .mr-es__chart, .mr-es__timeline, .mr-es__toc
+  .mr-es__herocopy > *, .mr-es__chapcopy > *, .mr-es__fig, .mr-es__pair, .mr-es__quote, .mr-es__stats, .mr-es__chart, .mr-es__timeline, .mr-es__toc, .mr-es__creed, .mr-es__point
 ):not([data-in]) { opacity: 0; }
 /* quiet: mostly a fade, a short rise; only the big display lines unmask */
 [data-mr-motion] .mr-root [data-in="1"] { animation: mr-rise 650ms var(--ease) var(--rv-d, 0ms) both; }
@@ -615,6 +615,30 @@
   .mr-es__hero > .mr-es__credit, .mr-es__chapter > .mr-es__credit { left: var(--mr-gutter); text-align: left; bottom: 10px; font-size: 10px; }
   .mr-es__fig--full img { height: 56svh; }
 }
+
+/* long product names (ELECTRONIC WARFARE, SATELLITE PLATFORM) fit a phone */
+@media (max-width: 640px) { .mr-display--xl { font-size: 12.5vw; } }
+
+/* thesis: what we believe, and who signs it */
+.mr-es__creed { max-width: calc(1180px + 2 * var(--mr-gutter)); margin: clamp(56px, 7vw, 104px) auto; padding: 0 var(--mr-gutter); }
+.mr-es__creed ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 4vw, 64px); border-top: 1px solid rgba(225, 224, 204, 0.16); }
+.mr-es__creed li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; padding: 26px 0; border-bottom: 1px solid rgba(225, 224, 204, 0.12); }
+.mr-es__creed h3 { grid-column: 2; margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-transform: uppercase; }
+.mr-es__creed p { grid-column: 2; margin: 6px 0 0; font-size: 16px; line-height: 1.55; opacity: 0.8; max-width: 52ch; }
+.mr-es__creed .mr-num { padding-top: 6px; }
+.mr-es__sign { margin-top: 48px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+.mr-es__signnames { font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 760px) { .mr-es__creed ol { grid-template-columns: 1fr; } }
+
+/* thesis: the takeaway that closes each chapter */
+.mr-es__point { margin-top: clamp(32px, 4vw, 56px); margin-bottom: 8px; }
+.mr-es__point > * { border-left: 2px solid var(--mr-bone); padding-left: clamp(16px, 2vw, 28px); }
+.mr-es__point .mr-eyebrow { margin-bottom: 10px; padding-top: 2px; }
+.mr-es__point p { margin: 0; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; text-wrap: pretty; }
+
+/* thesis: inline links */
+.mr-es__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mr-es__link:hover { text-decoration-thickness: 2px; }
 
 /* the preview code screen (outside .mr-root) */
 .mr-gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #010101; color: #e1e0cc; font-family: var(--font-sans); }

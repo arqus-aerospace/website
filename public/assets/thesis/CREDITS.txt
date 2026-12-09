@@ -3,7 +3,7 @@ filename | title | creator | date | licence | source page URL
 All images were downloaded from Wikimedia Commons and resized to about 2400 px on the long side. Two of them were also cropped, as marked.
 
 altdorfer-issus.jpg | The Battle of Alexander at Issus (Alexanderschlacht), Alte Pinakothek, Munich | Albrecht Altdorfer | 1529 | Public domain | https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg
-altdorfer-issus-detail.jpg | The Battle of Alexander at Issus, detail of the sky and curving horizon (cropped by us) | Albrecht Altdorfer | 1529 | Public domain | https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg
+altdorfer-issus-detail.jpg | The Battle of Alexander at Issus, detail of the sky and curving horizon (cropped by us; the tablet cord retouched out) | Albrecht Altdorfer | 1529 | Public domain | https://commons.wikimedia.org/wiki/File:Albrecht_Altdorfer_-_Schlacht_bei_Issus_(Alte_Pinakothek,_M%C3%BCnchen)_-_Google_Art_Project.jpg
 bayeux-tapestry-hastings.jpg | Bayeux Tapestry, scene 51: Battle of Hastings, Norman knights and archers | Anonymous (embroidery); photograph by Myrabella (released into the public domain) | 1070s; photo 2013 | Public domain | https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg
 uccello-san-romano.jpg | The Battle of San Romano (Niccolo Mauruzi da Tolentino), National Gallery, London | Paolo Uccello | c. 1438-40 | Public domain | https://commons.wikimedia.org/wiki/File:San_Romano_Battle_(Paolo_Uccello,_London)_01.jpg
 kaulbach-salamis.jpg | Die Seeschlacht bei Salamis (The Battle of Salamis) | Wilhelm von Kaulbach | 1868 | Public domain | https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG
@@ -24,3 +24,6 @@ nasa-starlink-constellation.jpg | Tracking Satellites and Space Debris in Earth 
 Required attribution on the page:
 esa-cebreros-antenna.jpg: "ESA, CC BY-SA 3.0 IGO". The licence also requires saying that the image was resized.
 All other images are public domain, so attribution is not legally required. A credit line is still good practice.
+sr71-blackbird.jpg | Lockheed SR-71 Blackbird in flight | USAF / Judson Brohmer | 1994-12 | Public domain | https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg
+f117-nighthawk.jpg | F-117 Nighthawk, front view | U.S. Air Force photo by Staff Sgt. Aaron Allmon II | 2002-08-06 | Public domain | https://commons.wikimedia.org/wiki/File:F-117_Nighthawk_Front.jpg
+arqus-heo-constellation.jpg | A constellation of protective satellites on highly elliptical orbits (concept render) | Arqus Aerospace | 2026 | Own work | n/a

@@ -8,9 +8,16 @@ import type { EssayBlock, EssayHero } from "@/lib/mirror/types";
 import { EssayChart } from "./essay-chart";
 import { ReadingProgress } from "./reading-progress";
 
-/** "[3]" → a superscript link into the sources; "*x*" → emphasis. */
+/** "[3]" → a superscript link into the sources; "*x*" → emphasis; "[text](url)" → a link. */
 function rich(text: string): ReactNode[] {
-  return text.split(/(\[\d+\]|\*[^*]+\*)/g).map((part, i) => {
+  return text.split(/(\[\d+\]|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (link)
+      return (
+        <a key={i} href={link[2]} className="mr-es__link">
+          {link[1]}
+        </a>
+      );
     const n = /^\[(\d+)\]$/.exec(part);
     if (n)
       return (
@@ -173,6 +180,37 @@ export default function Essay({ hero, blocks }: { hero: EssayHero; blocks: Essay
                   ))}
                 </ol>
               </section>
+            );
+          case "point":
+            return (
+              <aside key={i} className="mr-es__col mr-es__point">
+                <span className="mr-eyebrow">The point</span>
+                <p>{rich(b.text)}</p>
+              </aside>
+            );
+          case "creed":
+            return (
+              <section key={i} className="mr-es__creed" aria-label={b.title}>
+                <span className="mr-eyebrow">{b.title}</span>
+                <ol>
+                  {b.items.map((c, j) => (
+                    <li key={c.title}>
+                      <span className="mr-num">{String(j + 1).padStart(2, "0")}</span>
+                      <h3>{c.title}</h3>
+                      <p>{rich(c.text)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          case "signature":
+            return (
+              <div key={i} className="mr-es__col mr-es__sign">
+                <span className="mr-es__signnames">{b.names.join(" · ")}</span>
+                <span className="mr-eyebrow">
+                  {b.role} <i>/</i> {b.place}
+                </span>
+              </div>
             );
           case "sources":
             return (

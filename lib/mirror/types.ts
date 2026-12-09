@@ -117,6 +117,9 @@ export type EssayBlock =
   | { k: "stats"; items: { value: string; label: string; src?: number }[] }
   | { k: "chart"; id: ChartId; title: string; note?: string; src: number[] }
   | { k: "timeline"; title: string; items: { date: string; domain: string; text: string }[] }
+  | { k: "point"; text: string }
+  | { k: "creed"; title: string; items: { title: string; text: string }[] }
+  | { k: "signature"; names: string[]; role: string; place: string }
   | { k: "contents" }
   | { k: "sources"; items: { text: string; url: string }[] };
 

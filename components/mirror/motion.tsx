@@ -84,7 +84,7 @@ export function cascade(els: Iterable<Element>, { step = 45, duration = 520, fro
 // What reveals on scroll (keep in step with the selector in mirror.css).
 const REVEAL = [
   ".mr-hero__copy > :not(dialog)", ".mr-announce__copy > *", ".mr-caphead__grid > *", ".mr-band .mr-h2", ".mr-band .mr-display", ".mr-statement .mr-line", ".mr-lede", ".mr-card", ".mr-row__media", ".mr-pa__stage", ".mr-index", ".mr-qualities", ".mr-acc", ".mr-places", ".mr-merch", ".mr-backers", ".mr-newsgrid", ".mr-newslist", ".mr-pa__facts", ".mr-prose", ".mr-medialink", ".mr-contact", ".mr-gallery", ".mr-var",
-  ".mr-es__herocopy > *", ".mr-es__chapcopy > *", ".mr-es__fig", ".mr-es__pair", ".mr-es__quote", ".mr-es__stats", ".mr-es__chart", ".mr-es__timeline", ".mr-es__toc",
+  ".mr-es__herocopy > *", ".mr-es__chapcopy > *", ".mr-es__fig", ".mr-es__pair", ".mr-es__quote", ".mr-es__stats", ".mr-es__chart", ".mr-es__timeline", ".mr-es__toc", ".mr-es__creed", ".mr-es__point",
 ].join(",");
 // Hover: what rolls inside what
 const HOVER: [string, string | null][] = [
