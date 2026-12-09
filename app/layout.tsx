@@ -113,6 +113,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable}`}
+      // /new-website-1 marks <html> before paint to arm its scroll reveals
+      suppressHydrationWarning
     >
       <head>
         <script

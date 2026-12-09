@@ -1,0 +1,663 @@
+// The prototype's content: Arqus copy poured into anduril.com's structure.
+// Where the copy is ours (the slogan, the thesis, the fleet, the news, the
+// roles) it is reused; everything else, and every spec value, is a
+// placeholder and is marked as one.
+//
+// The menu runs see → decide → act, since Arqus is space-only and Anduril's
+// split by domain (land, sea, air) does not apply:
+//   Orbital Defense  See: Array, Arqus Fleet · Act: Laser, Pulse   (≈ their domains)
+//   SPAC2          the C2 software                          (≈ their Lattice)
+//   Careers          a plain link
+//   Company          Mission, Newsroom, Armory (merch), Thesis
+// Laser and EW are shown as their own systems; if they turn out to be payloads
+// on the fleet's satellites, they move into the fleet's "variations" slice instead.
+
+import { THESIS, THESIS_HERO } from "./thesis";
+import type { Media, MenuSection, Page, Slice } from "./types";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const ROOT = "/new-website-1";
+/** A prototype route. */
+export const r = (p = "") => `${ROOT}${p ? "/" + p : ""}`;
+/** A file in /public. */
+export const a = (p: string) => `${BASE}${p}`;
+
+const PH = "Placeholder."; // prefix for copy nobody has signed off yet
+
+// Public-domain NASA imagery (sources in public/assets/mirror/CREDITS.txt).
+// Stand-ins until we have our own photography: none of it shows Arqus hardware.
+const M = (f: string) => a(`/assets/mirror/${f}`);
+const img = {
+  shield: { kind: "shield" as const },
+  /** ISS 4K: the day side rolling past, 18 s loop */
+  orbit: { kind: "video" as const, src: M("orbit.mp4"), poster: M("orbit-poster.jpg") },
+  /** ISS 4K: city lights, then the sun comes up over the limb */
+  sunrise: { kind: "video" as const, src: M("sunrise.mp4"), poster: M("sunrise-poster.jpg") },
+  europe: { src: M("europe-night.jpg"), alt: "Italy and the Mediterranean at night, seen from orbit" },
+  med: { src: M("med-night.jpg"), alt: "City lights along the Mediterranean at night, seen from orbit" },
+  smallsat: { src: M("smallsat-deploy.jpg"), alt: "A small satellite drifting above the Earth's limb" },
+  arrayLimb: { src: M("array-limb.jpg"), alt: "A solar array over the Earth's limb and airglow" },
+  laser: { src: M("laser-moon.jpg"), alt: "A green ranging laser fired into the night sky" },
+  beams: { src: M("laser-beams.jpg"), alt: "Laser beams crossing a night sky" },
+  dish: { src: M("dish-night.jpg"), alt: "A large dish antenna under the night sky" },
+  dishes: { src: M("dishes-madrid.jpg"), alt: "A field of dish antennas at night" },
+  sunriseLimb: { src: M("sunrise-limb.jpg"), alt: "Sunrise along the Earth's limb, seen from orbit" },
+  aurora: { src: M("aurora.jpg"), alt: "The aurora over the night side of the Earth, seen from orbit" },
+  /** Our own: the EW phased array on the bench, a slow push (slowed and looped) */
+  ewArray: { kind: "video" as const, src: M("ew-array.mp4"), poster: M("ew-array-poster.jpg") },
+  /** …and the same shot, jammed: clean, then tearing, then lost */
+  ewJammed: { kind: "video" as const, src: M("ew-array-jammed.mp4"), poster: M("ew-array-poster.jpg") },
+  ewStill: { src: M("ew-array.jpg"), alt: "The Arqus EW phased array: a four-by-four grid of radiating elements" },
+};
+
+// ── site settings: the mega menu, the footer ────────────────────────────────
+
+export const MENU: MenuSection[] = [
+  {
+    title: "Orbital Defense",
+    description: `${PH} One system to see what moves in orbit and to answer it: the Array keeps watch, the effectors act.`,
+    groups: [
+      {
+        title: "See",
+        href: r("orbital-defense"),
+        products: [
+          { title: "Array", href: r("array"), decal: "Constellation" },
+          { title: "Arqus Fleet", href: r("fleet"), decal: "Spacecraft" },
+        ],
+      },
+      {
+        title: "Act",
+        href: r("orbital-defense"),
+        products: [
+          { title: "Laser", href: r("laser"), decal: "Directed energy" },
+          { title: "Pulse", href: r("ew"), decal: "Electronic warfare" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "SPAC2",
+    description: `${PH} The command and control software that ties the Array, the fleet and the effectors into one picture and one decision.`,
+    groups: [
+      {
+        title: "Software",
+        href: r("spac2"),
+        products: [
+          { title: "SPAC2", href: r("spac2"), decal: "Command & control" },
+          { title: "Request a briefing", href: r("spac2") + "#briefing", decal: "For agencies & primes" },
+        ],
+      },
+    ],
+  },
+];
+
+/** Top-level links with no menu behind them. */
+export const NAV_LINKS = [
+  { text: "Careers", href: r("careers") },
+];
+
+export const COMPANY_LINKS = [
+  { text: "Mission", href: r("mission") },
+  { text: "Newsroom", href: r("news") },
+  { text: "Armory", href: r("armory") },
+  { text: "Thesis", href: r("thesis") },
+];
+
+export const FOOTER = {
+  columns: [
+    { title: "Company", links: COMPANY_LINKS },
+    {
+      title: "Work with us",
+      links: [
+        { text: "Careers", href: r("careers") },
+        { text: "Open roles", href: r("careers") + "#roles" },
+        { text: "Contact", href: "mailto:contact@arqusaerospace.com" },
+      ],
+    },
+    {
+      title: "Systems",
+      links: [
+        { text: "Orbital Defense", href: r("orbital-defense") },
+        { text: "Array", href: r("array") },
+        { text: "Arqus Fleet", href: r("fleet") },
+        { text: "Laser", href: r("laser") },
+        { text: "Pulse", href: r("ew") },
+        { text: "SPAC2", href: r("spac2") },
+      ],
+    },
+  ],
+  smallPrint: [
+    { text: "Imprint", href: a("/imprint") },
+    { text: "Privacy", href: a("/imprint") },
+  ],
+  copyright: "© 2026 Arqus Aerospace GmbH · Munich",
+  email: "contact@arqusaerospace.com",
+};
+
+// ── pages ───────────────────────────────────────────────────────────────────
+
+/** The logo wall of investors, programmes and partners, on home and Mission. */
+const BACKERS_SLICE: Slice = {
+  type: "backers",
+  tone: "black",
+  eyebrow: "Backed by",
+  title: "Investors & partners",
+  text: "The investors, programmes and institutions behind Arqus.",
+};
+
+const home: Page = {
+  path: "",
+  title: "Arqus Aerospace",
+  description: "A guardian fleet in orbit.",
+  category: "home",
+  nav: "light",
+  slices: [
+    {
+      type: "homeHero",
+      media: img.shield,
+      title: "A guardian fleet in orbit.",
+      lede: "Arqus watches what moves in space, so Europe can act early and calmly.",
+      film: { src: a("/assets/film/film.mp4"), poster: a("/assets/film/poster.jpg"), label: "Watch the film" },
+    },
+    {
+      type: "featuredAnnouncement",
+      eyebrow: "Introducing",
+      title: "Arqus Fleet",
+      tagline: "Hold station. See first.",
+      media: img.orbit,
+      cta: { text: "Discover the fleet", href: r("fleet") },
+    },
+    {
+      type: "featuredProducts",
+      cards: [
+        { title: "Array", tagline: "A guardian over every orbit", href: r("array"), media: img.europe, layout: "tall" },
+        { title: "Laser", tagline: "Answer at the speed of light", href: r("laser"), media: img.beams },
+        { title: "Pulse", tagline: "Own the spectrum", href: r("ew"), media: img.ewStill },
+        { title: "SPAC2", tagline: "One picture. One decision.", href: r("spac2"), media: img.sunriseLimb, layout: "wide" },
+      ],
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "arsenalList",
+      tone: "gray",
+      title: "Building the space arsenal",
+      items: [
+        { title: "Orbital Defense", subtitle: "See, decide, act: the whole system", href: r("orbital-defense") },
+        { title: "Thesis", subtitle: "Why the high ground is moving to orbit", href: r("thesis") },
+        { title: "Study", subtitle: "Orbital regimes, from LEO to the geostationary belt", href: a("/study") },
+      ],
+    },
+    BACKERS_SLICE,
+    { type: "newsFeatured", title: "News & Insights", cta: { text: "All articles", href: r("news") }, count: 3 },
+    {
+      type: "mediaLinks",
+      cards: [
+        { label: "PT — 01 / 02", title: "The high ground\nis moving", tone: "sand", cta: { text: "Read the thesis", href: r("thesis") } },
+        { label: "PT — 02 / 02", title: "Building the\nspace arsenal", tone: "gray", cta: { text: "Our mission", href: r("mission") } },
+      ],
+    },
+  ],
+};
+
+// the overview: like Anduril's "Air Defense", one row per system
+const orbitalDefense: Page = {
+  path: "orbital-defense",
+  title: "Orbital Defense",
+  description: "See what moves in orbit, decide early, and answer it.",
+  category: "capability",
+  nav: "light",
+  slices: [
+    {
+      type: "capabilityHeader",
+      eyebrow: "See · Decide · Act",
+      title: "Orbital Defense",
+      summary:
+        "Space is no longer a safe haven. Satellites now shadow, stalk and grapple one another in orbit. Arqus gives Europe the eyes to see it first, and the means to answer.",
+      media: img.shield,
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "capabilityRow",
+      tone: "black",
+      title: "Array",
+      decal: { label: "See · Constellation", code: "SDA" },
+      text: `${PH} The fleet across every orbit that matters to Europe, so nothing moves unseen.`,
+      href: r("array"),
+      media: img.europe,
+      align: "left",
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "capabilityRow",
+      tone: "black",
+      title: "Arqus Fleet",
+      decal: { label: "See · Spacecraft", code: "SDA" },
+      text: `${PH} Holds station beside what it watches and tells you before it matters.`,
+      href: r("fleet"),
+      media: img.arrayLimb,
+      align: "right",
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "capabilityRow",
+      tone: "black",
+      title: "SPAC2",
+      decal: { label: "Decide · Command & control", code: "C2" },
+      text: `${PH} Turns what the Array sees into one picture and one decision, early, while it is a calm one.`,
+      href: r("spac2"),
+      media: img.aurora,
+      align: "left",
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "capabilityRow",
+      tone: "black",
+      title: "Laser",
+      decal: { label: "Act · Directed energy", code: "DEW" },
+      text: `${PH} A reversible, precise answer to a threat in orbit.`,
+      href: r("laser"),
+      media: img.laser,
+      align: "right",
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    {
+      type: "capabilityRow",
+      tone: "black",
+      title: "Pulse",
+      decal: { label: "Act · Electronic warfare", code: "EW" },
+      text: "A software-defined phased array that links, listens and denies across S to Ka band. No debris.",
+      href: r("ew"),
+      media: img.ewStill,
+      align: "left",
+    },
+    { type: "spacer", tone: "black", size: "xxl" },
+    { type: "statement", tone: "black", lines: ["See it.", "Answer it."] },
+    { type: "spacer", tone: "black", size: "xxl" },
+  ],
+};
+
+const array: Page = {
+  path: "array",
+  title: "Array",
+  description: "A guardian fleet across every orbit that matters to Europe.",
+  category: "product",
+  nav: "light",
+  slices: [
+    {
+      type: "productHeader",
+      title: "Array",
+      decal: { label: "Constellation", code: "SDA" },
+      summary: `${PH} The fleet's satellites spread across every orbit that matters, so nothing moves unseen.`,
+      media: img.shield,
+    },
+    { type: "spacer", tone: "black", size: "xxl" },
+    {
+      type: "qualities",
+      tone: "black",
+      card: "gray",
+      title: "Capabilities",
+      items: [
+        { title: "Coverage", text: `${PH} From LEO to GEO, the regimes Europe depends on.` },
+        { title: "Revisit", text: `${PH} Each asset of interest seen again within hours.` },
+        { title: "Resilience", text: `${PH} No single satellite the Array depends on.` },
+      ],
+    },
+    { type: "statement", tone: "black", lines: ["Nothing moves", "unseen."] },
+    { type: "spacer", tone: "black", size: "xl" },
+    { type: "related", tone: "black", title: "Related systems", hrefs: ["fleet", "spac2", "laser", "ew"] },
+  ],
+};
+
+const fleet: Page = {
+  path: "fleet",
+  title: "Arqus Fleet",
+  description: "The spacecraft that holds station beside what it watches.",
+  category: "product",
+  nav: "light",
+  slices: [
+    {
+      type: "productHeader",
+      title: "Arqus Fleet",
+      decal: { label: "Spacecraft", code: "SDA" },
+      summary:
+        "Placeholder. Each satellite of the fleet holds station beside what it watches, sees what it does, and tells you before it matters.",
+      media: img.smallsat,
+    },
+    { type: "spacer", tone: "black", size: "xxl" },
+    {
+      type: "qualities",
+      tone: "black",
+      card: "bone",
+      title: "Fleet build qualities",
+      items: [
+        { title: "Close and persistent", text: `${PH} Holds station near its target for weeks, not a single fly-by.` },
+        { title: "Sees in the dark", text: `${PH} Watches through eclipse, when an adversary is most likely to move.` },
+        { title: "Decides at the edge", text: `${PH} Flags behaviour on board, so SPAC2 hears what matters first.` },
+        { title: "Built in Europe", text: `${PH} Designed and built in Munich, for European sovereignty in orbit.` },
+      ],
+    },
+    { type: "spacer", tone: "black", size: "lg" },
+    { type: "statement", tone: "black", lines: ["Hold station.", "See first."] },
+    { type: "spacer", tone: "black", size: "xxl" },
+    {
+      type: "variations",
+      tone: "black",
+      title: "Configurations",
+      variants: [
+        {
+          title: "Arqus Fleet · LEO",
+          text: `${PH} Low Earth orbit.`,
+          specs: [
+            { label: "Orbit", value: "LEO" },
+            { label: "Mission", value: "Inspection, characterisation" },
+            { label: "Mass", value: "TBD" },
+            { label: "Dimensions", value: "TBD" },
+          ],
+        },
+        {
+          title: "Arqus Fleet · GEO",
+          text: `${PH} The geostationary belt.`,
+          specs: [
+            { label: "Orbit", value: "GEO" },
+            { label: "Mission", value: "Patrol, rendezvous & proximity ops" },
+            { label: "Mass", value: "TBD" },
+            { label: "Dimensions", value: "TBD" },
+          ],
+        },
+      ],
+    },
+    { type: "related", tone: "black", title: "Related systems", hrefs: ["array", "spac2", "laser", "ew"] },
+  ],
+};
+
+/** The two effectors share a template. */
+function effector(o: {
+  path: string;
+  title: string;
+  label: string;
+  code: string;
+  summary: string;
+  media: Media;
+  qualities: { title: string; text: string }[];
+  statement: string[];
+  specs: { label: string; value: string }[];
+  related: string[];
+}): Page {
+  return {
+    path: o.path,
+    title: o.title,
+    description: o.summary,
+    category: "product",
+    nav: "light",
+    slices: [
+      { type: "productHeader", title: o.title, decal: { label: o.label, code: o.code }, summary: `${PH} ${o.summary}`, media: o.media },
+      { type: "spacer", tone: "black", size: "xxl" },
+      { type: "qualities", tone: "black", card: "bone", title: `${o.title} build qualities`, items: o.qualities },
+      { type: "spacer", tone: "black", size: "lg" },
+      { type: "statement", tone: "black", lines: o.statement },
+      { type: "spacer", tone: "black", size: "xxl" },
+      { type: "variations", tone: "black", title: "Specifications", variants: [{ title: o.title, text: `${PH} Values to follow.`, specs: o.specs }] },
+      { type: "related", tone: "black", title: "Related systems", hrefs: o.related },
+    ],
+  };
+}
+
+const laser = effector({
+  path: "laser",
+  title: "Laser",
+  label: "Directed energy",
+  code: "DEW",
+  summary: "A precise, reversible answer to a threat in orbit, at the speed of light.",
+  media: img.laser,
+  qualities: [
+    { title: "Precise", text: `${PH} Acts on one target, nothing around it.` },
+    { title: "Reversible", text: `${PH} Dazzle, not destroy: a measured answer that leaves no debris.` },
+    { title: "Instant", text: `${PH} No time of flight; the answer arrives as it is given.` },
+    { title: "Cued by SPAC2", text: `${PH} Tasked from the same picture the Array builds.` },
+  ],
+  statement: ["Answer at the", "speed of light."],
+  specs: [
+    { label: "Effect", value: "TBD" },
+    { label: "Range", value: "TBD" },
+    { label: "Platform", value: "TBD" },
+    { label: "Mass", value: "TBD" },
+  ],
+  related: ["ew", "spac2", "array"],
+});
+
+// Pulse: the EW payload. A hosted payload: a 4×4 fully digital phased array
+// (Ku band on top), the unit on the bench is what flies. Facts from the team;
+// the null depth is a stand-in number, marked as one.
+const ew: Page = {
+  path: "ew",
+  title: "Pulse",
+  description: "Electronic warfare payload: a fully software-defined phased array, S to Ka band.",
+  category: "product",
+  nav: "light",
+  slices: [
+    {
+      type: "productHeader",
+      title: "Pulse",
+      decal: { label: "Electronic warfare · Hosted payload", code: "EW" },
+      summary: "A fully software-defined phased array for the spectrum: sixteen digital channels, every one steerable, from S to Ka band. One hosted payload that links, listens and denies.",
+      media: img.ewJammed,
+    },
+    { type: "spacer", tone: "black", size: "xl" },
+    { type: "statement", tone: "black", lines: ["Own the", "spectrum."] },
+    {
+      type: "phasedArray",
+      tone: "black",
+      eyebrow: "At a glance",
+      title: "Sixteen elements, all software",
+      facts: [
+        { title: "16 digital channels", text: "A 4 × 4 array; every element its own fully digital, fully steerable channel." },
+        { title: "S, Ku, K and Ka band", text: "One aperture across the bands that matter in orbit." },
+        { title: "Up to 8 beams", text: "Steered at solid-state speed: no gimbal, no moving parts." },
+        { title: "5 kg hosted payload", text: "About 50 × 50 × 20 cm. The unit in the film is what flies." },
+      ],
+    },
+    { type: "spacer", tone: "black", size: "lg" },
+    {
+      type: "variations",
+      tone: "black",
+      title: "Specifications",
+      variants: [
+        {
+          title: "Pulse",
+          text: "Field tests under way; in-orbit flight planned.",
+          specs: [
+            { label: "Array", value: "4 × 4, 16 elements" },
+            { label: "Channels", value: "Fully digital, every element steerable" },
+            { label: "Architecture", value: "Fully software-defined" },
+            { label: "Bands", value: "S, Ku, K, Ka" },
+            { label: "Simultaneous beams", value: "Up to 8" },
+            { label: "Beam steering", value: "Electronic, at solid-state speed" },
+            { label: "Null depth", value: "> 40 dB (placeholder)" },
+            { label: "Instantaneous bandwidth", value: "Not disclosed" },
+            { label: "Power", value: "Not disclosed" },
+            { label: "Mass", value: "≈ 5 kg" },
+            { label: "Size", value: "≈ 50 × 50 × 20 cm" },
+            { label: "Platform", value: "Hosted payload" },
+            { label: "Status", value: "Field tests · flight planned" },
+          ],
+        },
+      ],
+    },
+    { type: "related", tone: "black", title: "Related systems", hrefs: ["laser", "spac2", "array"] },
+  ],
+};
+
+const spac2: Page = {
+  path: "spac2",
+  title: "SPAC2",
+  description: "Command and control for space: one picture, one decision.",
+  category: "product",
+  nav: "light",
+  slices: [
+    { type: "capabilityHeader", eyebrow: "Command & control", title: "SPAC2", summary: `${PH} One picture of everything in orbit that matters, the anomalies already flagged, and the Array and the effectors one command away.`, media: img.med },
+    {
+      type: "twoColumn",
+      tone: "sand",
+      left: "Command & control",
+      right: [
+        `${PH} SPAC2 fuses what the fleet sees with the public catalogue and partner sensors.`,
+        `${PH} Operators see behaviour, not dots: approach, shadowing, manoeuvre, release. And from the same screen, they task the Laser and EW.`,
+      ],
+    },
+    {
+      type: "qualities",
+      tone: "sand",
+      card: "bone",
+      title: "Features",
+      items: [
+        { title: "Detect", text: `${PH} Manoeuvres and approaches flagged as they happen.` },
+        { title: "Characterise", text: `${PH} What an object is, and what it is doing.` },
+        { title: "Decide", text: `${PH} Options in front of an operator early, while they are calm ones.` },
+        { title: "Act", text: `${PH} Task the fleet, the Laser and Pulse from one place.` },
+      ],
+    },
+    { type: "statement", tone: "sand", lines: ["One picture.", "One decision."] },
+    {
+      type: "contactForm",
+      tone: "bone",
+      id: "briefing",
+      eyebrow: "Talk to us",
+      title: "Request a briefing",
+      text: `${PH} For agencies and primes who want to see SPAC2 on their own data.`,
+      cta: { text: "Get in touch", href: "mailto:contact@arqusaerospace.com?subject=SPAC2%20briefing" },
+    },
+  ],
+};
+
+const armory: Page = {
+  path: "armory",
+  title: "Armory",
+  description: "Arqus gear.",
+  category: "company",
+  nav: "dark",
+  slices: [
+    { type: "pageHero", tone: "sand", eyebrow: "Armory", title: "Gear for the guardians." },
+    {
+      type: "merch",
+      tone: "sand",
+      note: "Placeholder. The store opens soon; ask us in the meantime.",
+      cta: { text: "Ask about gear", href: "mailto:contact@arqusaerospace.com?subject=Armory" },
+      items: [
+        { title: "Array tee", kind: "T-shirt", tone: "black" },
+        { title: "Mission hoodie", kind: "Hoodie", tone: "gray" },
+        { title: "Fleet patch", kind: "Patch", tone: "bone" },
+        { title: "Watch cap", kind: "Beanie", tone: "black" },
+        { title: "Orbit mug", kind: "Mug", tone: "bone" },
+        { title: "Mission poster", kind: "Print", tone: "gray" },
+      ],
+    },
+  ],
+};
+
+const mission: Page = {
+  path: "mission",
+  title: "Mission",
+  description: "Building the space arsenal.",
+  category: "company",
+  nav: "dark",
+  slices: [
+    { type: "pageHero", tone: "sand", eyebrow: "Mission", title: "Building the space arsenal." },
+    {
+      type: "headline",
+      tone: "sand",
+      eyebrow: "Why",
+      text:
+        "Two hundred years ago, whoever controlled the seas controlled trade, power, and the future. Fifty years ago, the same was true of airspace. Today, that high ground is moving to orbit.",
+    },
+    { type: "spacer", tone: "sand", size: "xxl" },
+    { type: "statement", tone: "sand", lines: ["A guardian fleet", "in orbit"] },
+    { type: "spacer", tone: "sand", size: "xxl" },
+    BACKERS_SLICE,
+    {
+      type: "mediaLinks",
+      cards: [
+        { label: "PT — 01 / 02", title: "The high ground\nis moving", tone: "sand", cta: { text: "Read the thesis", href: r("thesis") } },
+        { label: "PT — 02 / 02", title: "Orbits,\nexplained", tone: "gray", cta: { text: "Open the study", href: a("/study") } },
+      ],
+    },
+  ],
+};
+
+const careers: Page = {
+  path: "careers",
+  title: "Careers",
+  description: "Join the guardian fleet.",
+  category: "company",
+  nav: "light",
+  slices: [
+    { type: "careerHero", eyebrow: "Careers", title: "Join the guardian fleet", media: img.sunrise, cta: { text: "Explore open roles", href: "#roles" } },
+    { type: "headline", tone: "black", eyebrow: "Who we are", text: "This is demanding work, on problems nobody has solved, at a pace that leaves little slack. It is not for everyone, and that is fine. But if you want to give Europe the means to defend what it depends on in orbit, if you are proud to serve the people who protect it, and if you would rather build hardware than slides, in the lab, the cleanroom or the field, then we want to hear from you.", cta: { text: "Explore open roles", href: "#roles" } },
+    {
+      type: "qualities",
+      tone: "bone",
+      card: "sand",
+      title: "How we work",
+      items: [
+        { title: "Ownership", text: `${PH} You own what you build, from the first sketch to orbit.` },
+        { title: "Speed", text: `${PH} Hardware in months, not years.` },
+        { title: "Mission", text: `${PH} Everything we make serves European sovereignty in space.` },
+      ],
+    },
+    { type: "spacer", tone: "bone", size: "xxl" },
+    { type: "statement", tone: "bone", lines: ["Built for", "the high ground"] },
+    { type: "spacer", tone: "bone", size: "xxl" },
+    { type: "roles", tone: "bone", title: "Open roles" },
+    {
+      type: "tabbedAccordion",
+      tone: "bone",
+      title: "Benefits",
+      tabs: [
+        {
+          title: "Germany",
+          items: [
+            { title: "Equity", text: `${PH} Everyone owns a part of what we build.` },
+            { title: "Learning", text: `${PH} A yearly budget for courses, conferences and certifications.` },
+          ],
+        },
+        {
+          title: "Netherlands",
+          items: [{ title: "Equity", text: `${PH} Everyone owns a part of what we build.` }],
+        },
+      ],
+    },
+    {
+      type: "locations",
+      tone: "black",
+      title: "Arqus around Europe",
+      places: [
+        { city: "Munich", country: "Germany", note: "Headquarters" },
+        { city: "Netherlands", country: "Netherlands", note: "Placeholder" },
+      ],
+    },
+  ],
+};
+
+const news: Page = {
+  path: "news",
+  title: "Newsroom",
+  description: "News and insights from Arqus Aerospace.",
+  category: "company",
+  nav: "dark",
+  slices: [
+    { type: "newsroomHeader", eyebrow: "Newsroom", title: "News & Insights" },
+    { type: "newsList", title: "All articles" },
+  ],
+};
+
+// temporary: review stills of the Blender version of the opening chase
+const thesis: Page = {
+  path: "thesis",
+  title: "The high ground is moving",
+  description: "Why space is the new warfighting domain, and why its prime is still undecided.",
+  category: "company",
+  nav: "light",
+  slices: [{ type: "essay", hero: THESIS_HERO, blocks: THESIS }],
+};
+
+export const PAGES: Page[] = [home, orbitalDefense, array, fleet, laser, ew, spac2, armory, mission, careers, news, thesis];
+export const pageAt = (path: string) => PAGES.find((p) => p.path === path);
