@@ -1,0 +1,59 @@
+# Every 15 minutes: has the Ashby job board changed since the last deploy?
+#
+# A cheap check (one request to Ashby, one to our site, ~10 seconds). Only
+# when a role was added, edited or closed does it start the deploy, which
+# fetches the roles again and rebuilds the site. The live fingerprint is
+# /jobs-hash.txt, published by every deploy (see scripts/update-jobs.mjs).
+#
+# Scheduled runs can start a few minutes late when GitHub is busy.
+
+name: Check Ashby for job changes
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+  actions: write # to start the deploy
+
+concurrency:
+  group: jobs-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Compare Ashby with the live site
+        id: jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(gh api "repos/${{ github.repository }}/pages" --jq .html_url)
+          node scripts/update-jobs.mjs --check "${site%/}/jobs-hash.txt" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy, unless one is already on its way
+        if: steps.jobs.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh run list --workflow deploy.yml --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$busy" != "0" ]; then
+            echo "A deploy is already queued or running; it will pick up the change."
+            exit 0
+          fi
+          gh workflow run deploy.yml --ref "${{ github.event.repository.default_branch }}"
+          echo "The Ashby board changed: deploy started."

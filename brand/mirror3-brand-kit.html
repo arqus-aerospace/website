@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arqus Aerospace · Brand Kit M3</title>
+<!-- Source of brand/Arqus-Brand-Kit-M3.pdf. Every value is taken from the /mirror3
+     prototype (app/mirror3/mirror3.css, components/mirror3/*). Screenshots in brand/mirror3/.
+     Render:  chrome --headless --print-to-pdf=brand/Arqus-Brand-Kit-M3.pdf --no-pdf-header-footer brand/mirror3-brand-kit.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  @page { size: 1440px 810px; margin: 0; }
+  :root {
+    --slate: #14181e; --slate-2: #1a1f27; --deep: #0c0f13; --white: #eef2f9; --gray: #999ea6; --red: #f90000;
+    --line: rgba(238, 242, 249, 0.1); --line-2: rgba(238, 242, 249, 0.18);
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "Geist Mono", ui-monospace, monospace; --sans: "Geist", system-ui, sans-serif;
+    --g: 40px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { font: 400 13px/1.3 var(--mono); letter-spacing: 0.015rem; color: var(--white); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pg { position: relative; width: 1440px; height: 810px; overflow: hidden; break-after: page; page-break-after: always; background: var(--slate); padding: 96px var(--g) 64px; }
+  .pg:last-child { break-after: auto; page-break-after: auto; }
+  .pg.red { background: var(--red); color: var(--slate); }
+  .pg.deep { background: var(--deep); }
+  .pg::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .pg.red::after { opacity: 0.3; mix-blend-mode: multiply; }
+
+  /* furniture: the bar and the foot of every page */
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 56px; display: flex; align-items: stretch; border-bottom: 1px solid var(--line-2); font: 500 11px/1 var(--mono); text-transform: uppercase; z-index: 5; }
+  .red .bar { border-color: rgba(20, 24, 30, 0.3); }
+  .bar .mk { display: flex; align-items: center; width: 240px; padding: 0 var(--g); border-right: 1px solid var(--line-2); }
+  .red .bar .mk { border-color: rgba(20, 24, 30, 0.3); }
+  .bar .mk img { height: 17px; }
+  @media print { .pg::after { display: none; } }
+  .red .bar .mk img, .dark-mark { filter: brightness(0); opacity: 0.9; }
+  .bar .t { display: flex; align-items: center; padding-left: 28px; gap: 28px; }
+  .bar .r { margin-left: auto; display: flex; align-items: center; gap: 24px; padding-right: var(--g); }
+  .bar .r b { font-weight: 500; color: var(--red); }
+  .red .bar .r b { color: var(--slate); }
+  .foot { position: absolute; left: var(--g); right: var(--g); bottom: 22px; display: flex; justify-content: space-between; font: 500 10px/1 var(--mono); text-transform: uppercase; color: var(--gray); z-index: 5; }
+  .red .foot { color: rgba(20, 24, 30, 0.7); }
+  .tick { position: absolute; left: 0; width: 4px; height: 14px; background: var(--red); z-index: 6; }
+  .red .tick { background: var(--slate); }
+
+  /* type */
+  .label { font: 500 12px/1.2 var(--mono); text-transform: uppercase; white-space: nowrap; }
+  .gray { color: var(--gray); }
+  .rd { color: var(--red); }
+  .kick { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); text-transform: uppercase; color: rgba(238, 242, 249, 0.78); }
+  .kick::before { content: ""; width: 5px; height: 5px; background: var(--red); }
+  .red .kick { color: var(--slate); } .red .kick::before { background: var(--slate); }
+  .para { font: 400 13px/1.3 var(--mono); text-transform: uppercase; max-width: 46ch; margin: 0; }
+  .read { font: 400 16px/1.55 var(--sans); color: rgba(238, 242, 249, 0.85); max-width: 58ch; margin: 0 0 12px; }
+  .cond { font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.86; margin: 0; }
+  .mega { font-size: 210px; } .h1 { font-size: 120px; } .h2 { font-size: 72px; } .h3 { font-size: 34px; line-height: 0.95; } .h4 { font-size: 24px; line-height: 1; }
+  h1, h2, h3, p { margin: 0; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
+  .head .l { display: flex; flex-direction: column; gap: 16px; }
+  .rule { border-top: 1px solid var(--line-2); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .split { display: grid; grid-template-columns: 50% 1fr; gap: 0 24px; }
+
+  /* marks */
+  .plus { position: relative; display: inline-block; width: 12px; height: 12px; border: 1px solid currentColor; vertical-align: -1px; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 1px; background: currentColor; translate: -50% -50%; }
+  .plus::after { rotate: 90deg; }
+  .arrow { position: relative; display: inline-block; width: 13px; height: 13px; background: rgba(238, 242, 249, 0.22); vertical-align: -2px; }
+  .arrow.on { background: var(--red); }
+  .arrow::before { content: ""; position: absolute; inset: 3px; background:
+    linear-gradient(currentColor, currentColor) right top / 5px 1px no-repeat, linear-gradient(currentColor, currentColor) right top / 1px 5px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), currentColor calc(50% - 0.5px), currentColor calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+  .ring { position: relative; display: inline-block; width: 18px; height: 18px; border: 1px solid var(--line-2); border-radius: 50%; vertical-align: -4px; }
+  .ring::before, .ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 1px; background: currentColor; translate: -50% -50%; }
+  .ring::after { rotate: 90deg; }
+  .ring.open { rotate: 45deg; background: var(--red); border-color: var(--red); }
+  .corners { position: absolute; inset: 0; pointer-events: none; }
+  .corners::before, .corners::after { content: ""; position: absolute; width: 22px; height: 22px; }
+  .corners::before { top: 0; right: 0; border-top: 1px solid var(--white); border-right: 1px solid var(--white); }
+  .corners::after { bottom: 0; left: 0; border-bottom: 1px solid var(--white); border-left: 1px solid var(--white); }
+  .ruler .nums { display: flex; justify-content: space-between; font: 500 10px/1 var(--mono); opacity: 0.5; margin-bottom: 8px; }
+  .ruler .ticks { height: 28px; opacity: 0.4; background-image: linear-gradient(90deg, currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: calc((100% - 1px) / 10) 100%, calc((100% - 1px) / 50) 38%; background-position: 0 0, 0 100%; background-repeat: repeat-x; }
+  .specplus { position: absolute; left: 50%; bottom: -7px; width: 13px; height: 13px; translate: -50% 0; }
+  .specplus::before, .specplus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 1px; background: var(--red); translate: -50% -50%; }
+  .specplus::after { rotate: 90deg; }
+
+  /* pictures */
+  .pic { position: relative; overflow: hidden; background: var(--deep); }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pic.mono img { filter: grayscale(0.88) brightness(0.6) contrast(1.08); }
+  .pic.mono::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 24, 30, 0.2), rgba(20, 24, 30, 0.5)), rgba(40, 60, 90, 0.18); }
+  .pic.red img, .pic.redmode img { filter: grayscale(1) contrast(1.3) brightness(0.95); }
+  .pic.redmode img { filter: grayscale(1) contrast(1.25) brightness(0.9); }
+  .pic.red i, .pic.redmode i { position: absolute; inset: 0; background: var(--red); mix-blend-mode: multiply; }
+  .pic.red::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 68% 28%, rgba(255, 70, 40, 0.55), transparent 50%); mix-blend-mode: screen; }
+  .shot { position: relative; display: block; width: 100%; border: 1px solid var(--line-2); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font: 500 11px/1.25 var(--mono); text-transform: uppercase; }
+  .cap span { color: var(--gray); text-align: right; }
+
+  /* rows, tables */
+  .rows > div { display: grid; grid-template-columns: 50% 1fr auto; gap: 6px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-2); }
+  .rows > div:last-child { border-bottom: 1px solid var(--line-2); }
+  .rows em { font: 500 12px/1 var(--mono); font-style: normal; color: var(--gray); }
+  .rows b { font: 600 30px/0.95 var(--cond); text-transform: uppercase; }
+  .tbl { width: 100%; border-collapse: collapse; }
+  .tbl th { text-align: left; font: 500 10px/1 var(--mono); text-transform: uppercase; color: var(--gray); padding: 0 12px 10px 0; border-bottom: 1px solid rgba(238, 242, 249, 0.32); }
+  .tbl td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; font: 400 12px/1.35 var(--mono); }
+  .tbl td:first-child { color: var(--gray); width: 44px; }
+  .tbl td b { font: 600 18px/1 var(--cond); text-transform: uppercase; }
+  .code { font: 400 11px/1.5 var(--mono); color: var(--gray); text-transform: none; letter-spacing: 0; white-space: pre; }
+  .code b { color: var(--white); font-weight: 400; }
+  .code s { color: var(--red); text-decoration: none; }
+
+  /* buttons */
+  .go { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); text-transform: uppercase; }
+  .block { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; padding: 9px 16px; border: 1px solid var(--slate); color: var(--slate); font: 500 11px/1 var(--mono); text-transform: uppercase; }
+  .block.solid { background: var(--slate); color: var(--red); }
+  .block.shear { transform: skewX(-13deg); background: var(--slate); color: var(--red); }
+  .tag { display: inline-block; padding: 3px 6px; background: var(--white); color: var(--slate); font: 600 10px/1 var(--mono); text-transform: uppercase; }
+  .tag.go2 { background: var(--red); color: var(--white); }
+  .tab { display: inline-block; padding: 9px 12px; border: 1px solid var(--line-2); font: 500 12px/1 var(--mono); text-transform: uppercase; }
+  .tab.on { background: var(--white); color: var(--slate); border-color: var(--white); }
+
+  .panel { position: relative; border: 1px solid var(--line-2); padding: 18px; }
+  .panel > .label:first-child { display: block; color: var(--gray); margin-bottom: 18px; }
+  .sw { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+</style>
+</head>
+<body>
+
+<!-- 01 · COVER ─────────────────────────────────────────────────────────── -->
+<section class="pg" style="padding:0">
+  <div class="pic mono" style="position:absolute;inset:0"><img src="../public/assets/hero/earth-limb.jpg" alt="" style="object-position:right center" /></div>
+  <span style="position:absolute;top:64px;bottom:0;left:1006px;width:1px;background:rgba(238,242,249,.22)"></span>
+  <span style="position:absolute;left:0;right:0;top:423px;height:1px;background:rgba(238,242,249,.22)"></span>
+  <span style="position:absolute;left:1001px;top:418px;width:9px;height:9px;border:1px solid var(--white)"><span style="position:absolute;inset:2px;background:var(--red)"></span></span>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,30,.0) 30%,rgba(20,24,30,.85))"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:64px;background:var(--slate)"></div>
+  <div class="bar" style="height:64px;background:var(--slate)"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" /></div><div class="t"><span>Brand kit</span><span>Design system M3</span><span class="gray">After the /mirror3 prototype</span></div><div class="r"><b>Red mode <i class="plus"></i></b><span>v1.0 <i class="arrow"></i></span></div></div>
+  <span class="tick" style="top:64px"></span>
+  <div style="position:absolute;left:var(--g);top:92px" class="label">X: 1006<br />Y: 0423</div>
+  <div style="position:absolute;right:var(--g);top:92px;text-align:right" class="label">++<br />Scroll</div>
+  <div style="position:absolute;left:var(--g);bottom:44px;display:flex;flex-direction:column;gap:26px">
+    <span class="kick">Arqus Aerospace · Orbital defence · Design system M3</span>
+    <h1 class="cond" style="font-size:236px;line-height:.8">Brand kit<br /><span class="rd">M3.</span></h1>
+  </div>
+  <div style="position:absolute;right:var(--g);bottom:48px;width:320px;text-align:right;display:flex;flex-direction:column;gap:22px;align-items:flex-end">
+    <p class="para">Slate ground, cool white type, one red. A mono that speaks, a condensed grotesk that shouts. Everything measured.</p>
+    <span class="label gray">[ December 2026 · Munich ]</span>
+  </div>
+</section>
+
+<!-- 02 · CONTENTS ──────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Contents</span></div><div class="r"><span>[ 02 / 20 ]</span></div></div>
+  <span class="tick" style="top:96px"></span>
+  <div class="split">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <span class="label">[ Contents ]</span>
+      <h2 class="cond mega" style="font-size:180px">The<br />file.</h2>
+      <p class="para gray" style="margin-top:12px">Twenty pages. Read top to bottom once; after that, use it as a reference. Every value here is the value in the code.</p>
+    </div>
+    <div class="rows" style="margin-top:4px">
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[01]</em><b style="font-size:22px">Idea &amp; principles</b><span class="label gray">03–04</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[02]</em><b style="font-size:22px">Voice &amp; notation</b><span class="label gray">05</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[03]</em><b style="font-size:22px">Wordmark</b><span class="label gray">06</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[04]</em><b style="font-size:22px">Colour</b><span class="label gray">07–08</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[05]</em><b style="font-size:22px">Typography</b><span class="label gray">09–10</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[06]</em><b style="font-size:22px">Marks &amp; instruments</b><span class="label gray">11</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[07]</em><b style="font-size:22px">Image grades</b><span class="label gray">12</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[08]</em><b style="font-size:22px">Layout</b><span class="label gray">13</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[09]</em><b style="font-size:22px">Components</b><span class="label gray">14</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[10]</em><b style="font-size:22px">Section patterns</b><span class="label gray">15–16</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[11]</em><b style="font-size:22px">Motion</b><span class="label gray">17</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[12]</em><b style="font-size:22px">Red mode, menu, mobile</b><span class="label gray">18</span></div>
+      <div style="padding:9px 0;grid-template-columns:60px 1fr auto"><em>[13]</em><b style="font-size:22px">Applications</b><span class="label gray">19</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Contents</span></div>
+</section>
+
+<!-- 03 · IDEA ──────────────────────────────────────────────────────────── -->
+<section class="pg" style="display:grid;place-items:center;text-align:center">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Idea</span></div><div class="r"><span>[ 03 / 20 ]</span></div></div>
+  <span class="tick" style="top:150px"></span>
+  <svg style="position:absolute;left:50%;top:50%;width:980px;translate:-50% -46%;color:rgba(238,242,249,.09)" viewBox="0 0 1000 1000"><g fill="none" stroke="currentColor"><circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="330" stroke-dasharray="2 6"/><circle cx="500" cy="500" r="150"/><line x1="500" y1="0" x2="500" y2="1000" stroke-dasharray="3 7"/><line x1="0" y1="500" x2="1000" y2="500" stroke-dasharray="3 7"/></g></svg>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:44px;margin-top:10px">
+    <span class="label">[ The idea ]</span>
+    <div style="position:relative;padding:36px 90px">
+      <span style="position:absolute;top:0;right:0;width:24px;height:24px;border-top:1px solid var(--white);border-right:1px solid var(--white)"></span>
+      <span style="position:absolute;bottom:0;left:0;width:24px;height:24px;border-bottom:1px solid var(--white);border-left:1px solid var(--white)"></span>
+      <span style="position:absolute;left:-120px;top:10%;display:grid;gap:3px;text-align:left" class="label"><span style="display:flex;gap:3px;margin-bottom:4px"><i style="width:6px;height:6px;background:var(--white)"></i><i style="width:6px;height:6px;background:var(--white)"></i><i style="width:3px;height:6px;background:var(--white)"></i></span>Who we<span style="padding-left:3.4em">are</span></span>
+      <p class="cond" style="font-size:90px;line-height:.9;max-width:10.5em">An instrument panel for a defence company. One ground, one signal, <span class="rd">nothing wasted.</span></p>
+    </div>
+    <p class="para" style="max-width:62ch;text-align:center">M3 reads like equipment: a dark slate field, numbers in brackets, coordinates, hairlines, rulers. Colour is withheld until it means something, and then it is red.</p>
+  </div>
+  <div class="foot"><span>Origin: a design study of the Darknode unit site (darknode.army, by qream). The grammar is borrowed; no assets, images or copy are.</span><span>Idea</span></div>
+</section>
+
+<!-- 04 · PRINCIPLES ────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Principles</span></div><div class="r"><span>[ 04 / 20 ]</span></div></div>
+  <span class="tick" style="top:200px"></span>
+  <div class="head"><div class="l"><span class="kick">Guiding principles</span><h2 class="cond h1">Six rules</h2></div><span class="label gray">S—04</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)">
+    <div style="background:var(--slate);padding:20px 22px 26px;min-height:224px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[01]</span><h3 class="cond h3">Slate is the ground</h3><p class="para gray">Every page starts on #14181E. Not black: black is a hole, slate is a surface. Deep #0C0F13 is reserved for pinned stages and image wells.</p></div>
+    <div style="background:var(--slate);padding:20px 22px 26px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[02]</span><h3 class="cond h3">Red is a signal</h3><p class="para gray">#F90000 marks what matters now: the active count, the key words, the call to action, the footer. If everything is red, nothing is.</p></div>
+    <div style="background:var(--slate);padding:20px 22px 26px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[03]</span><h3 class="cond h3">Mono speaks, condensed shouts</h3><p class="para gray">Labels and paragraphs are Geist Mono, 12–13 px, uppercase. Headlines are Barlow Condensed 600, uppercase, set tight. Nothing in between.</p></div>
+    <div style="background:var(--slate);padding:20px 22px 26px;min-height:224px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[04]</span><h3 class="cond h3">Everything is measured</h3><p class="para gray">Brackets, indices, section codes, counters, coordinates, rulers. A number is never decoration: it says where you are.</p></div>
+    <div style="background:var(--slate);padding:20px 22px 26px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[05]</span><h3 class="cond h3">Pictures are graded</h3><p class="para gray">Photographs arrive dark and colourless, or red and black. A raw image is the exception and appears only on the systems sequence and on hover.</p></div>
+    <div style="background:var(--slate);padding:20px 22px 26px;display:flex;flex-direction:column;gap:14px"><span class="label rd">[06]</span><h3 class="cond h3">Motion answers the reader</h3><p class="para gray">Things move because you scrolled or moved the cursor: sections pin and scrub, crosshairs follow, text scrambles. Nothing loops for its own sake.</p></div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Principles</span></div>
+</section>
+
+<!-- 05 · VOICE & NOTATION ──────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Voice &amp; notation</span></div><div class="r"><span>[ 05 / 20 ]</span></div></div>
+  <span class="tick" style="top:250px"></span>
+  <div class="grid2" style="grid-template-columns:5fr 7fr;gap:64px">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <span class="kick">Voice</span>
+      <h2 class="cond h2" style="font-size:84px">Operational.<br />Terse. <span class="rd">Exact.</span></h2>
+      <p class="read" style="margin-top:6px">Write like a briefing, not a brochure. Short declaratives, verbs first, concrete nouns. Say what the system does and where; leave out how it feels.</p>
+      <div class="tbl" style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:6px">
+        <div style="border-bottom:1px solid rgba(238,242,249,.32);padding-bottom:8px" class="label rd">Write</div><div style="border-bottom:1px solid rgba(238,242,249,.32);padding-bottom:8px" class="label gray">Not</div>
+        <p class="para" style="padding:10px 0;border-bottom:1px solid var(--line)">Hold station. See first.</p><p class="para gray" style="padding:10px 0;border-bottom:1px solid var(--line)">Revolutionising space awareness</p>
+        <p class="para" style="padding:10px 0;border-bottom:1px solid var(--line)">Nothing moves unseen.</p><p class="para gray" style="padding:10px 0;border-bottom:1px solid var(--line)">Unparalleled visibility</p>
+        <p class="para" style="padding:10px 0;border-bottom:1px solid var(--line)">Own the spectrum.</p><p class="para gray" style="padding:10px 0;border-bottom:1px solid var(--line)">Cutting-edge EW solutions</p>
+      </div>
+    </div>
+    <div>
+      <span class="label" style="display:block;margin-bottom:18px">[ Notation ]</span>
+      <table class="tbl">
+        <tr><th>#</th><th>Mark</th><th>Use</th><th>Rule</th></tr>
+        <tr><td>[01]</td><td><span class="label">[ About us ]</span></td><td>Section label</td><td class="gray">Spaces inside the brackets. Centred above a statement, or left in a head row.</td></tr>
+        <tr><td>[02]</td><td><span class="kick">Guiding principles</span></td><td>Kicker</td><td class="gray">5 px red square, 10 px gap. Above a headline; never alone.</td></tr>
+        <tr><td>[03]</td><td><span class="label gray">[01]</span></td><td>Index</td><td class="gray">Two digits, always. Grey at rest, red when active or hovered.</td></tr>
+        <tr><td>[04]</td><td><span class="label gray">S—04</span></td><td>Section code</td><td class="gray">The slice's position in the page, em dash. Right of a head row.</td></tr>
+        <tr><td>[05]</td><td><span class="label"><span class="rd">01</span> / 04</span></td><td>Counter</td><td class="gray">Current in red, total in white. On spec lines and sequences.</td></tr>
+        <tr><td>[06]</td><td><span class="label">X: 1006 · Y: 0423</span></td><td>Readout</td><td class="gray">Four digits, zero-padded; "----" when idle.</td></tr>
+        <tr><td>[07]</td><td><span class="label">48.137°N · 11.575°E</span></td><td>Place</td><td class="gray">Munich, by coordinates. Where a location is due.</td></tr>
+        <tr><td>[08]</td><td><span class="label">SUN 21:16:40 (CET)</span></td><td>Clock</td><td class="gray">Live, Europe/Berlin, weekday short, 24 h.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Labels are uppercase in the code, not in the copy: write sentence case, let CSS set it.</span><span>Voice</span></div>
+</section>
+
+<!-- 06 · WORDMARK ──────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Wordmark</span></div><div class="r"><span>[ 06 / 20 ]</span></div></div>
+  <span class="tick" style="top:300px"></span>
+  <div class="head"><div class="l"><span class="kick">Identity</span><h2 class="cond h2">The wordmark</h2></div><p class="para gray" style="text-align:right">The Arqus wordmark is unchanged from the master brand.<br />M3 only sets where and in which colour it appears.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;height:300px">
+    <div class="sw" style="background:var(--slate);border:1px solid var(--line-2)"><span class="label gray">[01] White on slate · default</span><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="width:62%;align-self:center" /><span class="label gray">Bar, menu, covers</span></div>
+    <div class="sw" style="background:var(--red);color:var(--slate)"><span class="label">[02] Slate on red · footer</span><img class="dark-mark" src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="width:62%;align-self:center" /><span class="label">Full-bleed in the footer, brightness(0) · 0.88</span></div>
+    <div class="sw pic mono" style="padding:0"><img src="../public/assets/mirror/europe-night.jpg" alt="" /><div class="sw" style="position:absolute;inset:0;z-index:2"><span class="label">[03] White on a graded picture</span><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="position:relative;inset:auto;width:62%;height:auto;filter:none;object-fit:contain;align-self:center" /><span class="label">Only on mono-graded pictures</span></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:28px">
+    <div style="display:flex;gap:36px;align-items:center">
+      <div style="position:relative;padding:28px;border:1px dashed rgba(238,242,249,.35)"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:56px;display:block" /><span class="label rd" style="position:absolute;left:4px;top:4px;font-size:10px">x</span><span class="label rd" style="position:absolute;right:4px;bottom:4px;font-size:10px">x</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><span class="label">Clear space</span><p class="para gray">x = the cap height of the "A" on every side. In the bar: 17 px high, 16–24 px from the edge, ruled off by a hairline.</p><span class="label">Minimum</span><p class="para gray">15 px high on screen, 8 mm in print.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div class="panel" style="height:118px;display:grid;place-items:center"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="width:70%;filter:brightness(0) saturate(100%) invert(14%) sepia(99%) saturate(7000%) hue-rotate(2deg)" /><span class="label rd" style="position:absolute;bottom:8px;left:10px;font-size:10px">✕ Red on slate</span></div>
+      <div class="panel" style="height:118px;display:grid;place-items:center"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="width:70%;transform:scaleX(1.5)" /><span class="label rd" style="position:absolute;bottom:8px;left:10px;font-size:10px">✕ Stretched</span></div>
+      <div class="panel pic" style="height:118px;display:grid;place-items:center;padding:0"><img src="../public/assets/mirror/med-night.jpg" alt="" style="filter:saturate(1.4) brightness(1.3)" /><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="position:relative;width:60%;height:auto;inset:auto" /><span class="label rd" style="position:absolute;bottom:8px;left:10px;font-size:10px;z-index:2">✕ On a busy raw photo</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Wordmark</span></div>
+</section>
+
+<!-- 07 · COLOUR ────────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Colour</span></div><div class="r"><span>[ 07 / 20 ]</span></div></div>
+  <span class="tick" style="top:350px"></span>
+  <div class="head"><div class="l"><span class="kick">Palette</span><h2 class="cond h2">Four colours. One of them loud.</h2></div><span class="label gray">S—07</span></div>
+  <div style="display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr;gap:8px;height:360px">
+    <div class="sw" style="background:var(--slate);border:1px solid var(--line-2)"><span class="label">[01] Slate · ground</span><div><b class="cond" style="font-size:64px">#14181E</b><p class="code" style="margin-top:10px">RGB 20 24 30 · CMYK 33 20 0 88<br /><b>--slate</b></p></div></div>
+    <div class="sw" style="background:var(--white);color:var(--slate)"><span class="label">[02] Cool white · type</span><div><b class="cond" style="font-size:56px">#EEF2F9</b><p class="code" style="margin-top:10px;color:#555b65">RGB 238 242 249 · CMYK 4 3 0 2<br /><b style="color:var(--slate)">--white</b></p></div></div>
+    <div class="sw" style="background:var(--gray);color:var(--slate)"><span class="label">[03] Grey · quiet</span><div><b class="cond" style="font-size:44px">#999EA6</b><p class="code" style="margin-top:10px;color:#2c3038">RGB 153 158 166<br /><b style="color:var(--slate)">--gray</b></p></div></div>
+    <div class="sw" style="background:var(--red);color:var(--slate)"><span class="label">[04] Red · signal</span><div><b class="cond" style="font-size:44px">#F90000</b><p class="code" style="margin-top:10px;color:#3a0000">RGB 249 0 0 · CMYK 0 100 100 2<br /><b style="color:var(--slate)">--red</b></p></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;height:110px">
+    <div class="sw" style="background:var(--deep);border:1px solid var(--line-2)"><span class="label gray">Deep #0C0F13</span><span class="para" style="font-size:11px">Pinned stages, image wells, preloader</span></div>
+    <div class="sw" style="background:var(--slate-2);border:1px solid var(--line-2)"><span class="label gray">Slate 2 #1A1F27</span><span class="para" style="font-size:11px">Raised cards, the first link card</span></div>
+    <div class="sw" style="border:1px solid var(--line-2);background:linear-gradient(var(--line),var(--line)) 18px 62px / calc(100% - 36px) 1px no-repeat"><span class="label gray">Line · white 10 %</span><span class="para" style="font-size:11px">Grids, rows at rest</span></div>
+    <div class="sw" style="border:1px solid var(--line-2);background:linear-gradient(var(--line-2),var(--line-2)) 18px 62px / calc(100% - 36px) 1px no-repeat"><span class="label gray">Line 2 · white 18 %</span><span class="para" style="font-size:11px">Bar, list rules · spec lines at 32 %</span></div>
+  </div>
+  <div class="foot"><span>Screen values are the source. CMYK conversions are starting points; proof red against Pantone 485 C before print.</span><span>Colour</span></div>
+</section>
+
+<!-- 08 · COLOUR IN USE ─────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Colour in use</span></div><div class="r"><span>[ 08 / 20 ]</span></div></div>
+  <span class="tick" style="top:400px"></span>
+  <div class="head"><div class="l"><span class="kick">Proportion</span><h2 class="cond h2">Mostly slate. Red at the end.</h2></div></div>
+  <div style="display:flex;height:96px;border:1px solid var(--line-2)">
+    <div style="flex:76;background:var(--slate);padding:12px" class="label">Slate · deep · 76 %</div>
+    <div style="flex:14;background:var(--white);color:var(--slate);padding:12px" class="label">White · 14 %</div>
+    <div style="flex:6;background:var(--gray);color:var(--slate);padding:12px" class="label">Grey 6</div>
+    <div style="flex:4;background:var(--red);color:var(--slate);padding:12px 6px" class="label">Red 4</div>
+  </div>
+  <p class="para gray" style="margin:14px 0 34px;max-width:none">Per page, by area, the footer excluded. The footer and the call to action are the two places red takes the whole field; everywhere else it is a mark.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <div class="sw" style="background:var(--slate);border:1px solid var(--line-2);height:200px"><span class="label gray">White on slate</span><b class="cond" style="font-size:60px">15.9 : 1</b><span class="label">AAA · all text</span></div>
+    <div class="sw" style="background:var(--slate);border:1px solid var(--line-2);height:200px;color:var(--gray)"><span class="label">Grey on slate</span><b class="cond" style="font-size:60px">6.6 : 1</b><span class="label">AA · labels, meta</span></div>
+    <div class="sw" style="background:var(--slate);border:1px solid var(--line-2);height:200px;color:var(--red)"><span class="label">Red on slate</span><b class="cond" style="font-size:60px">4.3 : 1</b><span class="label">AA large only · ≥ 24 px, or a mark</span></div>
+    <div class="sw" style="background:var(--red);height:200px;color:var(--slate)"><span class="label">Slate on red</span><b class="cond" style="font-size:60px">4.3 : 1</b><span class="label">AA large · footer text at 12 px is supporting only</span></div>
+  </div>
+  <p class="para" style="margin-top:26px;max-width:none"><span class="rd">Rule:</span> small red text (counters, indices) never carries information alone; it repeats something written in white. White on red (3.7 : 1) is avoided.</p>
+  <div class="foot"><span>Contrast ratios computed per WCAG 2.2 from the hex values above.</span><span>Colour in use</span></div>
+</section>
+
+<!-- 09 · TYPE: DISPLAY ─────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Typography · display</span></div><div class="r"><span>[ 09 / 20 ]</span></div></div>
+  <span class="tick" style="top:450px"></span>
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:48px">
+    <div>
+      <span class="kick">Barlow Condensed · SemiBold 600</span>
+      <p class="cond" style="font-size:300px;line-height:.78;margin-top:24px">AaRq<span class="rd">01</span></p>
+      <p class="cond" style="font-size:52px;line-height:.9;margin-top:26px;color:rgba(238,242,249,.9)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />0123456789 &amp; . , : ; — / ( ) ° %</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;padding-top:6px">
+      <span class="label">[ Display ]</span>
+      <p class="para gray">Every headline. Uppercase, tracking −0.012 em, leading 0.86. Weight 600 only; 500 for the big footer links. Never sentence case, never italic, never below 18 px.</p>
+      <p class="para gray">Headlines rise into place word by word (see Motion). The last words of a statement may be set in red: never more than two.</p>
+      <p class="para gray">Stand-in for UAF Sans, the face on the reference site. If a licensed condensed grotesk is chosen later, it replaces this one at the same sizes.</p>
+      <p class="code"><b>--cond</b>: "Barlow Condensed"<br />Google Fonts · OFL</p>
+    </div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Typography</span></div>
+</section>
+
+<!-- 10 · TYPE: SCALE ───────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Typography · scale</span></div><div class="r"><span>[ 10 / 20 ]</span></div></div>
+  <span class="tick" style="top:500px"></span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
+    <div>
+      <span class="label" style="display:block;margin-bottom:16px">[ Scale · at 1440 px ]</span>
+      <div style="display:grid;grid-template-columns:110px 1fr;align-items:end;gap:0 16px">
+        <span class="label gray" style="padding-bottom:12px">Mega<br />11.5vw · 166</span><p class="cond" style="font-size:150px;border-bottom:1px solid var(--line);padding-bottom:4px">FAQ</p>
+        <span class="label gray" style="padding:16px 0 10px">Hero<br />8.4vw · 121</span><p class="cond" style="font-size:96px;border-bottom:1px solid var(--line);padding:16px 0 4px">Arsenal</p>
+        <span class="label gray" style="padding:14px 0 8px">Big<br />5.4vw · 78</span><p class="cond" style="font-size:62px;border-bottom:1px solid var(--line);padding:14px 0 4px">Our kit</p>
+        <span class="label gray" style="padding:12px 0 6px">Row<br />2.6vw · 37</span><p class="cond" style="font-size:37px;border-bottom:1px solid var(--line);padding:12px 0 4px">Orbital defense</p>
+        <span class="label gray" style="padding:12px 0 6px">Spec<br />24 px</span><p class="cond" style="font-size:24px;border-bottom:1px solid var(--line);padding:12px 0 6px">Arqus Fleet</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="panel"><span class="label">[01] Geist Mono 500 · 12 px · uppercase · +0.015rem</span><p class="label" style="font-size:12px">[ About us ] · Orbital defense · Join us · 01 / 04</p><p class="code" style="margin-top:12px">Labels, nav, buttons, counters, readouts.</p></div>
+      <div class="panel"><span class="label">[02] Geist Mono 400 · 13 / 1.28 · uppercase · 46 ch</span><p class="para">Arqus watches what moves in space, so Europe can act early and calmly.</p><p class="code" style="margin-top:12px">Short paragraphs: ledes, specs, FAQ answers. Up to ~200 characters.</p></div>
+      <div class="panel"><span class="label">[03] Geist 400 · 16–19 / 1.55 · sentence case · 58 ch</span><p class="read">Two hundred years ago, whoever controlled the seas controlled trade, power, and the future. Today that high ground is moving to orbit.</p><p class="code" style="margin-top:6px">Long reading only: the essay, role descriptions, text over 420 characters.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Three families, never more: --cond · --mono · --sans.</span><span>Typography</span></div>
+</section>
+
+<!-- 11 · MARKS & INSTRUMENTS ───────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Marks &amp; instruments</span></div><div class="r"><span>[ 11 / 20 ]</span></div></div>
+  <span class="tick" style="top:550px"></span>
+  <div class="head"><div class="l"><span class="kick">Instruments</span><h2 class="cond h2">The kit of parts</h2></div><p class="para gray" style="text-align:right">Drawn in 1 px hairlines, square ends, no fills<br />except the red square. Nothing is rounded but the scope.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line)">
+    <div style="background:var(--slate);height:168px;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray">[01] Plus box</span><span style="align-self:center;transform:scale(3)"><i class="plus"></i></span><span class="label">Toggles · 12 px</span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray">[02] Arrow box</span><span style="align-self:center;transform:scale(3);display:flex;gap:6px"><i class="arrow"></i><i class="arrow on"></i></span><span class="label">Links out · 13 px</span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray">[03] Ring</span><span style="align-self:center;transform:scale(2.6);display:flex;gap:10px"><i class="ring"></i><i class="ring open"></i></span><span class="label">FAQ · closed / open</span></div>
+    <div style="background:var(--slate);padding:14px;position:relative;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray">[04] Corners</span><span style="position:relative;align-self:center;width:90px;height:60px"><span class="corners"></span></span><span class="label">Frames · 22 px</span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray">[05] Stepped note</span><span class="label" style="align-self:center;display:grid;gap:3px"><span style="display:flex;gap:3px;margin-bottom:4px"><i style="width:6px;height:6px;background:var(--white)"></i><i style="width:6px;height:6px;background:var(--white)"></i><i style="width:3px;height:6px;background:var(--white)"></i></span>Who we<span style="padding-left:3.4em">are</span></span><span class="label">Beside statements</span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative"><span class="label gray">[06] Progress tick</span><span style="position:absolute;left:0;top:70px;width:4px;height:14px;background:var(--red)"></span><span class="label">4 × 14 px, left edge, rides the scroll</span></div>
+    <div style="background:var(--slate);height:248px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2"><span class="label gray">[07] Crosshair · red, turns 140° over its section</span><svg viewBox="0 0 400 400" style="width:150px;align-self:center;color:var(--red)"><g fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(24 200 200)"><circle cx="200" cy="200" r="196"/><line x1="200" y1="0" x2="200" y2="70"/><line x1="200" y1="330" x2="200" y2="400"/><line x1="0" y1="200" x2="70" y2="200"/><line x1="330" y1="200" x2="400" y2="200"/><line x1="185" y1="200" x2="215" y2="200"/><line x1="200" y1="185" x2="200" y2="215"/></g></svg><span></span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2"><span class="label gray">[08] Scope · white 9 %, behind statements</span><svg viewBox="0 0 1000 1000" style="width:170px;align-self:center;color:rgba(238,242,249,.4)"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="330" stroke-dasharray="6 18"/><circle cx="500" cy="500" r="150"/><line x1="500" y1="0" x2="500" y2="1000" stroke-dasharray="9 21"/><line x1="0" y1="500" x2="1000" y2="500" stroke-dasharray="9 21"/></g></svg><span></span></div>
+    <div style="background:var(--slate);padding:14px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2;position:relative"><span class="label gray">[09] Dial · fills with the pinned scroll</span><svg viewBox="0 0 220 220" style="width:150px;align-self:center;rotate:-90deg;overflow:visible"><circle cx="110" cy="110" r="104" fill="none" stroke="rgba(238,242,249,.25)"/><circle cx="110" cy="110" r="104" fill="none" stroke="#eef2f9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="58"/></svg><span class="label" style="position:absolute;left:50%;top:92px;translate:-50% 0;font-size:10px">[02] <i class="gray" style="font-style:normal">/ [04]</i></span><span class="label" style="position:absolute;left:50%;top:190px;translate:-50% 0;font-size:9px">Scroll</span><span></span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:22px;align-items:end">
+    <div class="ruler"><div class="nums"><span>-25</span><span>-20</span><span>-15</span><span>-10</span><span>-5</span><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div><div class="ticks"></div></div>
+    <div style="position:relative;border-bottom:1px solid rgba(238,242,249,.32);height:40px;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:8px"><b class="cond" style="font-size:20px">Arqus Fleet</b><span class="label"><span class="rd">01</span> / 04</span><i class="specplus"></i></div>
+  </div>
+  <div class="foot"><span>[10] Ruler: majors every tenth with a number, minors at 38 % height, 40 % white · [11] Spec line: rule at 32 %, red plus at the centre</span><span>Marks</span></div>
+</section>
+
+<!-- 12 · IMAGE GRADES ──────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Image grades</span></div><div class="r"><span>[ 12 / 20 ]</span></div></div>
+  <span class="tick" style="top:600px"></span>
+  <div class="head"><div class="l"><span class="kick">Photography</span><h2 class="cond h2">Never raw. Graded, one of three ways.</h2></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <div><div class="pic" style="height:250px"><img src="../public/assets/mirror/dish-night.jpg" alt="" /></div><div class="cap"><b>[00] Source</b><span>Reference only</span></div></div>
+    <div><div class="pic mono" style="height:250px"><img src="../public/assets/mirror/dish-night.jpg" alt="" /></div><div class="cap"><b>[01] Mono</b><span>Heroes · news · rows</span></div></div>
+    <div><div class="pic red" style="height:250px"><img src="../public/assets/mirror/dish-night.jpg" alt="" /><i></i></div><div class="cap"><b>[02] Red</b><span>Principles · pinned</span></div></div>
+    <div><div class="pic redmode" style="height:250px"><img src="../public/assets/mirror/dish-night.jpg" alt="" /><i></i></div><div class="cap"><b>[03] Red mode</b><span>Site-wide toggle</span></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px">
+    <p class="code">Untouched. Allowed only in the
+systems sequence, at 0.6 saturation,
+and on hover of a capability row.</p>
+    <p class="code"><b>filter</b>: grayscale(.88)
+        brightness(.6) contrast(1.08);
+<b>overlay</b>: slate 20→50 % gradient
+         + rgba(40,60,90,.18) cool cast</p>
+    <p class="code"><b>filter</b>: grayscale(1) contrast(1.3)
+        brightness(.95);
+<b>tint</b>: <s>#F90000</s>, multiply, 100 %
+<b>glow</b>: radial red at 68 % 28 %, screen</p>
+    <p class="code"><b>filter</b>: grayscale(1) contrast(1.25)
+        brightness(.9);
+<b>tint</b>: <s>#F90000</s>, multiply · 500 ms fade
+Persists per visitor (localStorage)</p>
+  </div>
+  <p class="para gray" style="margin-top:22px;max-width:none">Choose pictures that survive the grade: night, silhouette, limb, hardware against dark. Busy daylight scenes go muddy. Our own hardware first; NASA public-domain stills until we have it.</p>
+  <div class="foot"><span>A grain of fractal noise at 7 % (overlay) sits over every page, moving in four steps every 0.9 s.</span><span>Images</span></div>
+</section>
+
+<!-- 13 · LAYOUT ────────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Layout</span></div><div class="r"><span>[ 13 / 20 ]</span></div></div>
+  <span class="tick" style="top:650px"></span>
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:48px">
+    <div style="position:relative;height:610px;border:1px solid var(--line-2);background:var(--deep);overflow:hidden">
+      <div style="position:absolute;left:0;right:0;top:0;height:52px;border-bottom:1px solid var(--line-2);display:flex"><div style="width:22%;border-right:1px solid var(--line-2)"></div><span class="label rd" style="position:absolute;right:10px;top:20px;font-size:10px">Bar 64 px · blur 20 · slate 30 %</span></div>
+      <div style="position:absolute;top:52px;bottom:0;left:0;width:16px;background:repeating-linear-gradient(45deg,rgba(249,0,0,.35) 0 2px,transparent 2px 6px)"></div>
+      <div style="position:absolute;top:52px;bottom:0;right:0;width:16px;background:repeating-linear-gradient(45deg,rgba(249,0,0,.35) 0 2px,transparent 2px 6px)"></div>
+      <div style="position:absolute;top:52px;bottom:0;left:50%;border-left:1px dashed rgba(249,0,0,.7)"></div>
+      <span class="label rd" style="position:absolute;left:24px;top:66px;font-size:10px">Gutter 16–24 px</span>
+      <span class="label rd" style="position:absolute;left:calc(50% + 8px);top:66px;font-size:10px">50 % · rows and FAQ start here</span>
+      <div style="position:absolute;left:16px;right:16px;top:150px">
+        <div style="display:flex;justify-content:space-between;padding-bottom:22px" class="label"><span>[ Explore ]</span><span class="gray">S—04</span></div>
+        <div class="rows"><div style="padding:12px 0"><em>[01]</em><b style="font-size:26px">Orbital defense</b><i class="arrow"></i></div><div style="padding:12px 0"><em>[02]</em><b style="font-size:26px">Thesis</b><i class="arrow"></i></div></div>
+      </div>
+      <div style="position:absolute;left:16px;right:16px;top:380px;height:110px;border:1px dashed rgba(238,242,249,.25)"><span class="label gray" style="position:absolute;left:8px;top:8px;font-size:10px">Section padding · clamp(96 px, 14 vh, 180 px)</span></div>
+      <div style="position:absolute;left:16px;right:16px;bottom:30px;height:46px;border-bottom:1px solid rgba(238,242,249,.32);display:grid;grid-template-columns:22% 1fr 1fr auto;gap:16px;align-items:end;padding-bottom:8px">
+        <b class="cond" style="font-size:20px;outline:1px dashed rgba(249,0,0,.6)">Name 22 %</b><span class="label gray" style="outline:1px dashed rgba(249,0,0,.6)">Kind 1fr</span><span class="label gray" style="outline:1px dashed rgba(249,0,0,.6)">Spec 1fr</span><span class="label" style="outline:1px dashed rgba(249,0,0,.6)"><span class="rd">01</span> / 04</span><i class="specplus"></i>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="kick">Layout</span>
+      <h2 class="cond h2" style="font-size:64px">Edge to edge, ruled.</h2>
+      <p class="para gray">No centred column. Content runs to a 16–24 px gutter on both sides; the page is divided by hairlines, not boxes.</p>
+      <table class="tbl" style="margin-top:6px">
+        <tr><td>[01]</td><td>Gutter</td><td>clamp(16, 1.2vw, 24)</td></tr>
+        <tr><td>[02]</td><td>Bar</td><td>64 px · 56 mobile</td></tr>
+        <tr><td>[03]</td><td>Split</td><td>50 / 50 · index left</td></tr>
+        <tr><td>[04]</td><td>Spec line</td><td>22 % · 1fr · 1fr · auto</td></tr>
+        <tr><td>[05]</td><td>Heroes</td><td>100 svh · pages 92</td></tr>
+        <tr><td>[06]</td><td>Pinned</td><td>85–95 vh per item</td></tr>
+        <tr><td>[07]</td><td>Breaks</td><td>1100 · 720 px</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Layout</span></div>
+</section>
+
+<!-- 14 · COMPONENTS ────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Components</span></div><div class="r"><span>[ 14 / 20 ]</span></div></div>
+  <span class="tick" style="top:700px"></span>
+  <div class="panel" style="padding:0;height:56px;display:flex;align-items:stretch;font:500 11px/1 var(--mono);text-transform:uppercase">
+    <div style="display:flex;align-items:center;width:200px;padding:0 16px;border-right:1px solid var(--line-2)"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:15px" /></div>
+    <div style="display:flex;align-items:center;gap:26px;padding-left:26px"><span>Orbital defense</span><span>SPAC2</span><span>Careers</span><span class="rd">Mission</span><span>Newsroom</span></div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:24px;padding-right:16px"><span class="rd">Red mode <i class="plus"></i></span><span>Join us <i class="arrow"></i></span><span>Menu <i class="plus"></i></span></div>
+  </div>
+  <div class="cap" style="margin-bottom:22px"><b>[01] The bar</b><span>Mark · nav (scrambles on hover, red) · red mode · join · menu</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div>
+      <div class="rows"><div style="padding:14px 0"><em>[01]</em><b style="font-size:28px">Orbital defense</b><i class="arrow"></i></div><div style="padding:14px 0;position:relative"><em class="rd">[02]</em><b style="font-size:28px;transform:translateX(10px)">Thesis</b><i class="arrow on"></i><span style="position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--red)"></span></div></div>
+      <div class="cap"><b>[02] Row · rest / hover</b><span>Title slides 10 px, red rule draws left → right</span></div>
+      <div class="rows" style="margin-top:22px"><div style="padding:12px 0"><em>[01]</em><b style="font-size:21px">What is the Arqus Fleet?</b><i class="ring"></i></div><div style="padding:12px 0;grid-template-rows:auto auto"><em>[02]</em><b style="font-size:21px">Where is it built?</b><i class="ring open"></i><p class="para" style="grid-column:2;color:rgba(238,242,249,.8);font-size:12px">In Munich, for European sovereignty in orbit.</p></div></div>
+      <div class="cap"><b>[03] FAQ · closed / open</b><span>Ring turns 45° and fills red</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="panel" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><span class="go">Discover the platform <i class="arrow"></i></span><span class="go">All articles <i class="arrow on"></i></span><span class="tab">[01] Germany</span><span class="tab on">[02] Netherlands</span></div>
+      <div class="cap" style="margin-top:-12px"><b>[04] Go link · tabs</b><span>Mono action, arrow box turns red on hover</span></div>
+      <div style="background:var(--red);padding:22px;display:flex;gap:10px;align-items:center"><span class="block">Write to us</span><span class="block solid">Request a briefing</span><span class="block shear">Hover</span><span class="tag go2" style="margin-left:auto">Ask about gear ↗</span><span class="tag">Drop' 01</span></div>
+      <div class="cap" style="margin-top:-12px"><b>[05] Blocks · tags</b><span>Hover shears −13° and inverts, 450 ms</span></div>
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div style="display:grid;gap:8px;width:84px;justify-items:end;font:500 12px/1 var(--mono);text-transform:uppercase"><span>Film</span><span style="position:relative;width:100%;height:2px;background:rgba(238,242,249,.25)"><span style="position:absolute;left:0;top:0;height:100%;width:50%;background:var(--white)"></span></span><span style="display:flex;justify-content:space-between;width:100%"><b style="font-weight:500">Off</b><b style="font-weight:500;opacity:.45">On</b></span></div>
+        <span class="label">X: <b style="font-weight:500">1006</b><br />Y: <b style="font-weight:500">0423</b></span>
+        <span style="position:relative;width:110px;height:70px;border-left:1px solid rgba(238,242,249,.22)"><span style="position:absolute;left:-60px;right:0;top:34px;height:1px;background:rgba(238,242,249,.22)"></span><span style="position:absolute;left:-5px;top:29px;width:9px;height:9px;border:1px solid var(--white)"><span style="position:absolute;inset:2px;background:var(--red)"></span></span></span>
+      </div>
+      <div class="cap" style="margin-top:-12px"><b>[06] Film switch · readout · crosshair</b><span>Hero instruments</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>All in components/mirror3/parts.tsx and motion.tsx.</span><span>Components</span></div>
+</section>
+
+<!-- 15 · PATTERNS I ────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Section patterns · I</span></div><div class="r"><span>[ 15 / 20 ]</span></div></div>
+  <span class="tick" style="top:96px"></span>
+  <div class="head" style="margin-bottom:22px"><div class="l"><span class="kick">Patterns</span><h2 class="cond h3" style="font-size:48px">Every page is built from these</h2></div><span class="label gray">From the live prototype</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px">
+    <div><span class="shot"><img src="mirror3/hero.jpg" alt="" /></span><div class="cap"><b>[01] Hero</b><span>Mono still · crosshair · X/Y · pixel dissolve</span></div></div>
+    <div><span class="shot"><img src="mirror3/about.jpg" alt="" /></span><div class="cap"><b>[02] Statement in the scope</b><span>Rings · corners · dotted spotlight</span></div></div>
+    <div><span class="shot"><img src="mirror3/designation.jpg" alt="" /></span><div class="cap"><b>[03] Principles, pinned</b><span>Red grade · dial · one item opens per step</span></div></div>
+    <div><span class="shot"><img src="mirror3/goal.jpg" alt="" /></span><div class="cap"><b>[04] The goal</b><span>Staggered words · crosshair turns · one word dims</span></div></div>
+    <div><span class="shot"><img src="mirror3/sequence.jpg" alt="" /></span><div class="cap"><b>[05] Systems sequence</b><span>One per screen on a spec line · 01 / 04</span></div></div>
+    <div><span class="shot"><img src="mirror3/brigade.jpg" alt="" /></span><div class="cap"><b>[06] Full-bleed still</b><span>Copy top-left · title top-right · ruler</span></div></div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Patterns</span></div>
+</section>
+
+<!-- 16 · PATTERNS II ───────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Section patterns · II</span></div><div class="r"><span>[ 16 / 20 ]</span></div></div>
+  <span class="tick" style="top:146px"></span>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px;margin-top:8px">
+    <div><span class="shot"><img src="mirror3/cta-mid.jpg" alt="" /></span><div class="cap"><b>[07] Call to action · arriving</b><span>Red field grows from the left edge</span></div></div>
+    <div><span class="shot"><img src="mirror3/cta.jpg" alt="" /></span><div class="cap"><b>[08] Call to action · held</b><span>Slate type on red · two blocks</span></div></div>
+    <div><span class="shot"><img src="mirror3/footer.jpg" alt="" /></span><div class="cap"><b>[09] Footer</b><span>Red · full-bleed mark · clock · ruler</span></div></div>
+    <div><span class="shot"><img src="mirror3/specs.jpg" alt="" /></span><div class="cap"><b>[10] Spec sheet</b><span>Variant tabs · numbered rows · values in condensed</span></div></div>
+    <div><span class="shot"><img src="mirror3/faq.jpg" alt="" /></span><div class="cap"><b>[11] FAQ</b><span>Mega title centred · rows from 50 %</span></div></div>
+    <div><span class="shot"><img src="mirror3/backers.jpg" alt="" /></span><div class="cap"><b>[12] Backers drift</b><span>Logos in white, the strip answers the scroll</span></div></div>
+  </div>
+  <div class="foot"><span>Arqus Aerospace · Brand kit M3</span><span>Patterns</span></div>
+</section>
+
+<!-- 17 · MOTION ────────────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Motion</span></div><div class="r"><span>[ 17 / 20 ]</span></div></div>
+  <span class="tick" style="top:196px"></span>
+  <div style="display:grid;grid-template-columns:360px 1fr;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="kick">Motion</span>
+      <h2 class="cond h2" style="font-size:76px">It answers.<br />It never<br /><span class="rd">performs.</span></h2>
+      <p class="para gray">One easing for everything that settles: cubic-bezier(0.2, 0.8, 0.2, 1). Cursor followers lerp at 0.15 a frame. With reduced motion on, all of it stops; content is simply there.</p>
+      <div style="margin-top:10px;height:120px;border:1px solid var(--line-2);position:relative">
+        <svg viewBox="0 0 300 100" style="position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)" preserveAspectRatio="none"><path d="M0,100 C60,20 60,0 300,0" fill="none" stroke="#f90000" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="0" y1="100" x2="300" y2="100" stroke="rgba(238,242,249,.2)" vector-effect="non-scaling-stroke"/></svg>
+        <span class="label gray" style="position:absolute;right:10px;bottom:8px;font-size:10px">.2 .8 .2 1</span>
+      </div>
+    </div>
+    <table class="tbl">
+      <tr><th>#</th><th>Behaviour</th><th>Trigger</th><th>Values</th></tr>
+      <tr><td>[01]</td><td><b>Preloader</b></td><td>Entering M3</td><td>2.5 s · counter 0→100 and strip −75 % in 1.9 s · blur 30→0 px · fades at 2.0 s</td></tr>
+      <tr><td>[02]</td><td><b>Rise</b></td><td>In view</td><td>Words from 108 % below their line · 1 s · 55 ms stagger · blocks +28 px, 0.9 s</td></tr>
+      <tr><td>[03]</td><td><b>Scramble</b></td><td>Hover · arrival</td><td>Left-to-right resolve, A–Z 0–9 # / _ &lt; &gt; [ ] + · 520 ms hover, 700 ms arrival</td></tr>
+      <tr><td>[04]</td><td><b>Smooth scroll</b></td><td>Wheel, mouse only</td><td>Lenis · lerp 0.075 · stops while the menu is open</td></tr>
+      <tr><td>[05]</td><td><b>Pixel dissolve</b></td><td>Hero leaves · footer arrives</td><td>30 × 17 squares · order = row × 50 + rnd 300 + sin(col × .3) × 30 · 0.5 s each</td></tr>
+      <tr><td>[06]</td><td><b>Crosshair · X/Y</b></td><td>Cursor over hero</td><td>Lines at 22 % white · 9 px square with red core · readout zero-padded</td></tr>
+      <tr><td>[07]</td><td><b>Spotlight</b></td><td>Cursor over statement</td><td>13 px dot field at 22 %, masked to a 190 px circle · trail every 28 ms, gone in 720 ms</td></tr>
+      <tr><td>[08]</td><td><b>Pinned sections</b></td><td>Scroll</td><td>--p 0→1 across the section · one item per step · dial fills · glow drifts</td></tr>
+      <tr><td>[09]</td><td><b>Red field</b></td><td>Scroll</td><td>Clip from a left bar to full at p × 1.7 · copy fades in after p 0.6</td></tr>
+      <tr><td>[10]</td><td><b>Drift</b></td><td>Always · scroll</td><td>0.5–0.6 px a frame · scroll speeds it up, scrolling back reverses it</td></tr>
+      <tr><td>[11]</td><td><b>Shear</b></td><td>Hover</td><td>skewX(−13°) and invert · 450 ms</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Implemented in components/mirror3/motion.tsx · CSS in app/mirror3/mirror3.css</span><span>Motion</span></div>
+</section>
+
+<!-- 18 · RED MODE · MENU · MOBILE ──────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Red mode · menu · mobile</span></div><div class="r"><span>[ 18 / 20 ]</span></div></div>
+  <span class="tick" style="top:246px"></span>
+  <div style="display:grid;grid-template-columns:1fr 1fr 170px 170px;gap:14px;align-items:start">
+    <div><span class="shot"><img src="mirror3/redmode.jpg" alt="" /></span><div class="cap"><b>[01] Red mode</b><span>Every mono picture turns red · remembered</span></div>
+      <span class="shot" style="margin-top:16px"><img src="mirror3/news.jpg" alt="" /></span><div class="cap"><b>[03] News</b><span>Mono stills · hover turns red</span></div></div>
+    <div><span class="shot"><img src="mirror3/menu.jpg" alt="" /></span><div class="cap"><b>[02] Menu</b><span>Blur 32 · condensed links · indexed products</span></div>
+      <span class="shot" style="margin-top:16px"><img src="mirror3/merch.jpg" alt="" /></span><div class="cap"><b>[04] Kit</b><span>Tags ride a line that follows the cursor</span></div></div>
+    <div><span class="shot"><img src="mirror3/mob-hero.jpg" alt="" /></span><div class="cap"><b>[05] Mobile</b></div></div>
+    <div><span class="shot"><img src="mirror3/mob-desig.jpg" alt="" /></span><div class="cap"><b>[06] Pinned</b><span>Stacks</span></div></div>
+  </div>
+  <div class="foot"><span>On touch: no crosshair, no spotlight, no smooth scroll; pinning and dissolves stay.</span><span>Modes</span></div>
+</section>
+
+<!-- 19 · APPLICATIONS ──────────────────────────────────────────────────── -->
+<section class="pg">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>Applications</span></div><div class="r"><span>[ 19 / 20 ]</span></div></div>
+  <span class="tick" style="top:296px"></span>
+  <div style="display:grid;grid-template-columns:330px 330px 1fr;gap:24px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="position:relative;width:330px;height:190px;background:var(--slate-2);border:1px solid var(--line-2);padding:16px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:14px" /><span class="label gray" style="font-size:9px">[ 01 ]</span></div><div><b class="cond" style="font-size:28px">First Lastname</b><p class="label gray" style="font-size:9px;margin-top:6px">Role · Munich</p></div><div style="display:flex;justify-content:space-between" class="label"><span style="font-size:9px">contact@arqusaerospace.com</span><span style="font-size:9px">48.137°N</span></div><span class="corners" style="inset:8px"></span></div>
+      <div style="position:relative;width:330px;height:190px;background:var(--red);color:var(--slate);padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden"><span class="label" style="font-size:9px">Building the space arsenal</span><img class="dark-mark" src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="width:100%" /><div class="ruler" style="color:var(--slate)"><div class="ticks" style="height:16px"></div></div></div>
+      <div class="cap"><b>[01] Card · 85 × 55 mm</b><span>Slate front, red back</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="pic red" style="width:330px;height:330px"><img src="../public/assets/mirror/array-limb.jpg" alt="" /><i></i><div style="position:absolute;inset:0;z-index:2;padding:16px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between"><span class="label" style="font-size:10px">[ Mission ]</span><span class="label" style="font-size:10px"><span style="color:var(--white)">01</span> / 03</span></div><div><span class="kick" style="font-size:10px;color:var(--white)">Arqus Aerospace</span><p class="cond" style="font-size:54px;margin-top:10px">Nothing moves<br />unseen.</p></div></div></div>
+      <div class="cap"><b>[02] Social · 1080²</b><span>Red grade, counter for a carousel</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="position:relative;height:330px;background:var(--slate);border:1px solid var(--line-2);overflow:hidden">
+        <div class="pic mono" style="position:absolute;inset:0"><img src="../public/assets/mirror/sunrise-limb.jpg" alt="" /></div>
+        <div style="position:absolute;inset:0;z-index:2;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:13px" /><span class="label" style="font-size:10px">S—01 · Briefing</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><span class="kick" style="font-size:10px">Orbital defence</span><p class="cond" style="font-size:72px;margin-top:10px">One picture.<br /><span class="rd">One decision.</span></p></div><span class="label" style="font-size:10px">01 / 24</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>[03] Slide · 16:9</b><span>Mono still, title bottom-left, counter bottom-right</span></div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <div style="width:120px;height:120px;border:1.5px solid var(--white);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;background:var(--slate-2)"><span class="cond" style="font-size:22px;text-align:center;line-height:.9">Arqus<br /><span class="rd">Fleet</span></span></div>
+        <div style="flex:1;border:1px solid var(--line-2);padding:12px;display:flex;flex-direction:column;justify-content:space-between"><span class="label gray" style="font-size:10px">[04] Patch · hex · embroidered</span><span class="label" style="font-size:10px">Slate twill, white thread, one red word. 80 mm.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Mock-ups, not production files.</span><span>Applications</span></div>
+</section>
+
+<!-- 20 · BACK ──────────────────────────────────────────────────────────── -->
+<section class="pg red" style="padding:0">
+  <div class="bar"><div class="mk"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /></div><div class="t"><span>End of file</span></div><div class="r"><span>[ 20 / 20 ]</span></div></div>
+  <span class="tick" style="top:780px"></span>
+  <div style="position:absolute;left:var(--g);top:96px;display:flex;flex-direction:column;gap:8px;font:500 13px/1.2 var(--mono);text-transform:uppercase">
+    <span class="label" style="font-size:10px;opacity:.6">For enquiries &amp; partnerships</span><span style="text-decoration:underline;text-underline-offset:3px">contact@arqusaerospace.com</span>
+  </div>
+  <div style="position:absolute;left:520px;top:96px;display:flex;flex-direction:column" class="cond"><span style="font-size:44px;font-weight:500;line-height:1.02">Orbital defense</span><span style="font-size:44px;font-weight:500;line-height:1.02">Arqus Fleet</span><span style="font-size:44px;font-weight:500;line-height:1.02">SPAC2</span></div>
+  <img class="dark-mark" src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="position:absolute;left:var(--g);right:var(--g);bottom:120px;width:calc(100% - 80px)" />
+  <div style="position:absolute;left:var(--g);right:var(--g);bottom:86px;display:flex;justify-content:space-between" class="label"><span>© 2026 Arqus GmbH · Munich</span><span>48.137°N · 11.575°E</span><span>Brand kit M3 · v1.0</span></div>
+  <div class="ruler" style="position:absolute;left:var(--g);right:var(--g);bottom:24px"><div class="nums"><span>-25</span><span>-20</span><span>-15</span><span>-10</span><span>-5</span><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div><div class="ticks"></div></div>
+</section>
+
+</body>
+</html>

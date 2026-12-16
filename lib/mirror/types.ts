@@ -13,7 +13,7 @@ export type Link = { text: string; href: string; external?: boolean };
 export type Decal = { label: string; code: string };
 
 /** "shield" is the live 3D constellation; it needs no src. */
-export type Media = { src?: string; kind?: "image" | "video" | "shield"; alt?: string; poster?: string };
+export type Media = { src?: string; kind?: "image" | "video" | "shield" | "hero"; alt?: string; poster?: string; /** a VP9 version of a video, offered after the mp4 */ webm?: string };
 
 export type SketchId = "redundant" | "denial" | "spoofing" | "sensing" | "eavesdrop" | "beams" | "gnss";
 
@@ -93,6 +93,8 @@ export type Slice =
   | { type: "sketches"; tone: Tone; eyebrow: string; title: string; items: { title: string; sub: string; text: string; sketch: SketchId }[] }
   // the interactive phased-array explainer
   | { type: "phasedArray"; tone: Tone; eyebrow: string; title: string; facts: { title: string; text: string }[] }
+  // product stills: one large, the rest in a grid, each with a caption
+  | { type: "screens"; tone: Tone; eyebrow: string; title: string; items: { src: string; alt: string; title: string; text: string }[] }
   // temporary: review stills from the Blender film
   | {
       type: "gallery";

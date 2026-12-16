@@ -273,7 +273,12 @@ const GRADE = {
 
       // a faint flicker in exposure, a few times a second
       float flicker = 1.0 + 0.025 * sin(uTime * 23.0) * sin(uTime * 7.3);
-      gl_FragColor = vec4(clamp(c * flicker, 0.0, 1.0), 1.0);
+      c = clamp(c * flicker, 0.0, 1.0);
+
+      // lift the floor to the brand's off-black (#131514), so the darkest the
+      // frame goes is exactly the page around it; whites stay white
+      vec3 carbon = vec3(19.0, 21.0, 20.0) / 255.0;
+      gl_FragColor = vec4(carbon + c * (1.0 - carbon), 1.0);
     }
   `,
 };
@@ -527,7 +532,7 @@ export function OrbitTheatre({
     }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
-    renderer.setClearColor(0x000000, 1);
+    renderer.setClearColor(0x131514, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     const gl = renderer.domElement;
@@ -2524,7 +2529,7 @@ export function OrbitTheatre({
   return (
     <div
       ref={hostRef}
-      className={`relative isolate h-full w-full overflow-hidden bg-black ${className}`}
+      className={`relative isolate h-full w-full overflow-hidden bg-[#131514] ${className}`}
       {...rest}
     >
       {/* Filled in from the effect; the scramble is for the eye, so screen

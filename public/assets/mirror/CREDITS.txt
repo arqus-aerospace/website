@@ -15,3 +15,9 @@ laser-moon.jpg       GSFC_20171208_Archive_e001974  NASA Goddard laser ranging, 
 laser-beams.jpg      GSFC_20171208_Archive_e001973  NASA Goddard laser show, Observe the Moon Night
 dish-night.jpg       PIA17792        Goldstone 70-m antenna (NASA/JPL-Caltech)
 dishes-madrid.jpg    PIA26147        Deep Space Network antennas, Madrid (NASA/JPL-Caltech)
+
+spac2/mission-control-*
+  Arqus Aerospace, own work: Mission Control (SPAC2) media, 16 Dec 2026.
+  Source: SharePoint, 06 Marketing & Brand/Product images & videos/Mission Control UI - Dec 2026/Website media
+  (Photoreal renders 4K downscaled to 2560 px JPEG; Hero video v2 as delivered).
+  Missile warning and response planning are simulated exercises; ISR and live feeds are real public data.

@@ -13,7 +13,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
+    --background: 150 5% 8%;
     --foreground: 0 0% 88%;
     --border: 0 0% 14%;
     --input: 0 0% 14%;
@@ -41,6 +41,8 @@
   --orange-300: #F9A876;
 
   --bone: #E1E0CC;
+  --carbon: #131514;  /* off-black: page ground and ink */
+  --sand: #EEECE4;    /* off-white */
 
   --font-display: var(--font-instrument-serif), 'Instrument Serif', 'Times New Roman', Georgia, serif;
   --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -55,7 +57,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #000;
+  background: var(--carbon);
   color: var(--bone);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -63,7 +65,7 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--orange-500); color: #fff; }
+::selection { background: var(--orange-500); color: var(--sand); }
 
 /* ============================================================
    Hero — Prisma-style stealth landing
@@ -115,8 +117,8 @@ html, body {
 .arq-hero__scrim {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 65% at 18% 92%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0) 72%),
-    linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 100%);
+    radial-gradient(ellipse 75% 65% at 18% 92%, rgba(19,21,20,0.85) 0%, rgba(19,21,20,0.4) 40%, rgba(19,21,20,0) 72%),
+    linear-gradient(180deg, rgba(19,21,20,0.35) 0%, rgba(19,21,20,0) 25%, rgba(19,21,20,0) 55%, rgba(19,21,20,0.75) 100%);
 }
 
 /* Top-center Thesis pill */
@@ -127,7 +129,7 @@ html, body {
 .arq-nav .arq-navpill__link + .arq-navpill__link::before { display: none; }
 .arq-navpill__link {
   display: inline-flex; align-items: center; gap: 8px;
-  background: #000; color: rgba(225,224,204,0.85);
+  background: var(--carbon); color: rgba(225,224,204,0.85);
   padding: 10px 22px; border-radius: 0 0 18px 18px;
   font-family: var(--font-sans); font-size: 13px; font-weight: 500;
   letter-spacing: 0.01em; text-decoration: none;
@@ -301,7 +303,7 @@ html, body {
 }
 .arq-card__caption {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 14px 10px 6px;
-  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  background: linear-gradient(to top, rgba(19,21,20,0.75), transparent);
   font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(225,224,204,0.6);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -346,11 +348,11 @@ html, body {
 /* Darkens the corner the copy sits in, whatever the scene puts behind it. */
 .arq-hero__veil {
   position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  background: radial-gradient(ellipse 62% 70% at 0% 100%, rgba(0,0,0,0.82), rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 75%);
+  background: radial-gradient(ellipse 62% 70% at 0% 100%, rgba(19,21,20,0.82), rgba(19,21,20,0.45) 45%, rgba(19,21,20,0) 75%);
 }
 @media (max-width: 767px) {
   .arq-hero__veil {
-    background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.5) 30%, rgba(0,0,0,0) 48%);
+    background: linear-gradient(to bottom, rgba(19,21,20,0.85), rgba(19,21,20,0.5) 30%, rgba(19,21,20,0) 48%);
   }
 }
 
@@ -439,7 +441,7 @@ html, body {
 /* Modal */
 .arq-modal {
   position: fixed; inset: 0; z-index: 500;
-  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  background: rgba(19,21,20,0.7); backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center; padding: 24px;
 }
 .arq-modal__panel {
@@ -624,7 +626,7 @@ html { scroll-behavior: smooth; }
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
-.arq-threats__arrow:hover { background: var(--orange-500); color: #000; }
+.arq-threats__arrow:hover { background: var(--orange-500); color: var(--carbon); }
 .arq-threats__arrow:focus-visible { outline: 1px solid var(--orange-300); outline-offset: 3px; }
 .arq-threats__ticks { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .arq-threats__ticks button {
@@ -647,7 +649,7 @@ html { scroll-behavior: smooth; }
    Opportunities and News
    ============================================================ */
 .arq-section {
-  position: relative; background: #000; color: var(--bone);
+  position: relative; background: var(--carbon); color: var(--bone);
   padding: clamp(72px, 10vw, 140px) clamp(20px, 3.4vw, 44px) clamp(40px, 6vw, 80px);
   scroll-margin-top: 40px;
 }
@@ -802,13 +804,13 @@ html { scroll-behavior: smooth; }
 .arq-dsn .dsn-mark img { display: block; height: calc(var(--dsn-u) * 2.2); width: auto; }
 .arq-dsn .dsn-word { display: none; }
 /* the roles page has no opening screen to sit under the bar */
-.arq-roles { min-height: 100vh; background: #000; }
+.arq-roles { min-height: 100vh; background: var(--carbon); }
 /* undocked (stealth), the big logo scrolls with the copy, so it passes under the bar */
 .arq-docklogo[data-dock="off"] { z-index: 50; }
 
 /* The imprint (app/imprint): the legal notice, black on the brand orange. */
 .arq-imprint {
-  min-height: 100vh; background: #F07427; color: #000;
+  min-height: 100vh; background: #F07427; color: var(--carbon);
   padding: clamp(28px, 5vw, 72px) clamp(16px, 4vw, 56px) clamp(48px, 8vw, 112px);
   font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
 }
@@ -818,19 +820,19 @@ html { scroll-behavior: smooth; }
   font-size: clamp(40px, 6vw, 88px); line-height: 0.95; letter-spacing: -0.02em;
 }
 .arq-imprint__home {
-  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #000; text-decoration: none;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--carbon); text-decoration: none;
 }
 .arq-imprint__home:hover { text-decoration: underline; }
 .arq-imprint__cols { display: grid; gap: 0 clamp(24px, 5vw, 80px); max-width: 1100px; }
 @media (min-width: 768px) { .arq-imprint__cols { grid-template-columns: 1fr 1fr; } }
-.arq-imprint__cols > div + div { border-top: 1px solid rgba(0,0,0,0.25); margin-top: 24px; padding-top: 8px; }
+.arq-imprint__cols > div + div { border-top: 1px solid rgba(19,21,20,0.25); margin-top: 24px; padding-top: 8px; }
 @media (min-width: 768px) { .arq-imprint__cols > div + div { border-top: 0; margin-top: 0; padding-top: 0; } }
 .arq-imprint__block { margin-top: 22px; }
 .arq-imprint__block h2 {
   margin: 0 0 4px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
 }
 .arq-imprint__block p { margin: 0; }
-.arq-imprint a { color: #000; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.arq-imprint a { color: var(--carbon); text-underline-offset: 2px; overflow-wrap: anywhere; }
 
 /* the imprint link, small, bottom left of every footer */
 .arq-imprint-link {
@@ -843,3 +845,37 @@ html { scroll-behavior: smooth; }
 /* Open roles: the place line moves up a row so a long call link has the
    bottom of the card to itself. */
 .arq-role .arq-tile__foot { margin-bottom: 26px; }
+
+/* One open role (app/roles/[slug]): the Ashby description, mirrored. */
+.arq-job { max-width: 920px; padding-top: clamp(120px, 14vw, 180px); }
+.arq-job__back {
+  display: inline-block; margin-bottom: clamp(28px, 4vw, 48px);
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(225,224,204,0.6); text-decoration: none; transition: color 0.3s var(--ease);
+}
+.arq-job__back:hover { color: var(--orange-300); }
+.arq-job__pay { margin: 18px 0 0; font-size: 14px; color: rgba(225,224,204,0.72); }
+.arq-job__apply {
+  display: inline-block; margin: 28px 0 0; padding: 12px 20px;
+  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  color: var(--carbon); background: #F07427; transition: background 0.3s var(--ease);
+}
+.arq-job__apply:hover, .arq-job__apply:focus-visible { background: var(--bone); }
+.arq-job__body {
+  margin: clamp(40px, 5vw, 64px) 0 0; padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid rgba(225,224,204,0.12);
+  font-size: 15.5px; line-height: 1.65; color: rgba(225,224,204,0.82);
+}
+.arq-job__body h2, .arq-job__body h3, .arq-job__body h4 {
+  margin: 2em 0 0.6em; font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(249,168,118,0.85);
+}
+.arq-job__body p { margin: 0 0 1em; }
+.arq-job__body ul, .arq-job__body ol { margin: 0 0 1.2em; padding-left: 1.2em; }
+.arq-job__body li { margin: 0 0 0.45em; }
+.arq-job__body li::marker { color: #F07427; }
+.arq-job__body strong, .arq-job__body b { color: var(--bone); font-weight: 600; }
+.arq-job__body a, .arq-job .arq-section__lede a { color: var(--orange-300); text-underline-offset: 2px; }
+.arq-job__body li p { margin: 0; }
+.arq-job__body ul { list-style: disc; }
+.arq-job__body ol { list-style: decimal; }

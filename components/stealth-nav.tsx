@@ -17,7 +17,7 @@ export default function StealthNav() {
       items={[{ label: "Open roles", href: `${BASE}/roles` }]}
       cta={{ label: "Contact", href: "#contact" }}
       ink="#E1E0CC"
-      paper="#000000"
+      paper="#131514"
       rule="rgba(225,224,204,0.18)"
       accent="#F07427"
     />

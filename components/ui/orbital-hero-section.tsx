@@ -856,7 +856,7 @@ export function OrbitalHeroSection({
       }
 
       ctx!.globalCompositeOperation = "source-over";
-      ctx!.fillStyle = "#000000";
+      ctx!.fillStyle = "#131514";
       ctx!.fillRect(0, 0, width, height);
       ctx!.globalCompositeOperation = "lighter";
 
@@ -1212,7 +1212,7 @@ export function OrbitalHeroSection({
   return (
     <div
       ref={hostRef}
-      className={`relative isolate h-full w-full overflow-hidden bg-black ${className}`}
+      className={`relative isolate h-full w-full overflow-hidden bg-[#131514] ${className}`}
       {...rest}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />

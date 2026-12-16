@@ -626,7 +626,7 @@ def animate_chase():
         A.key_glow(core_m, f, alpha=0.95 * L)
         A.key_glow(halo_m, f, alpha=0.18 * L)
         A.key_glow(glint_m, f, alpha=L)
-        A.key_surface_emit(CRAFT["lens"], f, 0.2 + 25 * L)
+        A.key_surface_emit(CRAFT["lens"], f, 25 * L)
 
     # EW: the array lights, a few faint wavefronts, the beacon dies
     waves = []

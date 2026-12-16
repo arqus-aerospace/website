@@ -29,6 +29,8 @@ const PH = "Placeholder."; // prefix for copy nobody has signed off yet
 const M = (f: string) => a(`/assets/mirror/${f}`);
 const img = {
   shield: { kind: "shield" as const },
+  /** The Earth-limb still, in one of the prototype hero visuals (components/mirror/hero-visuals.tsx) */
+  hero: { kind: "hero" as const },
   /** ISS 4K: the day side rolling past, 18 s loop */
   orbit: { kind: "video" as const, src: M("orbit.mp4"), poster: M("orbit-poster.jpg") },
   /** ISS 4K: city lights, then the sun comes up over the limb */
@@ -48,7 +50,13 @@ const img = {
   /** …and the same shot, jammed: clean, then tearing, then lost */
   ewJammed: { kind: "video" as const, src: M("ew-array-jammed.mp4"), poster: M("ew-array-poster.jpg") },
   ewStill: { src: M("ew-array.jpg"), alt: "The Arqus EW phased array: a four-by-four grid of radiating elements" },
+  /** Our own: Mission Control (SPAC2) media, 16 Dec 2026 (SharePoint: Product images & videos/Mission Control UI - Dec 2026/Website media) */
+  /** Hero film v2: screen recordings of the console, cut together */
+  c2Hero: { kind: "video" as const, src: M("spac2/mission-control-hero-v2-1080p.mp4"), webm: M("spac2/mission-control-hero-v2-1080p.webm"), poster: M("spac2/mission-control-hero-v2-poster.jpg") },
+  c2Feeds: { src: M("spac2/mission-control-09-dual-isr-feeds.jpg"), alt: "Arqus Mission Control on two screens: an imaging pass over North America, and the live public feeds" },
+  c2Response: { src: M("spac2/mission-control-08-response-approved.jpg"), alt: "Arqus Mission Control: a response plan approved, in a simulated exercise" },
 };
+const C2 = (f: string) => M(`spac2/mission-control-${f}.jpg`);
 
 // ── site settings: the mega menu, the footer ────────────────────────────────
 
@@ -132,7 +140,7 @@ export const FOOTER = {
     { text: "Imprint", href: a("/imprint") },
     { text: "Privacy", href: a("/imprint") },
   ],
-  copyright: "© 2026 Arqus Aerospace GmbH · Munich",
+  copyright: "© 2026 Arqus GmbH · Munich",
   email: "contact@arqusaerospace.com",
 };
 
@@ -156,7 +164,7 @@ const home: Page = {
   slices: [
     {
       type: "homeHero",
-      media: img.shield,
+      media: img.hero,
       title: "Building the space arsenal.",
       lede: "Arqus watches what moves in space, so Europe can act early and calmly.",
       film: { src: a("/assets/film/film.mp4"), poster: a("/assets/film/poster.jpg"), label: "Watch the film" },
@@ -175,7 +183,7 @@ const home: Page = {
         { title: "Arqus Fleet", tagline: "A guardian over every orbit", href: r("array"), media: img.europe, layout: "tall" },
         { title: "Laser", tagline: "Answer at the speed of light", href: r("laser"), media: img.beams },
         { title: "Electronic Warfare", tagline: "Own the spectrum", href: r("ew"), media: img.ewStill },
-        { title: "SPAC2", tagline: "One picture. One decision.", href: r("spac2"), media: img.sunriseLimb, layout: "wide" },
+        { title: "SPAC2", tagline: "One picture. One decision.", href: r("spac2"), media: img.c2Feeds, layout: "wide" },
       ],
     },
     { type: "spacer", tone: "black", size: "xl" },
@@ -247,7 +255,7 @@ const orbitalDefense: Page = {
       decal: { label: "Decide · Command & control", code: "C2" },
       text: `${PH} Turns what the Arqus Fleet sees into one picture and one decision, early, while it is a calm one.`,
       href: r("spac2"),
-      media: img.aurora,
+      media: img.c2Response,
       align: "left",
     },
     { type: "spacer", tone: "black", size: "xl" },
@@ -496,7 +504,7 @@ const spac2: Page = {
   category: "product",
   nav: "light",
   slices: [
-    { type: "capabilityHeader", eyebrow: "Command & control", title: "SPAC2", summary: `${PH} One picture of everything in orbit that matters, the anomalies already flagged, and the Arqus Fleet and the effectors one command away.`, media: img.med },
+    { type: "capabilityHeader", eyebrow: "Command & control", title: "SPAC2", summary: `${PH} One picture of everything in orbit that matters, the anomalies already flagged, and the Arqus Fleet and the effectors one command away.`, media: img.c2Hero },
     {
       type: "twoColumn",
       tone: "sand",
@@ -504,6 +512,44 @@ const spac2: Page = {
       right: [
         `${PH} SPAC2 fuses what the fleet sees with the public catalogue and partner sensors.`,
         `${PH} Operators see behaviour, not dots: approach, shadowing, manoeuvre, release. And from the same screen, they task the Laser and EW.`,
+      ],
+    },
+    {
+      type: "screens",
+      tone: "black",
+      eyebrow: "Mission Control",
+      title: "The software, as it runs",
+      items: [
+        {
+          src: C2("10-missile-warning"),
+          alt: "Close-up of the missile warning screen: a launch detected over open ocean, its track and predicted impact",
+          title: "Missile warning",
+          text: `${PH} Detection, track, impact ellipse, assessment, warning: each step in front of the operator as it happens. Shown: a simulated exercise.`,
+        },
+        {
+          src: C2("07-isr-pass"),
+          alt: "The ISR screen: a satellite imaging pass drawn as a swath over North America at night",
+          title: "Open-source ISR",
+          text: `${PH} Space weather, hot spots from orbit, daily imagery and the next Sentinel or Landsat pass, drawn on the ground. Real, public data.`,
+        },
+        {
+          src: C2("08-response-approved"),
+          alt: "The response planning screen: a plan checked, deconflicted and approved with two signatures",
+          title: "Response planning",
+          text: `${PH} Nominate, check, pair, deconflict, review, and two signatures before anything moves. Shown: a simulated exercise.`,
+        },
+        {
+          src: C2("11-live-feeds"),
+          alt: "The live feeds screen: upcoming launches, newly catalogued objects and space news around the globe",
+          title: "Live public feeds",
+          text: `${PH} Upcoming launches and their pads, newly catalogued objects and the news, as published. Real, public data.`,
+        },
+        {
+          src: C2("12-dual-warning-response"),
+          alt: "Two screens: the missile warning on one, the response being planned on the other",
+          title: "From warning to response",
+          text: `${PH} The warning on one screen, the response being planned on the other. Shown: a simulated exercise.`,
+        },
       ],
     },
     {
@@ -679,6 +725,17 @@ const renders: Page = {
       tone: "bone",
       note: "Look test v2 (top): Cycles stills of blender/arqus-chase/arqus_lookdev.py, after the Apollo-undocking reference. Ground: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016) and NASA Blue Marble; stars: NASA SVS. The first EEVEE pass is kept below for comparison. Click a still for full size.",
       groups: [
+        {
+          title: "Film v5 · final render, 1080p",
+          ratio: "16/9",
+          items: [
+            {
+              src: a("/assets/renders/v5_film_1080p.mp4"),
+              time: "36 s · 1080p · 24 fps",
+              caption: "The full-quality render of the v4 move with the new models: ARQUS 0 (an original design, scaled up 2.3×) and a generic imaging satellite as the target (1.6×), both sharp. Cycles, 64 samples, denoised. Built by blender/arqus-chase/render_film.sh; until it has finished, this player stays empty. Internal only.",
+            },
+          ],
+        },
         {
           title: "Draft v4 · new hand-off from the chase to the constellation",
           ratio: "16/9",

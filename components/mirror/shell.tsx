@@ -48,7 +48,8 @@ function Footer() {
   );
 }
 
-export default function Shell({ page }: { page: Page }) {
+/** A content page (its slices), or anything else under the same nav and footer. */
+export default function Shell({ page, nav = "light", children }: { page?: Page; nav?: Page["nav"]; children?: React.ReactNode }) {
   return (
     <div className="mr-root">
       <MegaNav
@@ -57,10 +58,10 @@ export default function Shell({ page }: { page: Page }) {
         links={NAV_LINKS}
         home={r()}
         logo={a("/assets/arqus-wordmark-white-cropped.png")}
-        tone={page.nav}
+        tone={page?.nav ?? nav}
       />
       <main>
-        <Slices slices={page.slices} />
+        {page ? <Slices slices={page.slices} /> : children}
       </main>
       <Footer />
       <MotionLayer />

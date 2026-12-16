@@ -7,13 +7,15 @@ import Link from "next/link";
 import type { Media, Slice, Tone } from "@/lib/mirror/types";
 import { PAGES, r } from "@/lib/mirror/content";
 import news from "@/lib/news/news.json";
-import { ROLES } from "@/components/info-sections";
+import { JOBS, jobHref } from "@/lib/jobs";
 import { BACKERS } from "@/components/backers";
 import { Accordion, FilmButton, TabbedAccordion, Variations } from "./interactive";
 import ShieldBackdrop from "./shield-backdrop";
+import HeroVisuals from "./hero-visuals";
 import { Sketch } from "./ew-sketches";
 import { PhasedArray } from "./phased-array";
 import Essay from "./essay";
+import { JobIndex } from "./job";
 
 type NewsItem = { url: string; title: string; source: string; date: string; summary: string; image: string };
 const NEWS = news.items as NewsItem[];
@@ -33,10 +35,11 @@ function Band({ tone, className = "", children, id }: { tone: Tone; className?: 
 
 function Fill({ media, className = "" }: { media: Media; className?: string }) {
   if (media.kind === "shield") return <ShieldBackdrop className={className} />;
+  if (media.kind === "hero") return <HeroVisuals />;
   return media.kind === "video" ? (
     <video
       className={`mr-fill ${className}`}
-      src={media.src}
+      src={media.webm ? undefined : media.src}
       poster={media.poster}
       autoPlay
       muted
@@ -44,7 +47,12 @@ function Fill({ media, className = "" }: { media: Media; className?: string }) {
       playsInline
       preload="metadata"
       aria-hidden="true"
-    />
+    >
+      {/* H.264 first: it plays everywhere, and a browser that fails to decode a
+          source does not move on to the next one */}
+      {media.webm && <source src={media.src} type="video/mp4" />}
+      {media.webm && <source src={media.webm} type="video/webm" />}
+    </video>
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
     <img className={`mr-fill ${className}`} src={media.src} alt={media.alt ?? ""} loading="lazy" decoding="async" />
@@ -175,6 +183,32 @@ function SliceView({ s }: { s: Slice }) {
           </div>
         </Band>
       );
+    case "screens":
+      return (
+        <Band tone={s.tone}>
+          <div className="mr-wrap">
+            <div className="mr-screens__head">
+              <span className="mr-eyebrow">{s.eyebrow}</span>
+              <h2 className="mr-h2">{s.title}</h2>
+            </div>
+            <ul className="mr-screens">
+              {s.items.map((it, i) => (
+                <li key={it.src}>
+                  <a href={it.src} target="_blank" rel="noopener noreferrer" className="mr-screens__img">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={it.src} alt={it.alt} loading={i === 0 ? "eager" : "lazy"} />
+                  </a>
+                  <div className="mr-screens__cap">
+                    <span className="mr-num">{String(i + 1).padStart(2, "0")}</span>
+                    <h3>{it.title}</h3>
+                    <p className="mr-muted">{it.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Band>
+      );
     case "gallery":
       return (
         <Band tone={s.tone}>
@@ -187,7 +221,7 @@ function SliceView({ s }: { s: Slice }) {
                   {g.items.map((it) => (
                     <li key={it.src}>
                       {it.src.endsWith(".mp4") ? (
-                        <video src={it.src} controls playsInline preload="metadata" style={{ aspectRatio: g.ratio, width: "100%", background: "#000" }} />
+                        <video src={it.src} controls playsInline preload="metadata" style={{ aspectRatio: g.ratio, width: "100%", background: "#131514" }} />
                       ) : (
                         <a href={it.src} target="_blank" rel="noopener noreferrer">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -509,24 +543,7 @@ function SliceView({ s }: { s: Slice }) {
         <Band tone={s.tone} id="roles">
           <div className="mr-wrap">
             <h2 className="mr-h2 mr-head">{s.title}</h2>
-            {ROLES.length ? (
-              <ul className="mr-index">
-                {ROLES.map((ro, i) => (
-                  <li key={ro.title}>
-                    <a href={ro.href} target="_blank" rel="noopener noreferrer">
-                      <span className="mr-num">{pad(i + 1)}</span>
-                      <span className="mr-index__title">{ro.title}</span>
-                      <span className="mr-index__sub">
-                        {ro.team} <i>/</i> {ro.place}
-                      </span>
-                      <span className="mr-arr" aria-hidden="true">→</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mr-muted">All positions are currently filled.</p>
-            )}
+            <JobIndex jobs={JOBS} href={(j) => jobHref(j, r("careers"))} />
           </div>
         </Band>
       );

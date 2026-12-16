@@ -1,10 +1,11 @@
-// Opportunities and News: what follows the threats. The one open role, RF, is
-// listed with Atlantic's recruiting page; with none open the section says so.
+// Opportunities and News: what follows the threats. The open roles come from
+// our Ashby board (lib/jobs); with none open the section says so.
 // The news is real, collected into lib/news/news.json by scripts/update-news.mjs
 // (`npm run news`, and before every build).
 
 import news from "@/lib/news/news.json";
 import RoleTile, { type Role } from "@/components/role-tile";
+import { JOBS, jobHref } from "@/lib/jobs";
 
 type NewsItem = { url: string; title: string; source: string; author?: string; date: string; summary: string; image: string };
 const NEWS = news.items as NewsItem[];
@@ -12,18 +13,17 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Saved pictures are site paths; anything else is shown as given. */
 const imageSrc = (src: string) => (src.startsWith("/") ? BASE + src : src);
 
-// Only the RF role is open; add a Role here to open another
-// (our own form is https://arqus-crm-swqv.swedencentral.cloudapp.azure.com/apply).
-export const ROLES: Role[] = [
-  {
-    title: "RF Engineer",
-    team: "Space antenna",
-    place: "Munich · On-site",
-    href: "https://jobsatlanticvc.recruitee.com/o/rf-engineer-space-antenna-gn-defencetech-venture-munich",
-    action: "Apply →",
-    external: true,
-  },
-];
+// The open roles come from our Ashby board (lib/jobs): an Ashby role opens
+// its page on our site, which mirrors the description; a role listed
+// elsewhere links straight out.
+export const ROLES: Role[] = JOBS.map((j) => ({
+  title: j.title,
+  team: j.team,
+  place: [j.place, j.type].filter(Boolean).join(" · "),
+  href: jobHref(j, `${BASE}/roles`),
+  action: j.descriptionHtml ? "View role →" : "Apply →",
+  external: !j.descriptionHtml,
+}));
 
 /** "2 Sep 2026", or nothing if the source gave no date. */
 const shortDate = (iso: string) =>
