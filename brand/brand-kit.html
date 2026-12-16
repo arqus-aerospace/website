@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arqus Aerospace · Brand Kit</title>
+<!-- Source of brand/Arqus-Brand-Kit.pdf. Every value is taken from the /mirror
+     prototype (app/mirror/mirror.css, components/mirror/*, lib/mirror/content.ts).
+     Render:  chrome --headless --print-to-pdf=brand/Arqus-Brand-Kit.pdf --no-pdf-header-footer brand/brand-kit.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+<style>
+  @page { size: 1440px 810px; margin: 0; }
+  :root {
+    --black: #131514; --bone: #e1e0cc; --sand: #eeece4; --gray: #8e9291;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pad: 64px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #333; }
+  body { font-family: Inter, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pg { position: relative; width: 1440px; height: 810px; overflow: hidden; page-break-after: always; break-after: page; padding: 104px var(--pad) 72px; }
+  .pg:last-child { page-break-after: auto; break-after: auto; }
+  .black { background: var(--black); color: var(--bone); }
+  .bone { background: var(--bone); color: var(--black); }
+  .sand { background: var(--sand); color: var(--black); }
+  .gray { background: var(--gray); color: var(--black); }
+  .line { --line: rgba(225, 224, 204, 0.16); }
+  .bone, .sand { --line: rgba(19, 21, 20, 0.14); }
+  .black { --line: rgba(225, 224, 204, 0.16); }
+  .gray { --line: rgba(19, 21, 20, 0.2); }
+
+  /* page furniture */
+  .run { position: absolute; top: 36px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: center; }
+  .run, .foot, .eyebrow, .num, .decal, .cap, th, .spec dt, .tag { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .run img { height: 15px; }
+  .bone .run img, .sand .run img, .gray .run img, .inv { filter: invert(1); }
+  .run span { opacity: 0.6; }
+  .foot { position: absolute; bottom: 30px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; opacity: 0.55; }
+  i { font-style: normal; opacity: 0.45; }
+
+  /* type, as on the site */
+  .display { font-weight: 700; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.92; font-size: 112px; margin: 0; }
+  .h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; font-size: 48px; margin: 0; }
+  .h3 { font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 0; }
+  .eyebrow { display: block; opacity: 0.7; margin-bottom: 16px; }
+  .lede { font-size: 21px; line-height: 1.4; max-width: 40ch; margin: 22px 0 0; }
+  .muted { opacity: 0.72; line-height: 1.5; }
+  p { margin: 0 0 0.8em; font-size: 16px; line-height: 1.5; }
+  .num { opacity: 0.55; }
+  .decal { display: inline-block; }
+
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 48px 96px; align-items: start; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rule { border-top: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 40px; }
+  .sec-head .h2 { max-width: 16ch; }
+  .sec-head .muted { max-width: 46ch; margin: 0; font-size: 16px; }
+
+  /* buttons, as on the site */
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid currentColor; }
+  .btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .black .btn--solid { background: var(--bone); color: var(--black); border-color: var(--bone); }
+  .bone .btn--solid, .sand .btn--solid { background: var(--black); color: var(--bone); border-color: var(--black); }
+  .btn--small { padding: 9px 14px; font-size: 12px; }
+
+  /* lists, as on the site */
+  .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .index li { display: grid; grid-template-columns: 48px 1fr 1.3fr 24px; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .index b { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; font-size: 26px; line-height: 1; }
+  .index span:not(.num) { opacity: 0.7; font-size: 14px; }
+  .toc li { padding: 12px 0; }
+  .toc b { font-size: 22px; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; opacity: 0.6; padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td code, code { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 12.5px; }
+
+  .do, .dont { position: relative; padding-top: 14px; }
+  .do::before, .dont::before { position: absolute; top: 0; left: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .do::before { content: "DO"; }
+  .dont::before { content: "DON'T"; }
+  .x { position: relative; }
+  .x::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), #c0392b calc(50% - 1px), #c0392b calc(50% + 1px), transparent calc(50% + 1px)); }
+
+  /* photos */
+  .ph { position: relative; overflow: hidden; background: #111; }
+  .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph .cap { position: absolute; left: 14px; bottom: 12px; color: var(--bone); opacity: 0.85; font-size: 10.5px; }
+  .scrim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19, 21, 20,0.7) 0%, rgba(19, 21, 20,0.25) 45%, rgba(19, 21, 20,0) 70%), linear-gradient(180deg, rgba(19, 21, 20,0.35) 0%, rgba(19, 21, 20,0) 30%, rgba(19, 21, 20,0.75) 100%); }
+</style>
+</head>
+<body>
+
+<!-- ═══ 01 COVER ═══════════════════════════════════════════════════════ -->
+<section class="pg black" style="padding:0">
+  <div class="ph scrim" style="position:absolute;inset:0"><img src="../public/assets/hero/earth-limb.jpg" alt="" style="object-position:right center" /></div>
+  <div style="position:absolute;left:64px;top:56px;right:64px;display:flex;justify-content:space-between;align-items:center">
+    <img src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="height:26px" />
+    <span class="decal">Brand kit <i>/</i> [ARQ]</span>
+  </div>
+  <div style="position:absolute;left:64px;bottom:72px">
+    <span class="eyebrow">Arqus Aerospace · Brand kit · Version 1.0</span>
+    <h1 class="display" style="font-size:150px">Building<br />the space<br />arsenal.</h1>
+    <p class="lede" style="opacity:.85">How Arqus looks, sounds and moves. The rules behind the website, for everything else we make.</p>
+  </div>
+  <span class="foot" style="opacity:.6"><span>Munich · December 2026</span><span>Internal · Draft for review</span></span>
+</section>
+
+<!-- ═══ 02 CONTENTS ════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>Contents</span></div>
+  <div class="split">
+    <div>
+      <span class="eyebrow">Contents</span>
+      <h2 class="display" style="font-size:96px">Inside</h2>
+      <p class="lede muted">One system, one source: every value here is the website’s own. When the site changes, this changes with it.</p>
+    </div>
+    <ul class="index toc">
+      <li><span class="num">01</span><b>Idea</b><span>What we stand for, in one line</span><span class="num">03</span></li>
+      <li><span class="num">02</span><b>Voice</b><span>How we write</span><span class="num">04</span></li>
+      <li><span class="num">03</span><b>Wordmark</b><span>Use, space, size, misuse</span><span class="num">05</span></li>
+      <li><span class="num">04</span><b>Colour</b><span>Four colours and a red</span><span class="num">06</span></li>
+      <li><span class="num">05</span><b>Typography</b><span>One family, a strict scale</span><span class="num">07</span></li>
+      <li><span class="num">06</span><b>Decals</b><span>Labels, codes, numbers</span><span class="num">09</span></li>
+      <li><span class="num">07</span><b>Layout</b><span>Grid, bands, spacing</span><span class="num">10</span></li>
+      <li><span class="num">08</span><b>Components</b><span>The parts of a page</span><span class="num">11</span></li>
+      <li><span class="num">09</span><b>Imagery</b><span>Night, real, from orbit</span><span class="num">12</span></li>
+      <li><span class="num">10</span><b>Motion</b><span>Quiet, quick, never busy</span><span class="num">13</span></li>
+      <li><span class="num">11</span><b>Architecture</b><span>See · Decide · Act</span><span class="num">14</span></li>
+      <li><span class="num">12</span><b>Applications</b><span>The system, off the website</span><span class="num">15</span></li>
+      <li><span class="num">13</span><b>Merchandise &amp; places</b><span>Banners, posters, buildings</span><span class="num">16</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>P. 02</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 03 IDEA ════════════════════════════════════════════════════════ -->
+<section class="pg sand">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>01 / Idea</span></div>
+  <span class="eyebrow">01 · Idea</span>
+  <p class="display" style="font-size:132px;letter-spacing:-0.04em;line-height:.9">A guardian<br />fleet in orbit.</p>
+  <div class="cols4" style="margin-top:72px;gap:40px">
+    <div class="rule" style="padding-top:18px"><span class="num">01</span><h3 class="h3" style="margin:10px 0 8px">Quiet power</h3><p class="muted">We are a defence company. We say less than we could, and never shout. Weight comes from scale and contrast, not from noise.</p></div>
+    <div class="rule" style="padding-top:18px"><span class="num">02</span><h3 class="h3" style="margin:10px 0 8px">Contrast, not colour</h3><p class="muted">Near-black and bone. No accent colour: emphasis is contrast, weight and underline only.</p></div>
+    <div class="rule" style="padding-top:18px"><span class="num">03</span><h3 class="h3" style="margin:10px 0 8px">Square and numbered</h3><p class="muted">Square corners, hairline rules, numbered items, labelled systems. It should read like hardware documentation.</p></div>
+    <div class="rule" style="padding-top:18px"><span class="num">04</span><h3 class="h3" style="margin:10px 0 8px">Real, from orbit</h3><p class="muted">Photographs of the Earth at night and of our own hardware. Nothing invented, nothing that pretends to be ours when it is not.</p></div>
+  </div>
+  <div class="foot"><span>P. 03</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 04 VOICE ═══════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>02 / Voice</span></div>
+  <div class="split" style="grid-template-columns:6fr 6fr">
+    <div>
+      <span class="eyebrow">02 · Voice</span>
+      <h2 class="h2" style="font-size:64px">Short. Calm.<br />Declarative.</h2>
+      <p class="lede muted">We write like an operator briefing a minister: plain words, short sentences, the point first. Confident, never boastful; serious, never grim.</p>
+      <table style="margin-top:36px">
+        <tr><th style="width:34%">Rule</th><th>In practice</th></tr>
+        <tr><td>Two beats</td><td>Taglines come in pairs: <em>We fight up there. So nothing stops down here.</em></td></tr>
+        <tr><td>Verbs over adjectives</td><td>“Holds station beside what it watches”, not “advanced persistent platform”.</td></tr>
+        <tr><td>Europe, not the world</td><td>We defend what Europe depends on in orbit. Say so plainly.</td></tr>
+        <tr><td>British spelling</td><td>characterise, manoeuvre, defence (prose); “Orbital Defense” stays as the product name.</td></tr>
+        <tr><td>Mark what is unsigned</td><td>Unapproved copy and spec values carry “Placeholder.” or “TBD” until signed off.</td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="eyebrow">Lines in use</span>
+      <ul class="index">
+        <li style="grid-template-columns:48px 1fr"><span class="num">01</span><b>Building the space arsenal.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">02</span><b>A guardian fleet in orbit.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">03</span><b>We fight up there. So nothing stops down here.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">04</span><b>Hold station. See first.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">05</span><b>One picture. One decision.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">06</span><b>Answer at the speed of light.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">07</span><b>Own the spectrum.</b></li>
+        <li style="grid-template-columns:48px 1fr"><span class="num">08</span><b>Nothing moves unseen.</b></li>
+      </ul>
+      <div class="cols3" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:28px">
+        <p class="do muted">“Arqus watches what moves in space, so Europe can act early and calmly.”</p>
+        <p class="dont muted">“Revolutionary next-gen AI-powered space dominance platform!”</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 04</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 05 WORDMARK ════════════════════════════════════════════════════ -->
+<section class="pg bone">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>03 / Wordmark</span></div>
+  <div class="sec-head"><div><span class="eyebrow">03 · Wordmark</span><h2 class="h2">The wordmark</h2></div><p class="muted">One mark, used whole. Bone on black is the default; black on light bands. It is never redrawn, recoloured, outlined or set in type.</p></div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;height:270px">
+    <div class="black" style="display:grid;place-items:center;position:relative">
+      <div style="position:relative;padding:44px;outline:1px dashed rgba(225,224,204,.35)">
+        <img src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="height:64px;display:block" />
+        <span class="tag" style="position:absolute;top:8px;left:8px;opacity:.6;font-size:10px">Clear space = cap height (x)</span>
+      </div>
+      <span class="tag" style="position:absolute;bottom:14px;left:16px;opacity:.6">Primary · on black</span>
+    </div>
+    <div class="sand" style="display:grid;place-items:center;position:relative;border:1px solid rgba(19, 21, 20,.08)">
+      <img class="inv" src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="height:44px" />
+      <span class="tag" style="position:absolute;bottom:14px;left:16px;opacity:.6">On sand / bone</span>
+    </div>
+    <div class="gray" style="display:grid;place-items:center;position:relative">
+      <img class="inv" src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="height:44px" />
+      <span class="tag" style="position:absolute;bottom:14px;left:16px;opacity:.6">On gray</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.6fr;gap:8px;margin-top:8px;height:190px">
+    <div class="black x" style="display:grid;place-items:center"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:30px;transform:scaleX(1.5)" /></div>
+    <div class="black x" style="display:grid;place-items:center"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:30px;filter:sepia(1) saturate(8) hue-rotate(-30deg)" /></div>
+    <div class="black x" style="display:grid;place-items:center"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:30px;transform:rotate(-12deg)" /></div>
+    <div class="x" style="display:grid;place-items:center;background:url(../public/assets/mirror/aurora.jpg) center/cover"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:30px;opacity:.6" /></div>
+    <div style="padding:0 0 0 20px">
+      <table style="font-size:12.5px">
+        <tr><th>Spec</th><th>Value</th></tr>
+        <tr><td>Minimum size, screen</td><td>15 px high (as in the nav: 20 px)</td></tr>
+        <tr><td>Minimum size, print</td><td>5 mm high</td></tr>
+        <tr><td>Clear space</td><td>The height of the wordmark, all round</td></tr>
+        <tr><td>Never</td><td>Stretch, recolour, rotate, put on busy imagery</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>P. 05</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 06 COLOUR ══════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>04 / Colour</span></div>
+  <div class="sec-head"><div><span class="eyebrow">04 · Colour</span><h2 class="h2">Four colours.<br />One red.</h2></div><p class="muted">Near-black carries the brand; bone, not white, is our light. Sand and gray are for bands that break a page. On screen there is no accent: emphasis is contrast, weight and underline only. Red is the one exception, for merchandise and flight tags.</p></div>
+  <div style="display:grid;grid-template-columns:2.2fr 1.3fr 1fr 1fr 1fr;gap:8px;height:360px">
+    <div style="background:var(--black);box-shadow:inset 0 0 0 1px rgba(225,224,204,.22);padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+      <span class="h2" style="font-size:40px">Black</span>
+      <table style="font-size:13px"><tr><td>HEX</td><td><code>#131514</code></td></tr><tr><td>RGB</td><td>19 21 20</td></tr><tr><td>CMYK</td><td>75 68 67 90</td></tr><tr><td>Token</td><td><code>--mr-black</code></td></tr></table>
+    </div>
+    <div class="bone" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+      <span class="h2" style="font-size:40px">Bone</span>
+      <table style="font-size:13px"><tr><td>HEX</td><td><code>#E1E0CC</code></td></tr><tr><td>RGB</td><td>225 224 204</td></tr><tr><td>CMYK</td><td>11 7 20 0</td></tr><tr><td>Token</td><td><code>--mr-bone</code></td></tr></table>
+    </div>
+    <div class="sand" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+      <span class="h2" style="font-size:32px">Sand</span>
+      <table style="font-size:13px"><tr><td>HEX</td><td><code>#EEECE4</code></td></tr><tr><td>RGB</td><td>238 236 228</td></tr><tr><td>Token</td><td><code>--mr-sand</code></td></tr></table>
+    </div>
+    <div class="gray" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+      <span class="h2" style="font-size:32px">Gray</span>
+      <table style="font-size:13px"><tr><td>HEX</td><td><code>#8E9291</code></td></tr><tr><td>RGB</td><td>142 146 145</td></tr><tr><td>Token</td><td><code>--mr-gray</code></td></tr></table>
+    </div>
+    <div style="background:#B3001B;color:var(--bone);padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+      <span class="h2" style="font-size:32px">Red</span>
+      <table style="font-size:13px"><tr><td>HEX</td><td><code>#B3001B</code></td></tr><tr><td>RGB</td><td>179 0 27</td></tr><tr><td>CMYK</td><td>0 100 85 30</td></tr><tr><td>Use</td><td>Merch only</td></tr></table>
+    </div>
+  </div>
+  <div style="margin-top:28px">
+    <span class="eyebrow">Proportion, across a page</span>
+    <div style="display:flex;height:22px"><span style="flex:70;background:var(--black);box-shadow:inset 0 0 0 1px rgba(225,224,204,.25)"></span><span style="flex:18;background:var(--bone)"></span><span style="flex:8;background:var(--sand)"></span><span style="flex:4;background:var(--gray)"></span></div>
+    <div style="display:flex;margin-top:8px" class="num"><span style="flex:70">Black ≈ 70%</span><span style="flex:18">Bone ≈ 18%</span><span style="flex:8">Sand</span><span style="flex:4">Gray</span></div>
+  </div>
+  <div class="foot"><span>P. 06 · CMYK values are starting points; proof on stock before print. Red never goes on a web page or on flight hardware.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 08 TYPOGRAPHY ══════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>05 / Typography</span></div>
+  <div class="split" style="grid-template-columns:5fr 7fr;gap:72px">
+    <div>
+      <span class="eyebrow">05 · Typography</span>
+      <div style="font-size:220px;font-weight:700;letter-spacing:-0.06em;line-height:.8">Aa</div>
+      <h2 class="h2" style="margin-top:28px">Inter</h2>
+      <p class="muted" style="margin-top:14px;max-width:40ch">One family for everything, in four weights. Headlines are heavy, uppercase and tightly set; text is plain sentence case. Free and open (SIL Open Font License), from Google Fonts or rsms.me/inter.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px">
+        <div class="rule" style="padding-top:10px"><div style="font-size:34px;font-weight:400">Ag</div><span class="num">400 · Text</span></div>
+        <div class="rule" style="padding-top:10px"><div style="font-size:34px;font-weight:500">Ag</div><span class="num">500 · Labels</span></div>
+        <div class="rule" style="padding-top:10px"><div style="font-size:34px;font-weight:600">Ag</div><span class="num">600 · Titles</span></div>
+        <div class="rule" style="padding-top:10px"><div style="font-size:34px;font-weight:700">Ag</div><span class="num">700 · Display</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><th>Style</th><th>Size (min → max)</th><th>Weight</th><th>Tracking</th><th>Leading</th><th>Case</th></tr>
+      <tr><td><span style="font-weight:700;text-transform:uppercase;letter-spacing:-.035em;font-size:26px;line-height:1">Display XL</span></td><td>64 → 260 px · 15vw</td><td>700</td><td>−3.5%</td><td>0.92</td><td>Upper</td></tr>
+      <tr><td><span style="font-weight:700;text-transform:uppercase;letter-spacing:-.04em;font-size:24px;line-height:1">Statement</span></td><td>48 → 200 px · 10.5vw</td><td>700</td><td>−4%</td><td>0.90</td><td>Upper</td></tr>
+      <tr><td><span style="font-weight:700;text-transform:uppercase;letter-spacing:-.035em;font-size:22px;line-height:1">Display</span></td><td>44 → 136 px · 8vw</td><td>700</td><td>−3.5%</td><td>0.92</td><td>Upper</td></tr>
+      <tr><td><span style="font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:20px">Heading</span></td><td>28 → 56 px · 3.6vw</td><td>700</td><td>−2%</td><td>1.0</td><td>Upper</td></tr>
+      <tr><td><span style="font-weight:500;letter-spacing:-.02em;font-size:19px">Headline text</span></td><td>20 → 56 px</td><td>500</td><td>−2%</td><td>1.1–1.3</td><td>Sentence</td></tr>
+      <tr><td><span style="font-weight:600;font-size:18px">Title</span></td><td>18 → 24 px</td><td>600</td><td>−1%</td><td>1.2</td><td>Sentence</td></tr>
+      <tr><td><span style="font-size:17px">Lede</span></td><td>17 → 22 px</td><td>400</td><td>0</td><td>1.4</td><td>Sentence</td></tr>
+      <tr><td><span style="font-size:15px">Body</span></td><td>15 → 22 px</td><td>400</td><td>0</td><td>1.45–1.5</td><td>Sentence</td></tr>
+      <tr><td><span class="eyebrow" style="margin:0;opacity:1">Eyebrow</span></td><td>12 px</td><td>500</td><td>+8%</td><td>1.2</td><td>Upper</td></tr>
+      <tr><td><span class="eyebrow" style="margin:0;opacity:1">Button</span></td><td>13 px</td><td>600</td><td>+6%</td><td>1</td><td>Upper</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>P. 07 · Sizes scale with the viewport between the two values. Numbers are tabular in labels.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 09 TYPE IN USE ═════════════════════════════════════════════════ -->
+<section class="pg sand">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>05 / Type in use</span></div>
+  <div class="split" style="grid-template-columns:7fr 5fr;gap:72px">
+    <div>
+      <span class="eyebrow">Introducing</span>
+      <h2 class="display" style="font-size:120px">Satellite<br />Platform</h2>
+      <p class="lede">Hold station. See first.</p>
+      <span class="btn btn--solid" style="margin-top:30px">Discover the platform <span>→</span></span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="rule" style="padding-top:14px"><span class="num">A</span><p style="margin-top:6px"><b>Eyebrow</b> names the section before the headline speaks: one or two words, uppercase, 70% opacity.</p></div>
+      <div class="rule" style="padding-top:14px"><span class="num">B</span><p style="margin-top:6px"><b>Display</b> is the one big thing on a screen. Uppercase, heavy, tight; two to four words; broken by hand into balanced lines.</p></div>
+      <div class="rule" style="padding-top:14px"><span class="num">C</span><p style="margin-top:6px"><b>Lede</b> answers it in one sentence. Sentence case, regular weight, never more than ~40 characters a line.</p></div>
+      <div class="rule" style="padding-top:14px"><span class="num">D</span><p style="margin-top:6px"><b>One action.</b> A single uppercase button with an arrow. If a block needs two, the second is a ghost.</p></div>
+      <div class="rule" style="padding-top:14px"><span class="num">E</span><p style="margin-top:6px"><b>Never</b> italics for emphasis in headlines, never centred display text, never more than one display per screen.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 08</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 10 DECALS ══════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>06 / Decals</span></div>
+  <div class="sec-head"><div><span class="eyebrow">06 · Decals</span><h2 class="h2">Label / [Code]</h2></div><p class="muted">Every system wears a decal: what it is, a slash, and its code in brackets, like a stencil on a crate. Every list is numbered with two digits. Together they make the site read like a manifest.</p></div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:72px">
+    <div>
+      <div style="display:grid;gap:26px">
+        <div><span class="decal" style="font-size:22px">Constellation <i>/</i> [SDA]</span><div class="display" style="font-size:64px;margin-top:12px">Arqus Fleet</div></div>
+        <div><span class="decal" style="font-size:22px">Directed energy <i>/</i> [DEW]</span><div class="display" style="font-size:64px;margin-top:12px">Laser</div></div>
+      </div>
+      <div style="display:flex;gap:40px;margin-top:44px;align-items:flex-end">
+        <div><span class="num" style="font-size:44px;opacity:.55;letter-spacing:.02em">01</span><div class="num" style="margin-top:6px">Numbers: 2 digits, 55%</div></div>
+        <div><span class="eyebrow" style="font-size:18px;margin:0">Backed by</span><div class="num" style="margin-top:6px">Eyebrow: 70%</div></div>
+        <div><span style="font-size:28px">→</span><div class="num" style="margin-top:6px">Arrow: links, always</div></div>
+      </div>
+    </div>
+    <table>
+      <tr><th>System</th><th>Decal</th><th>Code</th></tr>
+      <tr><td>Arqus Fleet</td><td>Constellation</td><td><code>[SDA]</code></td></tr>
+      <tr><td>Satellite Platform</td><td>Spacecraft</td><td><code>[SDA]</code></td></tr>
+      <tr><td>SPAC2</td><td>Command &amp; control</td><td><code>[C2]</code></td></tr>
+      <tr><td>Laser</td><td>Directed energy</td><td><code>[DEW]</code></td></tr>
+      <tr><td>Electronic Warfare</td><td>Hosted payload</td><td><code>[EW]</code></td></tr>
+      <tr><td>Arqus (company)</td><td>Arqus Aerospace</td><td><code>[ARQ]</code></td></tr>
+      <tr><td>Base</td><td>Munich</td><td><code>[MUC]</code></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>P. 09 · Codes are 2–3 capitals. The slash and brackets sit at 45% opacity.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 11 LAYOUT ══════════════════════════════════════════════════════ -->
+<section class="pg bone">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>07 / Layout</span></div>
+  <div class="sec-head"><div><span class="eyebrow">07 · Layout</span><h2 class="h2">Grid &amp; space</h2></div><p class="muted">Pages are an ordered stack of full-width blocks. Inside each, content sits in one centred column with fixed gutters. Corners are square everywhere: no radius, no shadow.</p></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:56px">
+    <div>
+      <div style="position:relative;height:300px;background:var(--black);padding:0 34px">
+        <div style="position:absolute;inset:0 34px;display:grid;grid-template-columns:5fr 7fr;gap:28px">
+          <div style="background:rgba(225,224,204,.12);outline:1px dashed rgba(225,224,204,.4);display:grid;place-items:center;color:var(--bone)" class="num">5 fr · eyebrow / title</div>
+          <div style="background:rgba(225,224,204,.12);outline:1px dashed rgba(225,224,204,.4);display:grid;place-items:center;color:var(--bone)" class="num">7 fr · text / list</div>
+        </div>
+        <span class="num" style="position:absolute;left:4px;top:8px;color:var(--bone);writing-mode:vertical-rl">gutter</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:90px 90px;gap:6px;margin-top:8px">
+        <div style="grid-row:span 2;background:#2a2a2a;color:var(--bone);padding:10px" class="num">Tall</div>
+        <div style="background:#2a2a2a;color:var(--bone);padding:10px" class="num">Card</div>
+        <div style="background:#2a2a2a;color:var(--bone);padding:10px" class="num">Card</div>
+        <div style="grid-column:span 2;background:#2a2a2a;color:var(--bone);padding:10px" class="num">Wide</div>
+      </div>
+      <span class="num" style="display:block;margin-top:8px">Split 5 : 7 above; the bento of three columns with 8 px gaps below.</span>
+    </div>
+    <table>
+      <tr><th>Measure</th><th>Value</th></tr>
+      <tr><td>Content width</td><td>max 1600 px, centred</td></tr>
+      <tr><td>Gutter</td><td>16 → 48 px (3.2vw)</td></tr>
+      <tr><td>Band padding</td><td>48 → 96 px top and bottom</td></tr>
+      <tr><td>Split</td><td>5 : 7 columns, gap 32 → 120 px</td></tr>
+      <tr><td>Card gap</td><td>8 px</td></tr>
+      <tr><td>Spacers</td><td>32 · 64 · 64→128 · 96→200 px</td></tr>
+      <tr><td>Hairlines</td><td>1 px, text colour at 12–20%</td></tr>
+      <tr><td>Corners</td><td>0 px, always</td></tr>
+      <tr><td>Breakpoints</td><td>960 px · 640 px</td></tr>
+      <tr><td>Nav bar</td><td>64 px, fixed, hides on scroll down</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>P. 10</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 12 COMPONENTS ══════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>08 / Components</span></div>
+  <div class="sec-head"><div><span class="eyebrow">08 · Components</span><h2 class="h2">The parts of a page</h2></div><p class="muted">A small kit, reused everywhere. A new page is a new order of these blocks, not a new layout.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px">
+    <div>
+      <span class="eyebrow">Buttons</span>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+        <span class="btn btn--solid">Explore open roles <span>→</span></span>
+        <span class="btn">All articles <span>→</span></span>
+        <span class="btn btn--small">Contact</span>
+      </div>
+      <p class="muted" style="margin-top:18px;font-size:14px">Solid for the one action; ghost for the second. On hover the opposite colour wipes in from the left and out to the right (460 ms).</p>
+      <span class="eyebrow" style="margin-top:28px">Spec sheet</span>
+      <div class="rule">
+        <div style="display:grid;grid-template-columns:1fr 2fr;padding:12px 0;border-bottom:1px solid var(--line)"><span class="num" style="opacity:.6">Array</span><span>4 × 4, 16 elements</span></div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;padding:12px 0;border-bottom:1px solid var(--line)"><span class="num" style="opacity:.6">Bands</span><span>S, Ku, K, Ka</span></div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;padding:12px 0;border-bottom:1px solid var(--line)"><span class="num" style="opacity:.6">Mass</span><span>≈ 5 kg</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Index list</span>
+      <ul class="index">
+        <li style="grid-template-columns:36px 1fr 24px"><span class="num">01</span><b style="font-size:22px">Laser</b><span>→</span></li>
+        <li style="grid-template-columns:36px 1fr 24px"><span class="num">02</span><b style="font-size:22px">SPAC2</b><span>→</span></li>
+        <li style="grid-template-columns:36px 1fr 24px"><span class="num">03</span><b style="font-size:22px">Arqus Fleet</b><span>→</span></li>
+      </ul>
+      <span class="eyebrow" style="margin-top:28px">Accordion</span>
+      <div class="rule">
+        <div style="display:grid;grid-template-columns:36px 1fr 20px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600"><span class="num">01</span><span>Equity</span><span>−</span></div>
+        <p class="muted" style="margin:10px 0 14px 36px;font-size:14px">Everyone owns a part of what we build.</p>
+        <div style="display:grid;grid-template-columns:36px 1fr 20px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600"><span class="num">02</span><span>Learning</span><span>+</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Quality cards</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="gray" style="padding:16px;height:170px;display:flex;flex-direction:column"><span class="num">01</span><span class="h3" style="margin-top:auto;font-size:17px">Precise</span><span style="font-size:12px;opacity:.75;margin-top:4px">Acts on one target, nothing around it.</span></div>
+        <div class="bone" style="padding:16px;height:170px;display:flex;flex-direction:column"><span class="num">02</span><span class="h3" style="margin-top:auto;font-size:17px">Reversible</span><span style="font-size:12px;opacity:.75;margin-top:4px">Dazzle, not destroy.</span></div>
+      </div>
+      <span class="eyebrow" style="margin-top:28px">Product card</span>
+      <div class="ph" style="height:220px"><img src="../public/assets/mirror/laser-beams.jpg" alt="" /><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19, 21, 20,0) 40%,rgba(19, 21, 20,.8))"></div><span class="num" style="position:absolute;top:14px;left:14px;color:var(--bone)">02</span><span style="position:absolute;top:10px;right:14px;color:var(--bone);font-size:18px">→</span><div style="position:absolute;left:14px;bottom:14px;color:var(--bone)"><div style="font-weight:700;text-transform:uppercase;font-size:30px;letter-spacing:-.02em;line-height:1">Laser</div><div style="font-size:13px;opacity:.8;margin-top:4px">Answer at the speed of light</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 11</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 13 IMAGERY ═════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>09 / Imagery</span></div>
+  <div style="display:grid;grid-template-columns:4fr 8fr;gap:56px;height:100%">
+    <div>
+      <span class="eyebrow">09 · Imagery</span>
+      <h2 class="h2">Night, real,<br />from orbit</h2>
+      <p class="muted" style="margin-top:18px">The Earth at night, the limb at sunrise, city lights, the aurora; ground stations under the stars; our own hardware on the bench. Dark frames, one light source, a lot of black for type to sit on.</p>
+      <div class="rule" style="padding-top:14px;margin-top:22px">
+        <p class="do muted" style="font-size:14px">Real photographs and our own footage. Darken with the scrim (left and bottom) so type always reads.</p>
+        <p class="dont muted" style="font-size:14px">Renders presented as our hardware, stock “space warfare” art, explosions, weapons on targets, lens-flare clichés, people posed for stock.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:14px">Stand-ins today are public-domain NASA imagery (see public/assets/mirror/CREDITS.txt) and show no Arqus hardware. Replace them with our own as it exists.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:600px">
+      <div class="ph" style="grid-row:span 2"><img src="../public/assets/mirror/europe-night.jpg" alt="" /><span class="cap">Europe at night · NASA</span></div>
+      <div class="ph"><img src="../public/assets/mirror/sunrise-limb.jpg" alt="" /><span class="cap">The limb · NASA</span></div>
+      <div class="ph"><img src="../public/assets/mirror/aurora.jpg" alt="" /><span class="cap">Aurora · NASA</span></div>
+      <div class="ph"><img src="../public/assets/mirror/dish-night.jpg" alt="" /><span class="cap">Ground station · NASA</span></div>
+      <div class="ph"><img src="../public/assets/mirror/ew-array.jpg" alt="" /><span class="cap">Our EW array · Arqus</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 12</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 14 MOTION ══════════════════════════════════════════════════════ -->
+<section class="pg sand">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>10 / Motion</span></div>
+  <div class="split" style="grid-template-columns:5fr 7fr;gap:72px">
+    <div>
+      <span class="eyebrow">10 · Motion</span>
+      <h2 class="h2">Quiet, quick,<br />never busy</h2>
+      <p class="muted" style="margin-top:18px">Motion confirms, it does not perform. Blocks fade and rise a few pixels as they arrive; only the big display lines unmask. Labels roll through digits like a split-flap board. All of it stops under “reduce motion”.</p>
+      <div style="margin-top:26px;background:var(--black);color:var(--bone);padding:22px;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center">
+        <svg viewBox="0 0 100 100" width="200" height="200" aria-hidden="true">
+          <rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(225,224,204,.25)" />
+          <path d="M0,100 L100,0" stroke="rgba(225,224,204,.2)" stroke-dasharray="2 3" />
+          <path d="M0,100 C22,0 36,0 100,0" fill="none" stroke="#e1e0cc" stroke-width="2.2" />
+          <circle cx="22" cy="0" r="2.6" fill="#e1e0cc" /><circle cx="36" cy="0" r="2.6" fill="#e1e0cc" />
+        </svg>
+        <div><span class="eyebrow">The one curve</span><code style="font-size:15px">cubic-bezier(0.22, 1, 0.36, 1)</code><p class="muted" style="font-size:13px;margin-top:10px">Fast out, long settle. Used for every transition and reveal.</p></div>
+      </div>
+    </div>
+    <table>
+      <tr><th>Moment</th><th>Duration</th><th>What moves</th></tr>
+      <tr><td>Block reveal</td><td>650 ms</td><td>Fade in, rise 10 px</td></tr>
+      <tr><td>Display line</td><td>850 ms</td><td>Unmasks upward, rises 0.18 em</td></tr>
+      <tr><td>Stagger</td><td>60 ms</td><td>Between blocks arriving together; at most 4 steps</td></tr>
+      <tr><td>Scramble</td><td>520 ms</td><td>Text rolls through digits, settles left to right: nav, menu, numbers on hover. Never on scroll.</td></tr>
+      <tr><td>Page change</td><td>420 ms</td><td>Opacity only</td></tr>
+      <tr><td>Button wipe</td><td>460 ms</td><td>Opposite colour, in from left, out to right</td></tr>
+      <tr><td>Accordion</td><td>520 ms</td><td>Height opens; the text follows 80 ms later</td></tr>
+      <tr><td>Image hover</td><td>900 ms</td><td>Scale to 1.03–1.04</td></tr>
+      <tr><td>Hero</td><td>continuous</td><td>The still breathes with depth parallax: a slow sway, or the pointer</td></tr>
+      <tr><td>Reduced motion</td><td>—</td><td>Everything static; content shown at once</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>P. 13</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 15 ARCHITECTURE ════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>11 / Architecture</span></div>
+  <div class="sec-head"><div><span class="eyebrow">11 · Architecture</span><h2 class="h2">See · Decide · Act</h2></div><p class="muted">How we name and group what we build. One system with three verbs; each product belongs to exactly one. Use the names exactly as written here.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+    <div style="box-shadow:inset 0 0 0 1px rgba(225,224,204,.2);padding:26px;min-height:420px;display:flex;flex-direction:column">
+      <span class="num">01</span><div class="display" style="font-size:84px;margin:12px 0 28px">See</div>
+      <div class="rule" style="padding:16px 0"><span class="decal">Constellation <i>/</i> [SDA]</span><div class="h3" style="margin-top:8px;font-size:26px;font-weight:700;text-transform:uppercase">Arqus Fleet</div><p class="muted" style="font-size:14px;margin-top:6px">A guardian over every orbit.</p></div>
+      <div class="rule" style="padding:16px 0"><span class="decal">Spacecraft <i>/</i> [SDA]</span><div class="h3" style="margin-top:8px;font-size:26px;font-weight:700;text-transform:uppercase">Satellite Platform</div><p class="muted" style="font-size:14px;margin-top:6px">Hold station. See first.</p></div>
+    </div>
+    <div class="bone" style="padding:26px;min-height:420px;display:flex;flex-direction:column">
+      <span class="num">02</span><div class="display" style="font-size:84px;margin:12px 0 28px">Decide</div>
+      <div class="rule" style="padding:16px 0"><span class="decal">Command &amp; control <i>/</i> [C2]</span><div class="h3" style="margin-top:8px;font-size:26px;font-weight:700;text-transform:uppercase">SPAC2</div><p class="muted" style="font-size:14px;margin-top:6px">One picture. One decision.</p></div>
+    </div>
+    <div style="box-shadow:inset 0 0 0 1px rgba(225,224,204,.2);padding:26px;min-height:420px;display:flex;flex-direction:column">
+      <span class="num">03</span><div class="display" style="font-size:84px;margin:12px 0 28px">Act</div>
+      <div class="rule" style="padding:16px 0"><span class="decal">Directed energy <i>/</i> [DEW]</span><div class="h3" style="margin-top:8px;font-size:26px;font-weight:700;text-transform:uppercase">Laser</div><p class="muted" style="font-size:14px;margin-top:6px">Answer at the speed of light.</p></div>
+      <div class="rule" style="padding:16px 0"><span class="decal">Hosted payload <i>/</i> [EW]</span><div class="h3" style="margin-top:8px;font-size:26px;font-weight:700;text-transform:uppercase">Electronic Warfare</div><p class="muted" style="font-size:14px;margin-top:6px">Own the spectrum.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 14 · The umbrella is “Orbital Defense”. Company pages: Mission, Newsroom, Armory, Thesis, Careers.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 16 APPLICATIONS ════════════════════════════════════════════════ -->
+<section class="pg gray">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>12 / Applications</span></div>
+  <div class="sec-head" style="margin-bottom:28px"><div><span class="eyebrow">12 · Applications</span><h2 class="h2">Off the website</h2></div><p class="muted">The same five moves everywhere: black field, one display line, an eyebrow, a decal, the wordmark small and quiet.</p></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;align-items:start">
+    <div>
+      <div class="ph black" style="aspect-ratio:16/9;width:100%">
+        <img src="../public/assets/mirror/sunrise-limb.jpg" alt="" />
+        <div class="scrim" style="position:absolute;inset:0"></div>
+        <div style="position:absolute;left:28px;top:22px;right:28px;display:flex;justify-content:space-between;align-items:center;z-index:2"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:12px" /><span class="num" style="opacity:.7">04 / 18</span></div>
+        <div style="position:absolute;left:28px;bottom:26px;z-index:2"><span class="eyebrow" style="font-size:10px;margin-bottom:8px">Why now</span><div class="display" style="font-size:46px">The high ground<br />is moving</div></div>
+      </div>
+      <span class="num" style="display:block;margin-top:10px">Slide · 16:9</span>
+    </div>
+    <div>
+      <div class="black" style="aspect-ratio:1;padding:22px;display:flex;flex-direction:column;position:relative">
+        <span class="decal" style="font-size:10px">Hosted payload <i>/</i> [EW]</span>
+        <div class="display" style="font-size:44px;margin-top:auto">Own the<br />spectrum.</div>
+        <img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:11px;margin-top:18px;align-self:flex-start" />
+      </div>
+      <span class="num" style="display:block;margin-top:10px">Social post · 1:1</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="black" style="aspect-ratio:85/55;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+        <img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" style="height:14px;align-self:flex-start" />
+        <span class="decal" style="font-size:8px">Base Munich <i>/</i> [MUC]</span>
+      </div>
+      <div class="bone" style="aspect-ratio:85/55;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+        <div><div style="font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:-.01em">Name Surname</div><div style="font-size:10px;opacity:.7;margin-top:2px">Role</div></div>
+        <div style="font-size:9px;line-height:1.5">contact@arqusaerospace.com<br /><span class="num" style="font-size:8px">48.1351° N · 11.5820° E</span></div>
+      </div>
+      <span class="num">Business card · 85 × 55 mm</span>
+    </div>
+  </div>
+  <div class="foot"><span>P. 15 · Placeholder names; the layouts are the guide.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 19 EVENTS & BANNERS ════════════════════════════════════════════ -->
+<section class="pg bone">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" class="inv" /><span>13 / Events &amp; banners</span></div>
+  <div class="sec-head" style="margin-bottom:24px"><div><span class="eyebrow">13 · Events &amp; banners</span><h2 class="h2">Large formats</h2></div><p class="muted">Big means fewer words, not bigger ones. One display line, one decal, the wordmark at the edge. Photographs are night, real, from orbit, as on the site.</p></div>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <div><div class="ph" style="width:760px;height:500px"><img src="mockup-photos/out/screen.jpg" alt="Hanging screen in a hall" /></div><span class="num" style="display:block;margin-top:10px">[01] Hall screen · 16:10, night photo, statement bottom left</span></div>
+    <div>
+      <div class="ph" style="width:100%;height:236px"><img src="mockup-photos/out/flags.jpg" alt="Flags on poles" style="object-position:right 25%" /></div>
+      <span class="num" style="display:block;margin-top:8px">[02] Flags · 80 × 200 cm, black and bone in pairs</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px">
+        <div><div class="ph" style="width:100%;height:214px"><img src="mockup-photos/out/banner_wall.jpg" alt="Wall banner" /></div><span class="num" style="display:block;margin-top:8px">[03] Rigid banner · 3 × 1.3 m</span></div>
+        <div><div class="ph" style="width:100%;height:214px"><img src="mockup-photos/out/banner_cloth.jpg" alt="Cloth banner" style="object-position:center 22%" /></div><span class="num" style="display:block;margin-top:8px">[04] Cloth banner · eyelets</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 16 · Print files at 1:10, 150 dpi at final size. Keep 5 cm of every edge free of type.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 20 OUT OF HOME ════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>13 / Out of home</span></div>
+  <div class="sec-head" style="margin-bottom:24px"><div><span class="eyebrow">13 · Out of home</span><h2 class="h2">In the street</h2></div><p class="muted">Posters are either black with a night photograph, or bone with type alone. One statement each, the wordmark in a corner, never a list of products.</p></div>
+  <div style="display:grid;grid-template-columns:270px 270px 1fr;gap:22px;align-items:start">
+    <div><div class="ph" style="width:270px;height:500px"><img src="mockup-photos/out/billboard.jpg" alt="Billboard" style="object-position:center 40%" /></div><span class="num" style="display:block;margin-top:10px">[01] Billboard · bone, type only</span></div>
+    <div><div class="ph" style="width:270px;height:500px"><img src="mockup-photos/out/busstop.jpg" alt="Bus-stop lightbox" style="object-position:30% center" /></div><span class="num" style="display:block;margin-top:10px">[02] Lightbox · black, night photo</span></div>
+    <div>
+      <div class="ph" style="width:100%;height:236px"><img src="mockup-photos/out/bb_night.jpg" alt="Roadside billboard at night" style="object-position:center 45%" /></div>
+      <span class="num" style="display:block;margin-top:8px">[03] Roadside board · bone, the headline alone</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px">
+        <div><div class="ph" style="width:100%;height:214px"><img src="mockup-photos/out/bb_street.jpg" alt="City-light poster" style="object-position:62% center" /></div><span class="num" style="display:block;margin-top:8px">[04] City light · 120 × 176 cm</span></div>
+        <div><div class="ph" style="width:100%;height:214px"><img src="mockup-photos/out/bb_square.jpg" alt="Square billboard" style="object-position:center 35%" /></div><span class="num" style="display:block;margin-top:8px">[05] Square board · black</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>P. 17 · Photo mock-ups on licensed photos (mockup-photos/SOURCES.md); made with mockup-photos/compose.mjs.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 21 POSTER SERIES ═══════════════════════════════════════════════ -->
+<!-- Posters: brand/posters/posters.html → brand/posters/everyday-orbit-*.png -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>13 / Poster series</span></div>
+  <div class="sec-head" style="margin-bottom:22px"><div><span class="eyebrow">13 · Poster series</span><h2 class="h2">Everyday orbit</h2></div><p class="muted">Five things people do every day that quietly run on satellites. A hard line about what we do up there, then a dry one about what it keeps working down here.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px">
+    <div class="ph" style="aspect-ratio:1000/1414"><img src="posters/web/everyday-orbit-01.jpg" alt="" /></div>
+    <div class="ph" style="aspect-ratio:1000/1414"><img src="posters/web/everyday-orbit-02.jpg" alt="" /></div>
+    <div class="ph" style="aspect-ratio:1000/1414"><img src="posters/web/everyday-orbit-03.jpg" alt="" /></div>
+    <div class="ph" style="aspect-ratio:1000/1414"><img src="posters/web/everyday-orbit-04.jpg" alt="" /></div>
+    <div class="ph" style="aspect-ratio:1000/1414"><img src="posters/web/everyday-orbit-05.jpg" alt="" /></div>
+  </div>
+  <span class="num" style="display:block;margin-top:10px">[01–05] Orbit set · A1 · payments, delivery, weather, live sport, time</span>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px">
+    <div class="ph" style="height:150px"><img src="mockup-photos/out/series_busstop.jpg" alt="" style="object-position:center 40%" /></div>
+    <div class="ph" style="height:150px"><img src="mockup-photos/out/series_street.jpg" alt="" style="object-position:center 30%" /></div>
+    <div class="ph" style="height:150px"><img src="mockup-photos/out/series_city.jpg" alt="" style="object-position:center 56%" /></div>
+  </div>
+  <span class="num" style="display:block;margin-top:8px">[06] In the street · lightbox, city light, billboard</span>
+  <div class="foot"><span>P. 18 · Every claim on a poster must be true: each one names the satellite service it depends on.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 21 PLACES ══════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>13 / Places</span></div>
+  <div class="sec-head" style="margin-bottom:24px"><div><span class="eyebrow">13 · Places</span><h2 class="h2">On the building</h2></div><p class="muted">Outside, one wordmark and the base code, nothing else. Inside, the same black-and-bone rules as the page: big letters on bare walls, a code for every room.</p></div>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <div><div class="ph" style="width:760px;height:500px"><img src="mockup-photos/out/storefront.jpg" alt="Shop window with vinyl" style="object-position:center 30%" /></div><span class="num" style="display:block;margin-top:10px">[01] Window · black vinyl, bottom left, 1.2 m above the pavement</span></div>
+    <div>
+      <div class="ph" style="width:100%;height:236px"><img src="mockup-photos/out/signband.jpg" alt="Sign on a brick wall" style="object-position:center 60%" /></div>
+      <span class="num" style="display:block;margin-top:8px">[02] Sign band · black, lit from above</span>
+      <div class="ph" style="width:100%;height:214px;margin-top:14px"><img src="mockup-photos/out/reception.jpg" alt="Wordmark painted on an office wall" style="object-position:center 45%" /></div>
+      <span class="num" style="display:block;margin-top:8px">[03] Office wall · painted, matt black</span>
+    </div>
+  </div>
+  <div class="foot"><span>P. 19 · Mock-ups for direction, not architecture. Check local signage permits before anything goes on a façade.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 22 AT THE DESK ═════════════════════════════════════════════════ -->
+<section class="pg sand">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>13 / At the desk</span></div>
+  <div class="sec-head" style="margin-bottom:24px"><div><span class="eyebrow">13 · At the desk</span><h2 class="h2">Every day</h2></div><p class="muted">Badges carry a black head with the wordmark and the base code. Mugs and small things carry the wordmark alone, black on white.</p></div>
+  <div style="display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start">
+    <div><div class="ph" style="width:380px;height:500px"><img src="mockup-photos/out/badge.jpg" alt="ID badge on a lanyard" style="object-position:center 55%" /></div><span class="num" style="display:block;margin-top:10px">[01] Badge · 54 × 86 mm, portrait, white lanyard</span></div>
+    <div>
+      <div class="ph" style="width:100%;height:250px"><img src="mockup-photos/out/mug.jpg" alt="White mugs" style="object-position:center 50%" /></div>
+      <span class="num" style="display:block;margin-top:8px">[02] Mug · white, wordmark 6 cm, opposite the handle</span>
+      <div class="ph" style="width:100%;aspect-ratio:1584/396;margin-top:16px"><img src="recruiting-banner/arqus-careers-linkedin.png" alt="Recruiting banner" /></div>
+      <span class="num" style="display:block;margin-top:8px">[03] Recruiting banner · LinkedIn 1584 × 396, portal 1920 × 480, share 1200 × 628</span>
+    </div>
+  </div>
+  <div class="foot"><span>P. 20 · Names on badges and cards here are placeholders.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 17 PARTNERS ════════════════════════════════════════════════════ -->
+<section class="pg black">
+  <div class="run"><img src="../public/assets/arqus-wordmark-white-cropped.png" alt="" /><span>12 / Partner logos</span></div>
+  <div class="sec-head"><div><span class="eyebrow">12 · Partner logos</span><h2 class="h2">Backed by</h2></div><p class="muted">Partner marks appear in one colour only: bone on black (dark marks inverted, white ones as they come), in an even grid of hairline cells, sized by eye so none shouts. Each links to its owner. Their marks belong to them; ask before any use outside our own site and decks.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)">
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/esa-bic.avif" alt="ESA BIC Bavaria" style="height:70px;filter:brightness(0) invert(1);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/exist-bmwe.avif" alt="EXIST" style="height:80px;filter:brightness(0) invert(1);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/bayern-innovativ.png" alt="Bayern Innovativ" style="height:46px;filter:grayscale(1) brightness(1.4);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/nvidia-inception.png" alt="NVIDIA Inception" style="height:42px;filter:grayscale(1) brightness(1.4);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/unternehmertum.avif" alt="UnternehmerTUM" style="height:64px;filter:brightness(0) invert(1);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/tum-venture-labs-aerospace.png" alt="TUM Venture Labs Aerospace" style="height:40px;filter:brightness(0) invert(1);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/tholus.png" alt="Tholus Capital" style="height:18px;filter:grayscale(1) brightness(1.4);opacity:.8" /></div>
+    <div style="display:grid;place-items:center;height:130px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="../public/assets/backers/atlantic.png" alt="Atlantic" style="height:38px;filter:grayscale(1) brightness(1.4);opacity:.8" /></div>
+  </div>
+  <div class="foot"><span>P. 21 · The full current list lives in components/backers.tsx.</span><span>Arqus Aerospace · Brand kit v1.0</span></div>
+</section>
+
+<!-- ═══ 18 BACK ════════════════════════════════════════════════════════ -->
+<section class="pg black" style="display:flex;flex-direction:column;justify-content:space-between;padding:64px">
+  <span class="decal">Arqus Aerospace <i>/</i> [ARQ]</span>
+  <div>
+    <p class="display" style="font-size:118px;letter-spacing:-.04em;line-height:.9">We fight up there.<br />So nothing stops<br />down here.</p>
+    <p class="muted" style="margin-top:28px;font-size:16px">Questions about this kit, or files it does not have: contact@arqusaerospace.com</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <img src="../public/assets/arqus-wordmark-white-cropped.png" alt="Arqus" style="height:30px" />
+    <span class="num">© 2026 Arqus GmbH · Munich · Brand kit v1.0</span>
+  </div>
+</section>
+
+</body>
+</html>

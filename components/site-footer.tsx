@@ -17,7 +17,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Office",
     links: [
-      { label: "Arqus Aerospace GmbH" },
+      { label: "Arqus GmbH" },
       { label: "Musterstraße 1" },
       { label: "80331 Munich, Germany" },
     ],
@@ -48,7 +48,7 @@ export default function SiteFooter({ stealth = false }: { stealth?: boolean }) {
         label="Arqus Aerospace"
         meta="©2026 · Munich"
         columns={stealth ? STEALTH_COLUMNS : COLUMNS}
-        palette={{ background: "#000000", ink: "#E1E0CC", warm: "#F07427" }}
+        palette={{ background: "#131514", ink: "#E1E0CC", warm: "#F07427" }}
         monoFamily="var(--font-sans)"
         crop={0.14}
         grain={0.8}

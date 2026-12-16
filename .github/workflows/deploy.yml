@@ -12,6 +12,12 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Once a day as a safety net; jobs-check.yml redeploys within ~15 minutes of
+  # a change on the Ashby board (scripts/update-jobs.mjs).
+  # 04:17 UTC: early morning in Munich, off the top of the hour when GitHub is busiest.
+  schedule:
+    - cron: "17 4 * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -68,10 +74,14 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Fetch open roles from Ashby
+        run: node scripts/update-jobs.mjs
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Publish the roles fingerprint (read by jobs-check.yml)
+        run: node scripts/update-jobs.mjs --hash > out/jobs-hash.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
