@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8" />
+<!-- Recruiting banners. Rendered to PNG at 2x by render.mjs (puppeteer). Background: the SPAC2 night-orbit photo. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #222; font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+  .b { position: relative; overflow: hidden; background: #131514; color: #e1e0cc; text-transform: uppercase; }
+  .ph { position: absolute; inset: 0; background: url(../../public/assets/mirror/med-night.jpg) center 58% / cover; }
+  .scrim { position: absolute; inset: 0; }
+  .dec { font-weight: 500; letter-spacing: .14em; }
+  .dec i { font-style: normal; opacity: .5; }
+  .disp { font-weight: 700; letter-spacing: -.035em; line-height: .92; }
+  .wm { position: absolute; filter: sepia(.25); }
+  .tick { position: absolute; width: 14px; height: 14px; border-color: rgba(225,224,204,.55); border-style: solid; border-width: 0; }
+  .cta { display: inline-flex; align-items: center; gap: 14px; border: 1px solid rgba(225,224,204,.6); padding: 12px 18px; }
+  .cta b { font-weight: 600; }
+  .rule { height: 1px; background: rgba(225,224,204,.35); }
+</style></head><body>
+
+<!-- Careers-portal header · 1920 × 480 -->
+<div class="b" id="portal" style="width:1920px;height:480px">
+  <div class="ph"></div>
+  <div class="scrim" style="background:linear-gradient(90deg, rgba(19, 21, 20,.92) 0%, rgba(19, 21, 20,.55) 42%, rgba(19, 21, 20,.05) 75%), radial-gradient(ellipse 700px 300px at 100% 100%, rgba(19, 21, 20,.85), rgba(19, 21, 20,0)), linear-gradient(0deg, rgba(19, 21, 20,.45), rgba(19, 21, 20,0) 40%)"></div>
+  <img class="wm" src="../../public/assets/arqus-wordmark-white-cropped.png" style="left:96px;top:72px;width:150px" />
+  <div class="dec" style="position:absolute;right:96px;top:76px;font-size:15px">Careers <i>/</i> [JOBS]</div>
+  <div style="position:absolute;left:96px;bottom:84px">
+    <div class="dec" style="font-size:16px;opacity:.75;margin-bottom:22px">SPAC2 <i>/</i> Base Munich <i>/</i> [MUC]</div>
+    <div class="disp" style="font-size:104px">Build the<br />space arsenal.</div>
+  </div>
+  <div style="position:absolute;right:96px;bottom:84px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:18px">
+    <div class="dec" style="font-size:15px;opacity:.75;line-height:1.7">Engineers for orbital defense<br />On site in Munich</div>
+    <div class="cta dec" style="font-size:15px"><b>Open roles</b> <i>/</i> arqusaerospace.com/roles <span>→</span></div>
+  </div>
+  <div class="tick" style="left:40px;top:40px;border-left-width:1px;border-top-width:1px"></div>
+  <div class="tick" style="right:40px;top:40px;border-right-width:1px;border-top-width:1px"></div>
+  <div class="tick" style="left:40px;bottom:40px;border-left-width:1px;border-bottom-width:1px"></div>
+  <div class="tick" style="right:40px;bottom:40px;border-right-width:1px;border-bottom-width:1px"></div>
+</div>
+
+<!-- LinkedIn cover · 1584 × 396 · left 30 % kept clear of the avatar -->
+<div class="b" id="linkedin" style="width:1584px;height:396px">
+  <div class="ph" style="background-position:center 62%"></div>
+  <div class="scrim" style="background:linear-gradient(270deg, rgba(19, 21, 20,.9) 0%, rgba(19, 21, 20,.5) 45%, rgba(19, 21, 20,.1) 80%)"></div>
+  <div style="position:absolute;right:72px;top:64px;bottom:60px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;text-align:right">
+    <div class="dec" style="font-size:13px;opacity:.8">SPAC2 <i>/</i> Careers <i>/</i> [JOBS]</div>
+    <div class="disp" style="font-size:76px">Build the<br />space arsenal.</div>
+    <div style="display:flex;align-items:center;gap:22px"><div class="dec" style="font-size:13px;opacity:.75">We're hiring <i>/</i> arqusaerospace.com/roles</div><img src="../../public/assets/arqus-wordmark-white-cropped.png" style="height:22px;filter:sepia(.25)" /></div>
+  </div>
+</div>
+
+<!-- Job post / social share · 1200 × 628 -->
+<div class="b" id="share" style="width:1200px;height:628px">
+  <div class="ph" style="background-position:40% 55%"></div>
+  <div class="scrim" style="background:linear-gradient(180deg, rgba(19, 21, 20,.55) 0%, rgba(19, 21, 20,.05) 35%, rgba(19, 21, 20,.88) 100%)"></div>
+  <img class="wm" src="../../public/assets/arqus-wordmark-white-cropped.png" style="left:64px;top:58px;width:130px" />
+  <div class="dec" style="position:absolute;right:64px;top:62px;font-size:13px">Careers <i>/</i> [JOBS]</div>
+  <div style="position:absolute;left:64px;right:64px;bottom:58px">
+    <div class="dec" style="font-size:14px;opacity:.75;margin-bottom:18px">SPAC2 <i>/</i> Base Munich</div>
+    <div class="disp" style="font-size:96px">Build the<br />space arsenal.</div>
+    <div class="rule" style="margin:30px 0 20px"></div>
+    <div style="display:flex;justify-content:space-between"><div class="dec" style="font-size:13px;opacity:.75">Engineers for orbital defense</div><div class="dec" style="font-size:13px"><b style="font-weight:600">Open roles</b> <i>/</i> arqusaerospace.com/roles →</div></div>
+  </div>
+</div>
+
+</body></html>

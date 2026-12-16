@@ -40,8 +40,8 @@ next-env.d.ts
 /public/fonts/advercase/
 /font/
 
-# Saved templates and scratch material: read locally, never shipped.
-/cache
+# Blender film: textures, frames and the saved scene (large, regenerable)
+/blender/arqus-chase/render/
 
-# JetBrains project files are personal, not the project's.
-/.idea
+# Office lock files (open documents)
+~$*
