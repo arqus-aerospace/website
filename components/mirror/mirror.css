@@ -752,3 +752,6 @@
   .mr-chart__name { font-size: 21px; }
 }
 .mr-job__back { padding-block: 14px; margin-top: -14px; margin-bottom: 14px; } /* 28px below, as before */
+/* the narrowest phones: keep "Open roles" on one line */
+.mr-stealth__links .mr-nav__item { white-space: nowrap; }
+@media (max-width: 359px) { .mr-stealth__links { gap: 2px; } .mr-stealth__links .mr-nav__item { padding-inline: 6px; } .mr-stealth__links .mr-btn--small { padding-inline: 10px; } }
