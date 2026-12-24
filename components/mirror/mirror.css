@@ -739,3 +739,15 @@
 @keyframes mr-stealth-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mr-stealth__lostimg { animation: none; } }
 .mr-stealth__lostlinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 40px); }
+
+/* touch: hit areas of at least ~44px around small links, without moving anything */
+.mr-nav__mark { padding-block: 12px; margin-block: -12px; }
+.mr-footer__small a { padding-block: 12px; margin-block: -12px; }
+.mr-backers a { padding-block: 12px; margin-block: -12px; }
+.mr-es__ref a { padding: 14px 5px; }
+/* the essay charts scale down with the column: keep their words legible on phones */
+@media (max-width: 640px) {
+  .mr-chart__axis { font-size: 19px; }
+  .mr-chart__label { font-size: 20px; }
+  .mr-chart__name { font-size: 21px; }
+}
