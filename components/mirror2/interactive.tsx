@@ -123,7 +123,7 @@ export function Rail() {
   const lit = Math.round(p * SEG);
   return (
     <aside className="m2-rail" aria-hidden="true">
-      <span className="m2-rail__name">Arqus · Orbital defence systems · Munich</span>
+      <span className="m2-rail__name">Arqus / Orbital defence systems / Munich</span>
       <span className="m2-rail__bar">
         {Array.from({ length: SEG }, (_, i) => (
           <b key={i} data-on={i < lit ? "" : undefined} />
@@ -179,7 +179,7 @@ export function SpecSheet({ variants }: { variants: Variant[] }) {
       <div className="m2-sheet__body" role="tabpanel">
         <div className="m2-sheet__plate">
           <Schematic />
-          <span className="m2-sheet__plate-label">FIG. {pad(i + 1)} · {v.title}</span>
+          <span className="m2-sheet__plate-label">FIG. {pad(i + 1)} / {v.title}</span>
         </div>
         <div>
           <div className="m2-sheet__title">
@@ -228,8 +228,8 @@ function Schematic() {
         <line x1="240" y1="70" x2="240" y2="150" />
       </g>
       <g fill="currentColor" fontSize="9" fontFamily="var(--m2-mono), monospace" letterSpacing="1">
-        <text x="160" y="190" textAnchor="middle">SPAN · TBD</text>
-        <text x="246" y="114">H · TBD</text>
+        <text x="160" y="190" textAnchor="middle">SPAN / TBD</text>
+        <text x="246" y="114">H / TBD</text>
         <text x="20" y="22">PLATE A-1</text>
         <text x="300" y="22" textAnchor="end">SCALE NTS</text>
       </g>

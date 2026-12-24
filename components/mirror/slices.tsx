@@ -150,7 +150,7 @@ function SliceView({ s }: { s: Slice }) {
               {s.items.map((it, i) => (
                 <li key={it.title}>
                   <Sketch id={it.sketch} title={it.title} />
-                  <span className="mr-num">{pad(i + 1)} · {it.sub}</span>
+                  <span className="mr-num">{pad(i + 1)} / {it.sub}</span>
                   <h3 className="mr-h3">{it.title}</h3>
                   <p className="mr-muted">{it.text}</p>
                 </li>

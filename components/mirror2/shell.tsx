@@ -9,7 +9,7 @@ import { Marquee, Stamp } from "./parts";
 import Slices2 from "./slices";
 
 export const ROOT2 = "/mirror2";
-const TICKER = ["Arqus Aerospace", "Building the space arsenal", "Station Munich 48.137°N 11.575°E", "See · Decide · Act", "A guardian fleet in orbit"];
+const TICKER = ["Arqus Aerospace", "Building the space arsenal", "Station Munich 48.137°N 11.575°E", "See / Decide / Act", "A guardian fleet in orbit"];
 
 function Footer() {
   const f = rebase(FOOTER, ROOT2);
@@ -19,7 +19,7 @@ function Footer() {
       <div className="m2-wrap">
         <div className="m2-foot__grid">
           <div className="m2-foot__id">
-            <Stamp label="Arqus Aerospace · Munich" code="ARQ" size={120} />
+            <Stamp label="Arqus Aerospace / Munich" code="ARQ" size={120} />
             <a className="m2-foot__mail" href={`mailto:${f.email}`}>
               {f.email}
             </a>
@@ -27,7 +27,7 @@ function Footer() {
           {f.columns.map((c, i) => (
             <div key={c.title} className="m2-foot__col">
               <span className="m2-kick">
-                P{i + 1} · {c.title}
+                P{i + 1} / {c.title}
               </span>
               <ul>
                 {c.links.map((l) => (
@@ -72,7 +72,7 @@ export default function Shell2({ page, children }: { page?: Page; children?: Rea
       <Footer />
       <Reveal />
       <p className="m2-proto" role="note">
-        Prototype · retro-futurist design · copy marked “Placeholder” is not final
+        Prototype / retro-futurist design / copy marked “Placeholder” is not final
       </p>
     </div>
   );

@@ -49,4 +49,4 @@ export const NO_ROLE = "none";
 export const jobParams = () => (JOB_PAGES.length ? JOB_PAGES.map((j) => j.slug) : [NO_ROLE]);
 
 /** "Space antenna · Munich · On-site · Full-time" */
-export const jobMeta = (j: Job) => [j.team, j.place, j.type].filter(Boolean).join(" · ");
+export const jobMeta = (j: Job) => [j.team, j.place, j.type].filter(Boolean).join(" / ");

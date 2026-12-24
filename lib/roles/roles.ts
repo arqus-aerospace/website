@@ -18,7 +18,7 @@ export const OPEN_ROLES: OpenRole[] = [
   {
     title: "RF Engineer",
     team: "Space antenna",
-    place: "Munich · On-site",
+    place: "Munich / On-site",
     applyUrl: "https://jobsatlanticvc.recruitee.com/o/rf-engineer-space-antenna-gn-defencetech-venture-munich",
   },
 ];
@@ -53,7 +53,7 @@ export const roleTile = (role: OpenRole): Role => {
 export const UNSOLICITED_TILE: Role = {
   title: "Unsolicited Application",
   team: "Any team",
-  place: "Munich · On-site",
+  place: "Munich / On-site",
   format: "Whatever you are looking for",
   href: "/apply",
   action: "Apply →",

@@ -206,7 +206,7 @@ export default function Essay({ hero, blocks }: { hero: EssayHero; blocks: Essay
           case "signature":
             return (
               <div key={i} className="mr-es__col mr-es__sign">
-                <span className="mr-es__signnames">{b.names.join(" · ")}</span>
+                <span className="mr-es__signnames">{b.names.join(" / ")}</span>
                 <span className="mr-eyebrow">
                   {b.role} <i>/</i> {b.place}
                 </span>

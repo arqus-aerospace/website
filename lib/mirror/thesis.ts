@@ -15,7 +15,7 @@ export const THESIS_HERO: EssayHero = {
   kicker: "Thesis",
   title: "The high ground is moving",
   dek: "The democracies depend on orbit and cannot defend it. The industry that should build that defence does not exist yet. We are building it.",
-  meta: "Arqus Aerospace · Munich · December 2026 · 20 min read",
+  meta: "Arqus Aerospace, Munich, December 2026, 20 min read",
   img: T("altdorfer-issus-detail.jpg"),
   credit: "Albrecht Altdorfer, The Battle of Alexander at Issus (detail, retouched), 1529. Alte Pinakothek, Munich. Public domain.",
   pos: "50% 40%",
@@ -311,7 +311,7 @@ export const THESIS: EssayBlock[] = [
   },
   {
     k: "p",
-    text: "The precedent exists. In 2022 a Ukrainian foundation bought the full capability of an ICEYE radar satellite that was already in orbit, for the use of Ukraine's government. [36] Since then Poland, the Netherlands, Finland and Portugal have bought radar satellites from the same company as sovereign systems, and Poland had its system in hand less than twelve months after signing. [37] [44] Nations want capability they control, and they want it in months. A shared guardian fleet gives them that for defence, at a fraction of what it would cost each of them alone, and every nation that joins makes the fleet stronger for the others. We go into the orbits, the coverage and the handover in detail in [our study](" + BASE + "/study).",
+    text: "The precedent exists. In 2022 a Ukrainian foundation bought the full capability of an ICEYE radar satellite that was already in orbit, for the use of Ukraine's government. [36] Since then Poland, the Netherlands, Finland and Portugal have bought radar satellites from the same company as sovereign systems, and Poland had its system in hand less than twelve months after signing. [37] [44] Nations want capability they control, and they want it in months. A shared guardian fleet gives them that for defence, at a fraction of what it would cost each of them alone, and every nation that joins makes the fleet stronger for the others.",
   },
   {
     k: "point",
@@ -344,10 +344,6 @@ export const THESIS: EssayBlock[] = [
       { title: "Make control transferable", text: "Create the legal path for a nation to take temporary command of a spacecraft it does not own, with clear rules on authority, liability and the use of force." },
       { title: "Let us test", text: "Licence close-approach and rendezvous demonstrations in months. You cannot defend an orbit you are not allowed to practise in." },
     ],
-  },
-  {
-    k: "point",
-    text: "None of these asks needs a new technology. Each needs someone in government willing to decide, and the decades of the sanctuary have left very few people whose job is to decide quickly.",
   },
 
   // ── 08. Call to action ─────────────────────────────────────────────────────

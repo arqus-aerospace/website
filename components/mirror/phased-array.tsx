@@ -57,19 +57,19 @@ const HOPS = [dirOf(25, 40), dirOf(42, 160), dirOf(12, 250), dirOf(36, 300), dir
 
 const STEPS: Step[] = [
   {
-    kicker: "01 · One element",
+    kicker: "01 / One element",
     title: "One element lights the whole sky",
     body: "A single patch radiates over the whole hemisphere in front of it. Only a sliver of its energy goes where it is needed.",
     at: () => ({ w: IDX.map((_, k) => (k === 5 ? [1, 0] : [0, 0])), on: ONE, marks: [] }),
   },
   {
-    kicker: "02 · Sixteen together",
+    kicker: "02 / Sixteen together",
     title: "Sixteen in step make a beam",
     body: "Drive all sixteen elements in step and their waves add up straight ahead: sixteen times the field on axis, a pencil beam. A dish, without the dish.",
     at: () => ({ w: steer(dirOf(0, 0)), on: ALL, marks: [{ dir: dirOf(0, 0) }] }),
   },
   {
-    kicker: "03 · Steering",
+    kicker: "03 / Steering",
     title: "Phase is the steering wheel",
     body: "Delay each element a little more than its neighbour and the beam swings. No gimbal, no moving parts: it moves at solid-state speed. Watch the dials.",
     at: (t) => {
@@ -78,13 +78,13 @@ const STEPS: Step[] = [
     },
   },
   {
-    kicker: "04 · Many beams",
+    kicker: "04 / Many beams",
     title: "Up to eight beams at once",
     body: "Every channel is digital, so the same sixteen signals are combined several ways at the same time: separate beams, far apart, each with its own direction and frequency. Up to eight from one 50 cm panel.",
     at: () => ({ w: scale(BEAMS4.map(steer).reduce(add), 1 / 2), on: ALL, marks: BEAMS4.map((d) => ({ dir: d })) }),
   },
   {
-    kicker: "05 · Nulling",
+    kicker: "05 / Nulling",
     title: "A null on the jammer, full gain on the link",
     body: "A jammer switches on beside our link. In software, the array steers a deep null onto it and keeps the beam on the node: the link holds.",
     at: (t) => {
@@ -95,7 +95,7 @@ const STEPS: Step[] = [
     },
   },
   {
-    kicker: "06 · Software-defined",
+    kicker: "06 / Software-defined",
     title: "Every beam is software",
     body: "Beams, nulls, frequencies and waveforms all live in software, S to Ka band. The same panel links, listens and denies, and learns new tricks by upload, in orbit.",
     at: (t) => {

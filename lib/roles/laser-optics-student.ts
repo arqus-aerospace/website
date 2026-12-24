@@ -9,9 +9,9 @@ export const LASER_OPTICS_STUDENT: PostedRole = {
   title: "Laser & Optics",
   titleAccent: "Student",
   team: "Optics lab",
-  place: "Munich · On-site",
+  place: "Munich / On-site",
   description: {
-    kicker: "Opportunities · Vacancy",
+    kicker: "Opportunities / Vacancy",
     subtitle: "Internship / Thesis / Working Student",
     applyEmail: "contact@arqusaerospace.com",
     area: "Something else",
@@ -21,7 +21,7 @@ export const LASER_OPTICS_STUDENT: PostedRole = {
       facts: [
         { term: "Location", value: "On-site in Munich" },
         { term: "Start", value: "As soon as possible" },
-        { term: "Formats", value: "Internship · Thesis · Working student", wide: true },
+        { term: "Formats", value: "Internship / Thesis / Working student", wide: true },
         { term: "Citizenship", value: "NATO member state" },
       ],
     },

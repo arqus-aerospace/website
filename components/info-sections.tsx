@@ -19,7 +19,7 @@ const imageSrc = (src: string) => (src.startsWith("/") ? BASE + src : src);
 export const ROLES: Role[] = JOBS.map((j) => ({
   title: j.title,
   team: j.team,
-  place: [j.place, j.type].filter(Boolean).join(" · "),
+  place: [j.place, j.type].filter(Boolean).join(" / "),
   href: jobHref(j, `${BASE}/roles`),
   action: j.descriptionHtml ? "View role →" : "Apply →",
   external: !j.descriptionHtml,
@@ -44,16 +44,15 @@ export function Opportunities() {
   return (
     <section id="opportunities" className="arq-section" aria-labelledby="opportunities-title">
       <Head id="opportunities-title" kicker="Opportunities" title="Open" italic="roles." />
-      {OPEN_ROLES.length ? null : (
+      {ROLES.length ? (
+        <ul className="arq-tiles">
+          {ROLES.map((r) => (
+            <RoleTile key={r.title} role={r} />
+          ))}
+        </ul>
+      ) : (
         <p className="arq-section__lede">All positions are currently filled. New roles will appear here as they open.</p>
       )}
-      <ul className="arq-tiles">
-        {OPEN_ROLES.map((role) => {
-          const tile = roleTile(role);
-          return <RoleTile key={tile.title} role={tile} />;
-        })}
-        <RoleTile role={UNSOLICITED_TILE} />
-      </ul>
     </section>
   );
 }
@@ -73,7 +72,7 @@ function NewsRow({ copy = false }: { copy?: boolean }) {
             )}
             <span className="arq-tile__body">
               <span className="arq-tile__meta">
-                {[shortDate(n.date), n.source, n.author].filter(Boolean).join(" · ")}
+                {[shortDate(n.date), n.source, n.author].filter(Boolean).join(" / ")}
               </span>
               <span className="arq-tile__title">{n.title}</span>
               {n.summary && <span className="arq-tile__summary">{n.summary}</span>}

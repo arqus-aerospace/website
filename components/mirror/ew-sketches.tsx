@@ -106,7 +106,7 @@ const SKETCHES: Record<SketchId, ReactNode> = {
       <Node x={160} y={154} />
       <circle cx={160} cy={150} r={3} className="sk-dot" />
       <circle cx={160} cy={150} r={3} className="sk-dot sk-red sk-drift" />
-      <text x={160} y={186} className="sk-label" textAnchor="middle">TRUE · FALSE FIX</text>
+      <text x={160} y={186} className="sk-label" textAnchor="middle">TRUE / FALSE FIX</text>
     </>
   ),
   // listening: bearings to each emitter, and the spectrum they make
@@ -163,7 +163,7 @@ const SKETCHES: Record<SketchId, ReactNode> = {
           </g>
         );
       })}
-      <text x={160} y={H - 4} className="sk-label" textAnchor="middle">8 BEAMS · 1 APERTURE</text>
+      <text x={160} y={H - 4} className="sk-label" textAnchor="middle">8 BEAMS / 1 APERTURE</text>
     </>
   ),
   // navigation satellites above; inside the footprint, their signals do not arrive
@@ -187,7 +187,7 @@ const SKETCHES: Record<SketchId, ReactNode> = {
           </g>
         );
       })}
-      <text x={170} y={H - 10} className="sk-label sk-red" textAnchor="middle">GNSS DENIED · CONTINENT SCALE</text>
+      <text x={170} y={H - 10} className="sk-label sk-red" textAnchor="middle">GNSS DENIED / CONTINENT SCALE</text>
     </>
   ),
 };

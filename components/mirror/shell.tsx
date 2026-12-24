@@ -66,7 +66,7 @@ export default function Shell({ page, nav = "light", children }: { page?: Page; 
       <Footer />
       <MotionLayer />
       <p className="mr-proto" role="note">
-        Prototype · structure after anduril.com · copy marked “Placeholder” is not final
+        Prototype / structure after anduril.com / copy marked “Placeholder” is not final
       </p>
     </div>
   );

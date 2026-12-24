@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
-import "../mirror/mirror.css";
+import "@/components/mirror/mirror.css";
 import "./mirror3.css";
 import { Preloader, Smooth } from "@/components/mirror3/motion";
 import { a } from "@/lib/mirror/content";

@@ -1,24 +1,29 @@
 "use client";
 
-// The stealth site in the /mirror grammar, kept short: the deployed site's
-// opening shot (the wide, slowly turning Earth) under Anduril-style type,
-// the backers, and a footer that is the way to reach us. The open roles are
-// a page of their own, as on the live stealth site (/roles), each Ashby role
-// with a page of its own under it. Products,
-// threats and the constellation stay behind the dot in the footer's corner.
+// The public site (app/(stealth)), in the /mirror grammar and kept short: our
+// constellation film (from Europe at night out to the whole fleet) under
+// Anduril-style type, the backers, and a footer that is the way to reach us. The open roles
+// are a page of their own, each Ashby role with a page under it; the imprint
+// and the thesis essay sit under the same bar and footer, the thesis behind a
+// quiet link in the footer's small print.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import HeroVisuals from "./hero-visuals";
 import { BACKERS } from "@/components/backers";
 import { JOBS, jobHref, type Job } from "@/lib/jobs";
 import { JobDetail, JobIndex } from "./job";
-import { FOOTER, a, r } from "@/lib/mirror/content";
+import { ImprintBody } from "./imprint";
+import Essay from "./essay";
+import { THESIS, THESIS_HERO } from "@/lib/mirror/thesis";
+import { FOOTER, a } from "@/lib/mirror/content";
 import { MotionLayer } from "./motion";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const HOME = r("stealth");
-const ROLES_PAGE = r("stealth/roles");
+// the public site's own routes (app/(stealth))
+const HOME = "/";
+const ROLES_PAGE = "/roles";
+const IMPRINT_PAGE = "/imprint";
+const THESIS_PAGE = "/thesis";
 
 function Arrow() {
   return (
@@ -29,7 +34,9 @@ function Arrow() {
 }
 
 /** The bar: transparent over the Earth, solid once the page moves on. */
-function Bar({ solidFrom = 0.6, onRoles = false }: { solidFrom?: number; onRoles?: boolean }) {
+type Section = "roles" | "thesis";
+
+function Bar({ solidFrom = 0.6, current }: { solidFrom?: number; current?: Section }) {
   const [solid, setSolid] = useState(solidFrom === 0);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > window.innerHeight * solidFrom);
@@ -45,7 +52,7 @@ function Bar({ solidFrom = 0.6, onRoles = false }: { solidFrom?: number; onRoles
           <img src={a("/assets/arqus-wordmark-white-cropped.png")} alt="" />
         </Link>
         <nav className="mr-stealth__links" aria-label="Main">
-          <Link className="mr-nav__item" href={ROLES_PAGE} aria-current={onRoles ? "page" : undefined}>
+          <Link className="mr-nav__item" href={ROLES_PAGE} aria-current={current === "roles" ? "page" : undefined}>
             Open roles
           </Link>
           <a className="mr-btn mr-btn--small" href="#contact">
@@ -75,9 +82,8 @@ function Footer() {
         <div className="mr-footer__small">
           <span>{FOOTER.copyright}</span>
           <span>
-            <a href={a("/imprint")}>Imprint</a>
-            {/* the way in, as on the live stealth page */}
-            <Link className="mr-stealth__secret" href={r()} aria-label="Enter" />
+            <Link href={THESIS_PAGE}>Thesis</Link>
+            <Link href={IMPRINT_PAGE}>Imprint</Link>
           </span>
         </div>
       </div>
@@ -85,10 +91,10 @@ function Footer() {
   );
 }
 
-function Frame({ solidFrom, onRoles, children }: { solidFrom?: number; onRoles?: boolean; children: React.ReactNode }) {
+function Frame({ solidFrom, current, children }: { solidFrom?: number; current?: Section; children: React.ReactNode }) {
   return (
     <div className="mr-root mr-stealth">
-      <Bar solidFrom={solidFrom} onRoles={onRoles} />
+      <Bar solidFrom={solidFrom} current={current} />
       <main>{children}</main>
       <Footer />
       <MotionLayer />
@@ -96,42 +102,32 @@ function Frame({ solidFrom, onRoles, children }: { solidFrom?: number; onRoles?:
   );
 }
 
-/** A HUD line in the hero corner (the theatre keeps its own clock bottom right). */
-function Readout() {
-  return (
-    <dl className="mr-stealth__readout" aria-hidden="true">
-      <div>
-        <dt>Base</dt>
-        <dd>
-          Munich <i>/</i> [MUC]
-        </dd>
-      </div>
-      <div>
-        <dt>Position</dt>
-        <dd>48.1351° N · 11.5820° E</dd>
-      </div>
-    </dl>
-  );
-}
-
 export default function Stealth() {
   return (
     <Frame>
-      {/* the Earth: one still, in one of the prototype visuals (?hero=) */}
+      {/* our constellation: the zoom-out from Europe at night (Quasar Renders, Dec 2026) */}
       <section className="mr-hero mr-stealth__hero" data-tone="black" aria-label="Arqus Aerospace">
-        <HeroVisuals />
+        <div className="mr-fill mr-herovis">
+          <video
+            className="mr-fill"
+            src={a("/assets/mirror/constellation-hero.mp4")}
+            poster={a("/assets/mirror/constellation-hero-poster.jpg")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        </div>
         <div className="mr-hero__scrim mr-stealth__scrim" />
         <div className="mr-hero__copy mr-wrap">
-          <span className="mr-decal">
-            Arqus Aerospace <i>/</i> [ARQ]
-          </span>
           <h1 className="mr-display mr-display--xl mr-stealth__title">
-            <span className="mr-line">Building the</span>
-            <span className="mr-line">space arsenal</span>
+            <span className="mr-line">Protecting the</span>
+            <span className="mr-line">ultimate high ground</span>
           </h1>
-          <p className="mr-lede">Europe&rsquo;s guardian in orbit. More soon.</p>
+          <p className="mr-lede">Europe&rsquo;s guardian in orbit</p>
         </div>
-        <Readout />
       </section>
 
       {/* who stands behind us: one tight grid */}
@@ -166,7 +162,7 @@ export default function Stealth() {
 /** The open roles on their own page, like the live /roles: the list, or word that none are open. */
 export function StealthRoles() {
   return (
-    <Frame solidFrom={0} onRoles>
+    <Frame solidFrom={0} current="roles">
       <section className="mr-band mr-pagehero mr-stealth__roleshead" data-tone="black">
         <div className="mr-wrap">
           <span className="mr-eyebrow">Opportunities</span>
@@ -185,8 +181,57 @@ export function StealthRoles() {
 /** One role, from the Ashby board (job undefined: the no-roles placeholder). */
 export function StealthJob({ job }: { job?: Job }) {
   return (
-    <Frame solidFrom={0} onRoles>
+    <Frame solidFrom={0} current="roles">
       <JobDetail job={job} back={ROLES_PAGE} />
+    </Frame>
+  );
+}
+
+/** The legal notice, under the stealth bar and footer. */
+export function StealthImprint() {
+  return (
+    <Frame solidFrom={0}>
+      <ImprintBody />
+    </Frame>
+  );
+}
+
+/** The thesis essay, under the stealth bar (transparent over its hero image) and footer. */
+export function StealthThesis() {
+  return (
+    <Frame current="thesis">
+      <Essay hero={THESIS_HERO} blocks={THESIS} />
+    </Frame>
+  );
+}
+
+/** Any address we do not have: the whole constellation, turning slowly, and the way back. */
+export function StealthNotFound() {
+  return (
+    <Frame>
+      <section className="mr-hero mr-stealth__hero mr-stealth__lost" data-tone="black" aria-label="Page not found">
+        <div className="mr-fill mr-herovis">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mr-stealth__lostimg" src={a("/assets/mirror/constellation-404.jpg")} alt="" />
+        </div>
+        <div className="mr-hero__scrim mr-stealth__scrim" />
+        <div className="mr-hero__copy mr-wrap">
+          <span className="mr-eyebrow">Error 404 / Signal lost</span>
+          <h1 className="mr-display mr-display--xl mr-stealth__title">
+            <span className="mr-line">Lost</span>
+            <span className="mr-line">in orbit</span>
+          </h1>
+          <p className="mr-lede">This page drifted out of range. Everything else is where we left it.</p>
+          <div className="mr-stealth__lostlinks">
+            <Link className="mr-btn" href={HOME}>
+              Back to base <Arrow />
+            </Link>
+            <Link className="mr-btn" href={ROLES_PAGE}>
+              Open roles <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
     </Frame>
   );
 }

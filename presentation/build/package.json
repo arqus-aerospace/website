@@ -1,0 +1,15 @@
+{
+  "name": "arqus-deck-build",
+  "private": true,
+  "description": "Builds presentation/Arqus-Aerospace.pptx from the /full site: records the 3D scenes, then lays out the deck.",
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "deck": "node deck.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^3.12.0",
+    "puppeteer-core": "^23.11.1"
+  }
+}

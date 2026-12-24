@@ -59,14 +59,14 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
               <div className="m2-box m2-poster__mini">
                 <Burst />
                 <span className="m2-kick">Orbital defence</span>
-                <b>See · Decide · Act</b>
+                <b>See / Decide / Act</b>
               </div>
               <div className="m2-box m2-poster__moons">
                 <Moons />
               </div>
               <div className="m2-box m2-poster__win">
                 <Pic media={s.media} />
-                <span className="m2-poster__fig">Fig. 01 · the limb, from orbit</span>
+                <span className="m2-poster__fig">Fig. 01 / the limb, from orbit</span>
               </div>
             </div>
           </div>
@@ -80,7 +80,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             <Head n={n} kicker={s.eyebrow} />
             <div className="m2-launch__grid">
               <div className="m2-panel m2-launch__model m2-rv">
-                <span className="m2-panel__tag">Model · {s.title}</span>
+                <span className="m2-panel__tag">Model / {s.title}</span>
                 <Wire capsule />
                 <Bars label="Assembly" lit={10} />
               </div>
@@ -224,7 +224,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
                 </span>
                 <span className="m2-ticket__stub" data-r={reg(c.tone)} aria-hidden="true">
                   <span className="m2-ticket__code" />
-                  <em>ARQ · {c.label.replace(/\s/g, "")}</em>
+                  <em>ARQ / {c.label.replace(/\s/g, "")}</em>
                 </span>
               </A>
             ))}
@@ -336,10 +336,10 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             </div>
             <div className="m2-product__win">
               <Pic media={s.media} />
-              <span className="m2-rec">● Live · {s.decal.code}</span>
+              <span className="m2-rec">● Live / {s.decal.code}</span>
               <span className="m2-cross" aria-hidden="true" />
               <span className="m2-product__tc" aria-hidden="true">
-                T+00:00:00 · AZ 214.6 · EL 31.2
+                T+00:00:00 / AZ 214.6 / EL 31.2
               </span>
               {s.summary && <p className="m2-product__sum">{s.summary}</p>}
             </div>
@@ -437,7 +437,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
               </div>
               <div className="m2-box">
                 <span className="m2-kick">Station</span>
-                <b>Munich · 48.137°N</b>
+                <b>Munich / 48.137°N</b>
               </div>
               <div className="m2-box m2-poster__planet" aria-hidden="true">
                 <i />
@@ -516,7 +516,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
                   <Rings />
                   <b>{p.city}</b>
                   <span>
-                    {p.country} · {p.note}
+                    {p.country} / {p.note}
                   </span>
                 </li>
               ))}
@@ -588,7 +588,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
                 <li key={m.title} data-r={reg(m.tone)}>
                   <Stamp label={m.kind} code={pad(i + 1)} size={112} />
                   <b>{m.title}</b>
-                  <span>{m.kind} · Soon</span>
+                  <span>{m.kind} / Soon</span>
                 </li>
               ))}
             </ul>
@@ -621,7 +621,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             <Head n={n} title={s.title} kicker={s.eyebrow} />
             <div className="m2-pa__grid">
               <div className="m2-panel m2-pa__stage mr-root" data-tone="black">
-                <span className="m2-panel__tag">Scope · 4 × 4 array</span>
+                <span className="m2-panel__tag">Scope / 4 × 4 array</span>
                 <PhasedArray />
               </div>
               <ul className="m2-pa__facts m2-rv">

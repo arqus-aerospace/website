@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+// the mirror grammar (all .mr-* classes), here too so the root 404 is styled
+import "@/components/mirror/mirror.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -68,7 +70,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: `${BASE}/logo/icon.png`,
+    // the Arqus wordmark, bone on the brand black; the PNG for browsers without SVG icons
+    icon: [
+      { url: `${BASE}/logo/favicon.svg`, type: "image/svg+xml" },
+      { url: `${BASE}/logo/icon.png`, type: "image/png", sizes: "512x512" },
+    ],
     apple: `${BASE}/logo/icon.png`,
   },
 };

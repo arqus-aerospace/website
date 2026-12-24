@@ -46,7 +46,7 @@ export type JdDetailRow =
   | { term: string; kind: "formats"; formats: { name: string; detail: string }[] };
 
 export type JobDescription = {
-  /** over the title, e.g. "Opportunities · Vacancy" */
+  /** over the title, e.g. "Opportunities / Vacancy" */
   kicker: string;
   /** under the title, e.g. "Internship / Thesis / Working Student" */
   subtitle: string;

@@ -8,9 +8,9 @@ export const MECHANICAL_ENGINEER: PostedRole = {
   title: "Mechanical",
   titleAccent: "Engineer",
   team: "Mechanical lab",
-  place: "Munich · On-site",
+  place: "Munich / On-site",
   description: {
-    kicker: "Opportunities · Vacancy",
+    kicker: "Opportunities / Vacancy",
     subtitle: "Internship / Thesis / Working Student",
     applyEmail: "contact@arqusaerospace.com",
     area: "Structures and mechanisms",
@@ -20,7 +20,7 @@ export const MECHANICAL_ENGINEER: PostedRole = {
       facts: [
         { term: "Location", value: "On-site in Munich" },
         { term: "Start", value: "As soon as possible" },
-        { term: "Formats", value: "Internship · Thesis · Working student", wide: true },
+        { term: "Formats", value: "Internship / Thesis / Working student", wide: true },
         { term: "Citizenship", value: "NATO member state" },
       ],
     },
