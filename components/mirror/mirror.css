@@ -751,3 +751,4 @@
   .mr-chart__label { font-size: 20px; }
   .mr-chart__name { font-size: 21px; }
 }
+.mr-job__back { padding-block: 14px; margin-top: -14px; margin-bottom: 14px; } /* 28px below, as before */
