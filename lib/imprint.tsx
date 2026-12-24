@@ -8,7 +8,7 @@ export type ImprintBlock = { title: string; body: React.ReactNode };
 
 const contact = (
   <>
-    E-Mail: <a href="mailto:contact@arqus.space">contact@arqus.space</a>
+    E-Mail: <a href="mailto:contact@arqusaerospace.com">contact@arqusaerospace.com</a>
     <br />
     Website: <a href="https://www.arqus.space/">https://www.arqus.space/</a>
   </>
