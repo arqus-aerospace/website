@@ -44,15 +44,16 @@ export function Opportunities() {
   return (
     <section id="opportunities" className="arq-section" aria-labelledby="opportunities-title">
       <Head id="opportunities-title" kicker="Opportunities" title="Open" italic="roles." />
-      {ROLES.length ? (
-        <ul className="arq-tiles">
-          {ROLES.map((r) => (
-            <RoleTile key={r.title} role={r} />
-          ))}
-        </ul>
-      ) : (
+      {OPEN_ROLES.length ? null : (
         <p className="arq-section__lede">All positions are currently filled. New roles will appear here as they open.</p>
       )}
+      <ul className="arq-tiles">
+        {OPEN_ROLES.map((role) => {
+          const tile = roleTile(role);
+          return <RoleTile key={tile.title} role={tile} />;
+        })}
+        <RoleTile role={UNSOLICITED_TILE} />
+      </ul>
     </section>
   );
 }
