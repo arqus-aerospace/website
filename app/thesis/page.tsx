@@ -70,7 +70,7 @@ export default function ThesisPage() {
         </div>
 
         <div className="arq-thesis-page__sig">
-          <span>Arqus Aerospace · Munich · Europe</span>
+          <span>Arqus Aerospace, Munich, Europe</span>
           <span>© 2026</span>
         </div>
       </div>

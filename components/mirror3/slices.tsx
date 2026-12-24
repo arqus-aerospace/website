@@ -86,7 +86,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             Scroll
           </span>
           <div className="m3-hero__foot m3-io">
-            <Kicker>Arqus Aerospace · Orbital defence</Kicker>
+            <Kicker>Arqus Aerospace / Orbital defence</Kicker>
             <h1 className="m3-hero__title">
               <Rise text={s.title} />
             </h1>
@@ -272,7 +272,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
               ))}
             </p>
             <span className="m3-goal__code m3-label">
-              {code(n)} · {s.lines.join(" ")}
+              {code(n)} / {s.lines.join(" ")}
             </span>
           </div>
         </Scrub>
@@ -513,7 +513,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             <h1 className="m3-mega">
               <Rise text={s.title} />
             </h1>
-            <span className="m3-label m3-about__coords">48.137°N · 11.575°E · Munich</span>
+            <span className="m3-label m3-about__coords">48.137°N 11.575°E, Munich</span>
           </div>
         </section>
       );
@@ -528,7 +528,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             <p className="m3-para">
               Munich
               <br />
-              48.137°N · 11.575°E
+              48.137°N 11.575°E
             </p>
             <div className="m3-brigade__title">
               <Kicker>{s.eyebrow}</Kicker>
@@ -587,7 +587,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
                     <em>[{pad(i + 1)}]</em>
                     <b>{p.city}</b>
                     <span>
-                      {p.country} · {p.note}
+                      {p.country} / {p.note}
                     </span>
                     <i className="m3-ring" aria-hidden="true" />
                   </div>
@@ -611,7 +611,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
               <h1 className="m3-mega">
                 <Rise text={s.title} />
               </h1>
-              <span className="m3-label m3-about__coords">{NEWS.length} dispatches · latest {lead ? day(lead.date) : "—"}</span>
+              <span className="m3-label m3-about__coords">{NEWS.length} dispatches / latest {lead ? day(lead.date) : "—"}</span>
             </div>
           </section>
           {lead && (
@@ -749,7 +749,7 @@ function View({ s, n, root }: { s: Slice; n: number; root: string }) {
             </h2>
             <div className="m3-pa__grid">
               <div className="m3-pa__stage mr-root" data-tone="black">
-                <span className="m3-label m3-pa__tag">Scope · 4 × 4 array</span>
+                <span className="m3-label m3-pa__tag">Scope / 4 × 4 array</span>
                 <PhasedArray />
                 <Corners />
               </div>

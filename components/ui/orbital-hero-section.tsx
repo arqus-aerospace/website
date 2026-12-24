@@ -774,7 +774,7 @@ export function OrbitalHeroSection({
       }
 
       if (lock >= 1) {
-        const head = `TRACK ${String(idx + 1).padStart(2, "0")}/${String(list.length).padStart(2, "0")} · ${tgt.owner}`;
+        const head = `TRACK ${String(idx + 1).padStart(2, "0")}/${String(list.length).padStart(2, "0")} / ${tgt.owner}`;
         const name = tgt.name.toUpperCase();
         // Measure the full caption, not the typed part, so it never jumps.
         ctx!.font = `600 13px ${MONO}`;

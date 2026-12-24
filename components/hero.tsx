@@ -208,7 +208,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
           <section id="threats" ref={threatsRef} className="arq-panel arq-threats" aria-label="Threats">
             <div className="arq-hero__bottom arq-hero__copy">
               <span className="arq-threats__kicker">
-                The threat · {pad(idx + 1)} / {pad(SCENES.length)}
+                The threat / {pad(idx + 1)} / {pad(SCENES.length)}
               </span>
               <div key={idx} className="arq-threats__body" aria-live="polite">
                 <h2 className="arq-threats__title">{sc.trend}</h2>
@@ -235,21 +235,21 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                   →
                 </button>
               </div>
-              <p className="arq-threats__note">Placeholder copy · threat readings are illustrative</p>
+              <p className="arq-threats__note">Placeholder copy / threat readings are illustrative</p>
             </div>
           </section>
 
           {/* 3 — the close-up on one of ours */}
           <section id="sentinel" className="arq-panel" aria-label="Our spacecraft">
             <div className="arq-hero__bottom arq-hero__copy">
-              <span className="arq-threats__kicker">Arqus · Sentinel</span>
+              <span className="arq-threats__kicker">Arqus / Sentinel</span>
               <h2 className="arq-threats__title">Up close.</h2>
               <p className="arq-threats__story">
                 Placeholder. Every light you saw circling the target is one of ours: a sentinel that
                 holds station beside what it watches, sees what it does, and tells you before it
                 matters.
               </p>
-              <p className="arq-threats__note">Stand-in model · our spacecraft is not shown</p>
+              <p className="arq-threats__note">Stand-in model / our spacecraft is not shown</p>
             </div>
           </section>
 
@@ -258,7 +258,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
             {/* the rollout clock, top right, where the card sits for the threats */}
             <div className="arq-shield__clock" aria-hidden="true">
               <span className="arq-shield__kicker">
-                Deployment · {DEPLOY_FROM}–{DEPLOY_FROM + DEPLOY_SHARE.length - 1}
+                Deployment / {DEPLOY_FROM}–{DEPLOY_FROM + DEPLOY_SHARE.length - 1}
               </span>
               <span className="arq-shield__date">
                 <span ref={monthRef} className="arq-shield__month">Jan</span>
@@ -278,7 +278,7 @@ export default function Hero({ stealth = false }: { stealth?: boolean }) {
                 Placeholder. One sentinel watches one target. A constellation of them, in every
                 orbit from low Earth to geostationary, watches all of it, all of the time.
               </p>
-              <p className="arq-threats__note">Placeholder copy · rollout and constellation are illustrative</p>
+              <p className="arq-threats__note">Placeholder copy / rollout and constellation are illustrative</p>
             </div>
           </section>
         </>

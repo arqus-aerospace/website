@@ -68,7 +68,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: `${BASE}/logo/icon.png`,
+    // the Arqus wordmark, bone on the brand black; the PNG for browsers without SVG icons
+    icon: [
+      { url: `${BASE}/logo/favicon.svg`, type: "image/svg+xml" },
+      { url: `${BASE}/logo/icon.png`, type: "image/png", sizes: "512x512" },
+    ],
     apple: `${BASE}/logo/icon.png`,
   },
 };

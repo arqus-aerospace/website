@@ -137,10 +137,10 @@ export const FOOTER = {
     },
   ],
   smallPrint: [
-    { text: "Imprint", href: a("/imprint") },
-    { text: "Privacy", href: a("/imprint") },
+    { text: "Imprint", href: r("imprint") },
+    { text: "Privacy", href: r("imprint") },
   ],
-  copyright: "© 2026 Arqus GmbH · Munich",
+  copyright: "© 2026 Arqus GmbH, Munich",
   email: "contact@arqusaerospace.com",
 };
 
@@ -219,7 +219,7 @@ const orbitalDefense: Page = {
   slices: [
     {
       type: "capabilityHeader",
-      eyebrow: "See · Decide · Act",
+      eyebrow: "See / Decide / Act",
       title: "Orbital Defense",
       summary:
         "Space is no longer a safe haven. Satellites now shadow, stalk and grapple one another in orbit. Arqus gives Europe the eyes to see it first, and the means to answer.",
@@ -230,7 +230,7 @@ const orbitalDefense: Page = {
       type: "capabilityRow",
       tone: "black",
       title: "Arqus Fleet",
-      decal: { label: "See · Constellation", code: "SDA" },
+      decal: { label: "See / Constellation", code: "SDA" },
       text: `${PH} The fleet across every orbit that matters to Europe, so nothing moves unseen.`,
       href: r("array"),
       media: img.europe,
@@ -241,7 +241,7 @@ const orbitalDefense: Page = {
       type: "capabilityRow",
       tone: "black",
       title: "Satellite Platform",
-      decal: { label: "See · Spacecraft", code: "SDA" },
+      decal: { label: "See / Spacecraft", code: "SDA" },
       text: `${PH} Holds station beside what it watches and tells you before it matters.`,
       href: r("fleet"),
       media: img.arrayLimb,
@@ -252,7 +252,7 @@ const orbitalDefense: Page = {
       type: "capabilityRow",
       tone: "black",
       title: "SPAC2",
-      decal: { label: "Decide · Command & control", code: "C2" },
+      decal: { label: "Decide / Command & control", code: "C2" },
       text: `${PH} Turns what the Arqus Fleet sees into one picture and one decision, early, while it is a calm one.`,
       href: r("spac2"),
       media: img.c2Response,
@@ -263,7 +263,7 @@ const orbitalDefense: Page = {
       type: "capabilityRow",
       tone: "black",
       title: "Laser",
-      decal: { label: "Act · Directed energy", code: "DEW" },
+      decal: { label: "Act / Directed energy", code: "DEW" },
       text: `${PH} A reversible, precise answer to a threat in orbit.`,
       href: r("laser"),
       media: img.laser,
@@ -274,7 +274,7 @@ const orbitalDefense: Page = {
       type: "capabilityRow",
       tone: "black",
       title: "Electronic Warfare",
-      decal: { label: "Act · Spectrum", code: "EW" },
+      decal: { label: "Act / Spectrum", code: "EW" },
       text: "A software-defined phased array that links, listens and denies across S to Ka band. No debris.",
       href: r("ew"),
       media: img.ewStill,
@@ -355,7 +355,7 @@ const fleet: Page = {
       title: "Configurations",
       variants: [
         {
-          title: "Satellite Platform · LEO",
+          title: "Satellite Platform / LEO",
           text: `${PH} Low Earth orbit.`,
           specs: [
             { label: "Orbit", value: "LEO" },
@@ -365,7 +365,7 @@ const fleet: Page = {
           ],
         },
         {
-          title: "Satellite Platform · GEO",
+          title: "Satellite Platform / GEO",
           text: `${PH} The geostationary belt.`,
           specs: [
             { label: "Orbit", value: "GEO" },
@@ -488,7 +488,7 @@ const ew: Page = {
             { label: "Mass", value: "≈ 5 kg" },
             { label: "Size", value: "≈ 50 × 50 × 20 cm" },
             { label: "Platform", value: "Hosted payload" },
-            { label: "Status", value: "Field tests · flight planned" },
+            { label: "Status", value: "Field tests / flight planned" },
           ],
         },
       ],
@@ -719,44 +719,44 @@ const renders: Page = {
   category: "company",
   nav: "dark",
   slices: [
-    { type: "pageHero", tone: "bone", eyebrow: "Temporary · Blender review", title: "The chase, in stills." },
+    { type: "pageHero", tone: "bone", eyebrow: "Temporary / Blender review", title: "The chase, in stills." },
     {
       type: "gallery",
       tone: "bone",
       note: "Look test v2 (top): Cycles stills of blender/arqus-chase/arqus_lookdev.py, after the Apollo-undocking reference. Ground: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016) and NASA Blue Marble; stars: NASA SVS. The first EEVEE pass is kept below for comparison. Click a still for full size.",
       groups: [
         {
-          title: "Film v5 · final render, 1080p",
+          title: "Film v5 / final render, 1080p",
           ratio: "16/9",
           items: [
             {
               src: a("/assets/renders/v5_film_1080p.mp4"),
-              time: "36 s · 1080p · 24 fps",
+              time: "36 s / 1080p / 24 fps",
               caption: "The full-quality render of the v4 move with the new models: ARQUS 0 (an original design, scaled up 2.3×) and a generic imaging satellite as the target (1.6×), both sharp. Cycles, 64 samples, denoised. Built by blender/arqus-chase/render_film.sh; until it has finished, this player stays empty. Internal only.",
             },
           ],
         },
         {
-          title: "Draft v4 · new hand-off from the chase to the constellation",
+          title: "Draft v4 / new hand-off from the chase to the constellation",
           ratio: "16/9",
           items: [
             {
               src: a("/assets/renders/v4_film_tiny.mp4"),
-              time: "36 s · 108p · 20 fps",
+              time: "36 s / 108p / 20 fps",
               caption: "The whole film as a tiny draft, to judge the move only. After the chase the camera cranes round behind the pair, rides along the track with the limb ahead, then climbs away in one steady pull; the craft shrink into ARQUS 0, its orbit draws once the globe is in view, then the launches. Our craft is blurred. Internal only.",
             },
           ],
         },
         {
-          title: "Look test v3 · high-fidelity model, space look",
+          title: "Look test v3 / high-fidelity model, space look",
           ratio: "16/9",
           items: [
-            { src: a("/assets/renders/v3_film_tiny.mp4"), time: "34 s · 108p · 20 fps", caption: "The whole film as a tiny draft (192 × 108, shown enlarged), to judge timing only: the chase over the Alps with our craft blurred out and the target sharp, the laser, the EW, the rise off the Earth, the far view. At this size the constellation’s rings and labels are below a pixel. Internal only." },
+            { src: a("/assets/renders/v3_film_tiny.mp4"), time: "34 s / 108p / 20 fps", caption: "The whole film as a tiny draft (192 × 108, shown enlarged), to judge timing only: the chase over the Alps with our craft blurred out and the target sharp, the laser, the EW, the rise off the Earth, the far view. At this size the constellation’s rings and labels are below a pixel. Internal only." },
             { src: a("/assets/renders/v3_hero.jpg"), time: "3.6 s", caption: "The laser moment with a detailed stand-in model (NASA’s Aquarius/SAC-D, from NASA 3D Resources, re-surfaced: crinkled gold and silver foil, kapton, anodised metal, glassy cells) carrying our turret and Pulse panel. Filmic, sun at 100, two glares, lens dispersion, a blue/orange grade. A stand-in for the look only: not Arqus hardware." },
           ],
         },
         {
-          title: "Look test v2 · nadir, true scale, Cycles",
+          title: "Look test v2 / nadir, true scale, Cycles",
           ratio: "16/9",
           items: [
             { src: a("/assets/renders/v2_approach.jpg"), time: "1.5 s", caption: "Straight down from 64 m: ARQUS 0 closes on the target over the Valais Alps, 700 km below." },
@@ -768,7 +768,7 @@ const renders: Page = {
           ],
         },
         {
-          title: "First pass · Desktop · 16:9",
+          title: "First pass / Desktop / 16:9",
           ratio: "16/9",
           items: [
             shot("desktop", 1.5, "ARQUS 0 closes on the target above the Earth’s limb; the target is flagged UNIDENTIFIED."),
@@ -782,7 +782,7 @@ const renders: Page = {
           ],
         },
         {
-          title: "First pass · Phone · 9:16",
+          title: "First pass / Phone / 9:16",
           ratio: "9/16",
           items: [
             shot("phone", 3.5, "Laser, seen from behind along the track."),

@@ -77,7 +77,7 @@ function place(j) {
   const city = j.address?.postalAddress?.addressLocality;
   const where = j.location || city || "";
   const how = WORKPLACE[j.workplaceType] ?? (j.isRemote ? "Remote" : "");
-  return [where, how].filter(Boolean).join(" · ");
+  return [where, how].filter(Boolean).join(" / ");
 }
 
 function toJob(j) {

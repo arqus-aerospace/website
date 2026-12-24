@@ -519,7 +519,7 @@ function ExplorerHud() {
                 <span className="st-dot" style={{ background: s.color }} />
                 <span className="st-toggle__name">{s.label}</span>
                 <span className="st-toggle__meta">
-                  {s.regime} · {shellCount(s).toLocaleString("en-US")}
+                  {s.regime} / {shellCount(s).toLocaleString("en-US")}
                 </span>
               </button>
             </li>
@@ -543,7 +543,7 @@ function ExplorerHud() {
         )}
       </div>
       <div className="st-hud__bottom">
-        <span className="st-cap">Drag to rotate · Hover to inspect · Click to pin</span>
+        <span className="st-cap">Drag to rotate / Hover to inspect / Click to pin</span>
       </div>
     </div>
   );
@@ -797,7 +797,7 @@ export function Footer() {
         </div>
         <div>
           <span className="st-cap st-cap--dim">Munich, DE</span>
-          <span className="st-cap">48.1351° N · 11.5820° E</span>
+          <span className="st-cap">48.1351° N 11.5820° E</span>
         </div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}

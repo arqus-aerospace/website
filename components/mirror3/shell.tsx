@@ -95,7 +95,7 @@ export default function Shell3({ page, children }: { page?: Page; children?: Rea
       <Observe />
       <i className="m3-grain" aria-hidden="true" />
       <p className="m3-proto" role="note">
-        Prototype · design study · copy marked “Placeholder” is not final
+        Prototype / design study / copy marked “Placeholder” is not final
       </p>
     </div>
   );

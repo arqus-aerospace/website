@@ -992,8 +992,8 @@ export function OrbitTheatre({
       }
       if (cardCaption) {
         cardCaption.textContent =
-          m.kind === "photo" ? `${m.caption} · ${m.credit}`
-          : m.kind === "model" ? "Arqus reconstruction · illustrative, not to scale"
+          m.kind === "photo" ? `${m.caption} / ${m.credit}`
+          : m.kind === "model" ? "Arqus reconstruction / illustrative, not to scale"
           : "Classified or unpublished";
       }
 
@@ -1001,7 +1001,7 @@ export function OrbitTheatre({
       if (cardClass) cardClass.textContent = sc.classification;
       if (cardMeter) cardMeter.dataset.level = String(sc.threat);
       if (cardThreat) cardThreat.textContent = THREAT_WORDS[sc.threat];
-      if (cardLaunched) cardLaunched.textContent = `${sc.launched} · ${sc.site}`;
+      if (cardLaunched) cardLaunched.textContent = `${sc.launched} / ${sc.site}`;
       if (cardNorad) cardNorad.textContent = sc.norad.some((n) => n < 0) ? "None published" : sc.norad.join(" / ");
       if (cardOrbit) {
         const lead = byNorad.get(sc.norad[0])!;
@@ -1009,10 +1009,10 @@ export function OrbitTheatre({
         const alt = altitudeKm({ x: lead.pos.x, y: -lead.pos.z, z: lead.pos.y });
         if (lead.moon) {
           const fromMoon = lead.pos.distanceTo(moonWorld) * 6378.137 - MOON_RADIUS_KM;
-          cardOrbit.textContent = `Cislunar · ${Math.round(fromMoon).toLocaleString("en-US")} km above the Moon · orbit modelled`;
+          cardOrbit.textContent = `Cislunar / ${Math.round(fromMoon).toLocaleString("en-US")} km above the Moon / orbit modelled`;
         } else {
           const regime = alt > 30000 ? "GEO" : alt > 2000 ? "MEO" : "LEO";
-          cardOrbit.textContent = `${regime} · ${Math.round(alt).toLocaleString("en-US")} km · i ${lead.orbit.set.i.toFixed(2)}°`;
+          cardOrbit.textContent = `${regime} / ${Math.round(alt).toLocaleString("en-US")} km / i ${lead.orbit.set.i.toFixed(2)}°`;
         }
       }
     }
@@ -1514,7 +1514,7 @@ export function OrbitTheatre({
       ctx.textAlign = "right";
       ctx.fillStyle = "rgba(225,224,204,0.55)";
       ctx.fillText(
-        `UTC ${stamp} · ×${Math.round(opts.current.warp)}`,
+        `UTC ${stamp} / ×${Math.round(opts.current.warp)}`,
         width - (narrow() ? 16 : 28),
         height - (narrow() ? 16 : 28),
       );
@@ -1952,8 +1952,8 @@ export function OrbitTheatre({
 
       callouts.push(
         { p: calloutAt[2], text: "UNIDENTIFIED", a: smoothT(0.8, 1.3) * (1 - smoothT(2.4, 2.8)) },
-        { p: calloutAt[0], text: "LASER · DAZZLE", a: smoothT(2.9, 3.2) * (1 - smoothT(4.4, 4.8)) },
-        { p: calloutAt[1], text: "EW · JAM", a: smoothT(4.6, 4.9) * (1 - smoothT(6.3, 6.7)) },
+        { p: calloutAt[0], text: "LASER / DAZZLE", a: smoothT(2.9, 3.2) * (1 - smoothT(4.4, 4.8)) },
+        { p: calloutAt[1], text: "EW / JAM", a: smoothT(4.6, 4.9) * (1 - smoothT(6.3, 6.7)) },
         { p: calloutAt[3], text: "ARQUS 0", a: smoothT(6.5, 6.9) * (1 - smooth(0.04, 0.2, shieldS)) },
       );
     }

@@ -15,7 +15,7 @@ export const THESIS_HERO: EssayHero = {
   kicker: "Thesis",
   title: "The high ground is moving",
   dek: "The democracies depend on orbit and cannot defend it. The industry that should build that defence does not exist yet. We are building it.",
-  meta: "Arqus Aerospace · Munich · December 2026 · 20 min read",
+  meta: "Arqus Aerospace, Munich, December 2026, 20 min read",
   img: T("altdorfer-issus-detail.jpg"),
   credit: "Albrecht Altdorfer, The Battle of Alexander at Issus (detail, retouched), 1529. Alte Pinakothek, Munich. Public domain.",
   pos: "50% 40%",
@@ -344,10 +344,6 @@ export const THESIS: EssayBlock[] = [
       { title: "Make control transferable", text: "Create the legal path for a nation to take temporary command of a spacecraft it does not own, with clear rules on authority, liability and the use of force." },
       { title: "Let us test", text: "Licence close-approach and rendezvous demonstrations in months. You cannot defend an orbit you are not allowed to practise in." },
     ],
-  },
-  {
-    k: "point",
-    text: "None of these asks needs a new technology. Each needs someone in government willing to decide, and the decades of the sanctuary have left very few people whose job is to decide quickly.",
   },
 
   // ── 08. Call to action ─────────────────────────────────────────────────────

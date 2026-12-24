@@ -206,7 +206,7 @@ export default function HalftoneWordmarkFooter({
   wordmark = "halden",
   wordmarkSrc,
   label = "Halden Studio",
-  meta = "©2026 · Oslo / Lisbon",
+  meta = "©2026, Oslo / Lisbon",
   columns = DEFAULT_COLUMNS,
   backToTop = true,
   preset = "night",

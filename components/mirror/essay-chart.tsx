@@ -102,8 +102,8 @@ function Launches() {
           ))}
           <line x1={m.l} x2={w - m.r} y1={y(0)} y2={y(0)} className="mr-chart__base" />
           {LAUNCHES.map(([yr], i) => (yr % 10 === 0 ? <text key={yr} x={x(i) + bw / 2} y={h - 6} className="mr-chart__axis" textAnchor="middle">{yr}</text> : null))}
-          <text x={x(10) + bw / 2} y={y(139) - 8} className="mr-chart__label" textAnchor="middle">139 · 1967</text>
-          <text x={x(n - 1) + bw / 2} y={y(329) - 8} className="mr-chart__label" textAnchor="end">329 · 2025</text>
+          <text x={x(10) + bw / 2} y={y(139) - 8} className="mr-chart__label" textAnchor="middle">139 / 1967</text>
+          <text x={x(n - 1) + bw / 2} y={y(329) - 8} className="mr-chart__label" textAnchor="end">329 / 2025</text>
         </svg>
       </Frame>
     </div>
@@ -153,7 +153,7 @@ function Active() {
           {hi !== null && <circle cx={x(pts[hi][0])} cy={y(pts[hi][1])} r={5} className="mr-chart__dot" />}
           <circle cx={x(last[0])} cy={y(last[1])} r={4} className="mr-chart__dot" />
           <text x={x(last[0]) + 10} y={y(last[1]) + 4} className="mr-chart__label">{fmt(last[1])}</text>
-          <text x={x(2020) - 6} y={y(2285) - 10} className="mr-chart__label" textAnchor="end">{fmt(2285)} · 2020</text>
+          <text x={x(2020) - 6} y={y(2285) - 10} className="mr-chart__label" textAnchor="end">{fmt(2285)} / 2020</text>
         </svg>
       </Frame>
     </div>

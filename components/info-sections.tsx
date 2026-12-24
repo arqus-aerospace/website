@@ -19,7 +19,7 @@ const imageSrc = (src: string) => (src.startsWith("/") ? BASE + src : src);
 export const ROLES: Role[] = JOBS.map((j) => ({
   title: j.title,
   team: j.team,
-  place: [j.place, j.type].filter(Boolean).join(" · "),
+  place: [j.place, j.type].filter(Boolean).join(" / "),
   href: jobHref(j, `${BASE}/roles`),
   action: j.descriptionHtml ? "View role →" : "Apply →",
   external: !j.descriptionHtml,
@@ -72,7 +72,7 @@ function NewsRow({ copy = false }: { copy?: boolean }) {
             )}
             <span className="arq-tile__body">
               <span className="arq-tile__meta">
-                {[shortDate(n.date), n.source, n.author].filter(Boolean).join(" · ")}
+                {[shortDate(n.date), n.source, n.author].filter(Boolean).join(" / ")}
               </span>
               <span className="arq-tile__title">{n.title}</span>
               {n.summary && <span className="arq-tile__summary">{n.summary}</span>}

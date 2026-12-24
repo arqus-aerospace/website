@@ -76,7 +76,7 @@ export function Pic({ media, className = "" }: { media: Media; className?: strin
 /** A round badge with its label running round the rim, turning slowly; the code in the middle. */
 export function Stamp({ label, code, size = 132 }: { label: string; code: string; size?: number }) {
   const id = `m2-stamp-${code.replace(/\W/g, "")}-${label.length}`;
-  const text = `${label} · ${label} · `.toUpperCase();
+  const text = `${label} / ${label} / `.toUpperCase();
   return (
     <span className="m2-stamp" style={{ width: size, height: size }} aria-label={`${label} / ${code}`}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
