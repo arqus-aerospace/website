@@ -5,7 +5,6 @@ Source: NASA Image and Video Library, https://images.nasa.gov/details/<id>
 
 orbit.mp4, orbit-poster.jpg    jsc2022m000172_Earth_in_4K_Expedition_65_Edition, 32:28-32:46, cropped, 1080p
 sunrise.mp4, sunrise-poster.jpg jsc2022m000172_Earth_in_4K_Expedition_65_Edition, 27:36-27:49, 1080p
-iss-lights.mp4, iss-lights-poster.jpg  jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition, 13:10-13:32, 1920 px
 europe-night.jpg     iss067e302248   (ISS, Expedition 67, 2022)
 med-night.jpg        iss072e000922   Night Lights Along the Mediterranean Sea (2024)
 smallsat-deploy.jpg  iss068e025794   (ISS, Expedition 68, 2022)

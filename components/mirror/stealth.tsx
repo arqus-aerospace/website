@@ -1,8 +1,8 @@
 "use client";
 
-// The public site (app/(stealth)), in the /mirror grammar and kept short: city
-// lights passing under the ISS at night (NASA, public domain) under Anduril-style
-// type, the backers, and a footer that is the way to reach us. The open roles
+// The public site (app/(stealth)), in the /mirror grammar and kept short: our
+// constellation film (from Europe at night out to the whole fleet) under
+// Anduril-style type, the backers, and a footer that is the way to reach us. The open roles
 // are a page of their own, each Ashby role with a page under it; the imprint
 // and the thesis essay sit under the same bar and footer, the thesis behind a
 // quiet link in the footer's small print.
@@ -105,13 +105,13 @@ function Frame({ solidFrom, current, children }: { solidFrom?: number; current?:
 export default function Stealth() {
   return (
     <Frame>
-      {/* the Earth at night from the ISS: public/assets/mirror/CREDITS.txt */}
+      {/* our constellation: the zoom-out from Europe at night (Quasar Renders, Dec 2026) */}
       <section className="mr-hero mr-stealth__hero" data-tone="black" aria-label="Arqus Aerospace">
         <div className="mr-fill mr-herovis">
           <video
             className="mr-fill"
-            src={a("/assets/mirror/iss-lights.mp4")}
-            poster={a("/assets/mirror/iss-lights-poster.jpg")}
+            src={a("/assets/mirror/constellation-hero.mp4")}
+            poster={a("/assets/mirror/constellation-hero-poster.jpg")}
             autoPlay
             muted
             loop

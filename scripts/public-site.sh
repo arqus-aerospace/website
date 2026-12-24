@@ -17,6 +17,6 @@ for f in public/assets/*; do
   case "$keep" in *" $(basename "$f") "*) ;; *) rm -rf "$f" ;; esac
 done
 for f in public/assets/mirror/*; do
-  case "$(basename "$f")" in iss-lights.mp4|iss-lights-poster.jpg|CREDITS.txt) ;; *) rm -rf "$f" ;; esac
+  case "$(basename "$f")" in constellation-hero.mp4|constellation-hero-poster.jpg) ;; *) rm -rf "$f" ;; esac
 done
 echo "public site: $(find app -name page.tsx | wc -l) pages, $(du -sh public | cut -f1) in public/"
