@@ -311,7 +311,7 @@ export const THESIS: EssayBlock[] = [
   },
   {
     k: "p",
-    text: "The precedent exists. In 2022 a Ukrainian foundation bought the full capability of an ICEYE radar satellite that was already in orbit, for the use of Ukraine's government. [36] Since then Poland, the Netherlands, Finland and Portugal have bought radar satellites from the same company as sovereign systems, and Poland had its system in hand less than twelve months after signing. [37] [44] Nations want capability they control, and they want it in months. A shared guardian fleet gives them that for defence, at a fraction of what it would cost each of them alone, and every nation that joins makes the fleet stronger for the others. We go into the orbits, the coverage and the handover in detail in [our study](" + BASE + "/study).",
+    text: "The precedent exists. In 2022 a Ukrainian foundation bought the full capability of an ICEYE radar satellite that was already in orbit, for the use of Ukraine's government. [36] Since then Poland, the Netherlands, Finland and Portugal have bought radar satellites from the same company as sovereign systems, and Poland had its system in hand less than twelve months after signing. [37] [44] Nations want capability they control, and they want it in months. A shared guardian fleet gives them that for defence, at a fraction of what it would cost each of them alone, and every nation that joins makes the fleet stronger for the others.",
   },
   {
     k: "point",

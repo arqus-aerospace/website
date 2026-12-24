@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono, Unbounded } from "next/font/google";
-import "../mirror/mirror.css";
+import "@/components/mirror/mirror.css";
 import "./mirror2.css";
 
 const display = Unbounded({ subsets: ["latin"], weight: ["500", "700", "900"], variable: "--m2-display", display: "swap" });

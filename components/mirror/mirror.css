@@ -686,8 +686,6 @@
 .mr-stealth__mail:hover { background-size: 100% 2px; }
 .mr-stealth__word { display: block; height: clamp(28px, 3.4vw, 52px); width: auto; opacity: 0.92; }
 .mr-stealth__footer .mr-footer__small { margin-top: clamp(28px, 3.5vw, 48px); }
-.mr-stealth__secret { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.35; align-self: center; }
-.mr-stealth__secret:hover { opacity: 1; }
 @media (max-width: 960px) {
   .mr-stealth__links .mr-nav__item, .mr-stealth__links .mr-btn--small { display: inline-flex; }
   .mr-stealth__backers .mr-backers { grid-template-columns: repeat(4, 1fr); }

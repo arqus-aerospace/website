@@ -1,11 +1,11 @@
 "use client";
 
-// The stealth site in the /mirror grammar, kept short: city lights passing
-// under the ISS at night (NASA, public domain) under Anduril-style type, the backers, and a footer that is the way to reach
-// us. The open roles are a page of their own, as on the live stealth site
-// (/roles), each Ashby role with a page of its own under it, and the imprint
-// sits under the same bar and footer, as does the thesis essay. Products, threats and the constellation
-// stay behind the dot in the footer's corner.
+// The public site (app/(stealth)), in the /mirror grammar and kept short: city
+// lights passing under the ISS at night (NASA, public domain) under Anduril-style
+// type, the backers, and a footer that is the way to reach us. The open roles
+// are a page of their own, each Ashby role with a page under it; the imprint
+// and the thesis essay sit under the same bar and footer, the thesis behind a
+// quiet link in the footer's small print.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -15,14 +15,15 @@ import { JobDetail, JobIndex } from "./job";
 import { ImprintBody } from "./imprint";
 import Essay from "./essay";
 import { THESIS, THESIS_HERO } from "@/lib/mirror/thesis";
-import { FOOTER, a, r } from "@/lib/mirror/content";
+import { FOOTER, a } from "@/lib/mirror/content";
 import { MotionLayer } from "./motion";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const HOME = r("stealth");
-const ROLES_PAGE = r("stealth/roles");
-const IMPRINT_PAGE = r("stealth/imprint");
-const THESIS_PAGE = r("stealth/thesis");
+// the public site's own routes (app/(stealth))
+const HOME = "/";
+const ROLES_PAGE = "/roles";
+const IMPRINT_PAGE = "/imprint";
+const THESIS_PAGE = "/thesis";
 
 function Arrow() {
   return (
@@ -83,8 +84,6 @@ function Footer() {
           <span>
             <Link href={THESIS_PAGE}>Thesis</Link>
             <Link href={IMPRINT_PAGE}>Imprint</Link>
-            {/* the way in, as on the live stealth page */}
-            <Link className="mr-stealth__secret" href={r()} aria-label="Enter" />
           </span>
         </div>
       </div>

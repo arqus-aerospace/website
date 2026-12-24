@@ -3,6 +3,6 @@ import { StealthImprint } from "@/components/mirror/stealth";
 
 export const metadata: Metadata = { title: "Imprint" };
 
-export default function MirrorStealthImprint() {
+export default function Imprint() {
   return <StealthImprint />;
 }

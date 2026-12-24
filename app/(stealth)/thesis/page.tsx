@@ -4,6 +4,6 @@ import { THESIS_HERO } from "@/lib/mirror/thesis";
 
 export const metadata: Metadata = { title: "Thesis", description: THESIS_HERO.dek };
 
-export default function MirrorStealthThesis() {
+export default function Thesis() {
   return <StealthThesis />;
 }

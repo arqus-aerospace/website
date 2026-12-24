@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { StealthJob } from "@/components/mirror/stealth";
 import { NO_ROLE, jobAt, jobParams } from "@/lib/jobs";
 
-// One Ashby role on the stealth prototype.
+// One Ashby role: its description mirrored here, Apply on Ashby. Out of search, like /roles.
 export const dynamicParams = false;
 export function generateStaticParams() {
   return jobParams().map((slug) => ({ slug }));
@@ -12,10 +12,14 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: jobAt((await params).slug)?.title ?? "Open roles" };
+  return {
+    title: jobAt((await params).slug)?.title ?? "Open roles",
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+    alternates: { canonical: null },
+  };
 }
 
-export default async function MirrorStealthJob({ params }: Props) {
+export default async function Role({ params }: Props) {
   const { slug } = await params;
   const job = jobAt(slug);
   if (!job && slug !== NO_ROLE) notFound();

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ARM_MOTION } from "@/components/mirror/motion";
-import "./mirror.css";
+import "@/components/mirror/mirror.css";
 
 // A structural prototype, kept out of search like /full.
 export const metadata: Metadata = {

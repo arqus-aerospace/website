@@ -76,6 +76,9 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Fetch open roles from Ashby
         run: node scripts/update-jobs.mjs
+      # only the stealth site goes live: home, open roles, imprint, thesis
+      - name: Trim to the public site
+        run: bash scripts/public-site.sh
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
         env:
