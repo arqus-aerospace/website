@@ -733,3 +733,9 @@
 .mr-imprint__list dt { display: block; margin-bottom: 8px; }
 .mr-imprint__list dd { margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.5; overflow-wrap: anywhere; }
 .mr-imprint__list a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the 404: the whole constellation, turning once every six minutes behind the copy */
+.mr-stealth__lostimg { position: absolute; left: 50%; top: 50%; width: max(120vw, 120vh * 16 / 9); height: auto; max-width: none; transform: translate(-50%, -50%); animation: mr-stealth-turn 360s linear infinite; }
+@keyframes mr-stealth-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mr-stealth__lostimg { animation: none; } }
+.mr-stealth__lostlinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 40px); }

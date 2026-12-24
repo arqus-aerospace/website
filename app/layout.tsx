@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+// the mirror grammar (all .mr-* classes), here too so the root 404 is styled
+import "@/components/mirror/mirror.css";
 
 const inter = Inter({
   subsets: ["latin"],

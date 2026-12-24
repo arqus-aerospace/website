@@ -204,3 +204,34 @@ export function StealthThesis() {
     </Frame>
   );
 }
+
+/** Any address we do not have: the whole constellation, turning slowly, and the way back. */
+export function StealthNotFound() {
+  return (
+    <Frame>
+      <section className="mr-hero mr-stealth__hero mr-stealth__lost" data-tone="black" aria-label="Page not found">
+        <div className="mr-fill mr-herovis">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mr-stealth__lostimg" src={a("/assets/mirror/constellation-404.jpg")} alt="" />
+        </div>
+        <div className="mr-hero__scrim mr-stealth__scrim" />
+        <div className="mr-hero__copy mr-wrap">
+          <span className="mr-eyebrow">Error 404 / Signal lost</span>
+          <h1 className="mr-display mr-display--xl mr-stealth__title">
+            <span className="mr-line">Lost</span>
+            <span className="mr-line">in orbit</span>
+          </h1>
+          <p className="mr-lede">This page drifted out of range. Everything else is where we left it.</p>
+          <div className="mr-stealth__lostlinks">
+            <Link className="mr-btn" href={HOME}>
+              Back to base <Arrow />
+            </Link>
+            <Link className="mr-btn" href={ROLES_PAGE}>
+              Open roles <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </Frame>
+  );
+}
