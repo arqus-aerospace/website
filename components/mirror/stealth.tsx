@@ -10,8 +10,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BACKERS } from "@/components/backers";
-import { JOBS, jobHref, type Job } from "@/lib/jobs";
-import { JobDetail, JobIndex } from "./job";
+import { JOBS, type Job } from "@/lib/jobs";
+import { JobDetail } from "./job";
+import { JobIndex } from "./job-index";
 import { ImprintBody } from "./imprint";
 import Essay from "./essay";
 import { THESIS, THESIS_HERO } from "@/lib/mirror/thesis";
@@ -171,7 +172,7 @@ export function StealthRoles() {
       </section>
       <section className="mr-band" data-tone="black" id="roles">
         <div className="mr-wrap">
-          <JobIndex jobs={JOBS} href={(j) => jobHref(j, ROLES_PAGE)} />
+          <JobIndex jobs={JOBS} base={ROLES_PAGE} />
         </div>
       </section>
     </Frame>

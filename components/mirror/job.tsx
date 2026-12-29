@@ -3,7 +3,7 @@
 // the Ashby description on sand. Apply always goes to the Ashby form.
 
 import Link from "next/link";
-import { JOB_BOARD, type Job } from "@/lib/jobs";
+import { JOB_BOARD, jobType, type Job } from "@/lib/jobs";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -42,7 +42,7 @@ export function JobDetail({ job, back }: { job?: Job; back: string }) {
   const facts = [
     ["Team", job.team],
     ["Location", job.place],
-    ["Type", job.type],
+    ["Type", jobType(job)],
     ["Pay", job.pay],
   ].filter(([, v]) => v);
 
@@ -78,39 +78,5 @@ export function JobDetail({ job, back }: { job?: Job; back: string }) {
         </div>
       </section>
     </>
-  );
-}
-
-/** The roles as a numbered index; `href` decides where each one goes. */
-export function JobIndex({ jobs, href }: { jobs: Job[]; href: (j: Job) => string }) {
-  if (!jobs.length) return <p className="mr-lede">All positions are currently filled. New roles will appear here as they open.</p>;
-  return (
-    <ul className="mr-index">
-      {jobs.map((j, i) => {
-        const to = href(j);
-        const out = /^https?:/.test(to);
-        const inner = (
-          <>
-            <span className="mr-num">{pad(i + 1)}</span>
-            <span className="mr-index__title">{j.title}</span>
-            <span className="mr-index__sub">{[j.team, j.place, j.type].filter(Boolean).join(" / ")}</span>
-            <span className="mr-arr" aria-hidden="true">
-              {out ? "↗" : "→"}
-            </span>
-          </>
-        );
-        return (
-          <li key={j.id}>
-            {out ? (
-              <a href={to} target="_blank" rel="noopener noreferrer">
-                {inner}
-              </a>
-            ) : (
-              <Link href={to}>{inner}</Link>
-            )}
-          </li>
-        );
-      })}
-    </ul>
   );
 }
