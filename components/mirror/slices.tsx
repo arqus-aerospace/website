@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { Media, Slice, Tone } from "@/lib/mirror/types";
 import { PAGES, r } from "@/lib/mirror/content";
 import news from "@/lib/news/news.json";
-import { JOBS, jobHref } from "@/lib/jobs";
+import { JOBS } from "@/lib/jobs";
 import { BACKERS } from "@/components/backers";
 import { Accordion, FilmButton, TabbedAccordion, Variations } from "./interactive";
 import ShieldBackdrop from "./shield-backdrop";
@@ -15,7 +15,7 @@ import HeroVisuals from "./hero-visuals";
 import { Sketch } from "./ew-sketches";
 import { PhasedArray } from "./phased-array";
 import Essay from "./essay";
-import { JobIndex } from "./job";
+import { JobIndex } from "./job-index";
 
 type NewsItem = { url: string; title: string; source: string; date: string; summary: string; image: string };
 const NEWS = news.items as NewsItem[];
@@ -543,7 +543,7 @@ function SliceView({ s }: { s: Slice }) {
         <Band tone={s.tone} id="roles">
           <div className="mr-wrap">
             <h2 className="mr-h2 mr-head">{s.title}</h2>
-            <JobIndex jobs={JOBS} href={(j) => jobHref(j, r("careers"))} />
+            <JobIndex jobs={JOBS} base={r("careers")} />
           </div>
         </Band>
       );

@@ -185,6 +185,25 @@
 .mr-index__title { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(22px, 2.2vw, 36px); line-height: 1; }
 .mr-index__sub { opacity: 0.7; font-size: 15px; }
 
+/* the roles list: department and job type filter, then a ruled heading per group */
+.mr-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
+.mr-filter label { flex: 0 1 260px; min-width: 0; }
+.mr-filter label > span { display: block; margin-bottom: 8px; }
+.mr-filter select {
+  display: block; width: 100%; height: 48px; padding: 0 40px 0 14px; appearance: none; cursor: pointer;
+  color: var(--fg); font: inherit; font-size: 16px; text-overflow: ellipsis;
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) no-repeat right 19px center / 6px 6px,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) no-repeat right 14px center / 6px 6px;
+}
+.mr-filter select:hover { border-color: var(--fg); }
+.mr-filter option { background: var(--bg); color: var(--fg); }
+.mr-filter button { height: 48px; padding: 0 4px; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mr-rolegroup { margin-top: clamp(48px, 5vw, 80px); }
+.mr-rolegroup + .mr-rolegroup { margin-top: clamp(72px, 8vw, 128px); }
+.mr-rolegroup .mr-h2 { margin-bottom: 24px; }
+
 /* qualities: numbered cards */
 .mr-qualities { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; }
 .mr-qualities > li { padding: 24px; min-height: clamp(220px, 22vw, 340px); display: flex; flex-direction: column; gap: 16px; }
