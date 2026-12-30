@@ -48,14 +48,15 @@ export function jobHref(job: Job, base: string) {
 export const NO_ROLE = "none";
 export const jobParams = () => (JOB_PAGES.length ? JOB_PAGES.map((j) => j.slug) : [NO_ROLE]);
 
-const THESIS = /\bthesis\b/i;
+const THESIS = /\bthes[ie]s\b/i;
 const INTERN = /\b(intern|internship|working student|werkstudent)\b/i;
 
 /**
  * The type a role is listed under. Ashby has no type for a thesis, so those
- * are filed there as Intern or even Full time: the title decides first.
+ * are filed there as Intern or even Full time: the title or the department
+ * ("Master Theses") decides first.
  */
-export const jobType = (j: Job) => (THESIS.test(j.title) ? "Master thesis" : INTERN.test(j.title) ? "Internship" : j.type);
+export const jobType = (j: Job) => (THESIS.test(`${j.title} ${j.team}`) ? "Master thesis" : INTERN.test(j.title) ? "Internship" : j.type);
 
 /** Theses and internships: listed below the other positions. */
 export const isStudentJob = (j: Job) => ["Master thesis", "Internship"].includes(jobType(j));
