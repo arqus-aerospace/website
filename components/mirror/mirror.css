@@ -738,6 +738,22 @@
 .mr-job__body strong, .mr-job__body b { font-weight: 600; }
 .mr-job__body a { text-decoration: underline; text-underline-offset: 3px; }
 .mr-job__body li p { margin: 0; }
+/* its sections fold: a native <details>, eased open where the browser can */
+.mr-fold { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.mr-fold:first-child { border-top: 1px solid var(--line); }
+.mr-fold:last-child { margin-bottom: 40px; }
+.mr-fold summary { display: grid; grid-template-columns: 48px 1fr 24px; gap: 16px; align-items: center; padding: 22px 0; cursor: pointer; list-style: none; }
+.mr-fold summary::-webkit-details-marker { display: none; }
+.mr-job__body .mr-fold h2 { margin: 0; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.25; text-transform: none; letter-spacing: normal; transition: transform 360ms var(--ease); }
+.mr-fold summary:hover h2 { transform: translateX(6px); }
+.mr-fold__icon { position: relative; width: 14px; height: 14px; justify-self: end; }
+.mr-fold__icon::before, .mr-fold__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 420ms var(--ease); }
+.mr-fold:not([open]) .mr-fold__icon::after { transform: rotate(90deg); }
+.mr-fold__body { padding: 0 0 20px 64px; }
+@media (max-width: 640px) { .mr-fold summary { grid-template-columns: 24px 1fr 24px; } .mr-fold__body { padding-left: 0; } }
+.mr-fold__body > :first-child { margin-top: 0; }
+.mr-fold::details-content { height: 0; overflow: clip; transition: height 420ms var(--ease), content-visibility 420ms allow-discrete; }
+.mr-fold[open]::details-content { height: auto; }
 
 /* the prototype hero: parallax still + tracking boxes (components/mirror/hero-visuals.tsx) */
 .mr-herovis { background: var(--mr-black); }

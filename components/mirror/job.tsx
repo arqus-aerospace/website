@@ -18,6 +18,37 @@ function Apply({ job, children }: { job: Job; children: React.ReactNode }) {
   );
 }
 
+/**
+ * The Ashby description, each h2 with what follows it a section that folds,
+ * the first one open. Text before the first h2, or a description without
+ * any, is shown as it is. The html was sanitized when it was fetched: see
+ * scripts/update-jobs.mjs.
+ */
+function Description({ html }: { html: string }) {
+  const [intro, ...sections] = html.split(/(?=<h2>)/).reduce<string[]>(
+    (all, part) => (part.startsWith("<h2>") ? [...all, part] : [all[0] + part, ...all.slice(1)]),
+    [""],
+  );
+  return (
+    <div className="mr-job__body">
+      {intro.trim() ? <div dangerouslySetInnerHTML={{ __html: intro }} /> : null}
+      {sections.map((s, i) => {
+        const end = s.indexOf("</h2>");
+        return (
+          <details key={i} className="mr-fold" open={i === 0}>
+            <summary>
+              <span className="mr-num">{pad(i + 1)}</span>
+              <h2 dangerouslySetInnerHTML={{ __html: s.slice("<h2>".length, end) }} />
+              <span className="mr-fold__icon" aria-hidden="true" />
+            </summary>
+            <div className="mr-fold__body" dangerouslySetInnerHTML={{ __html: s.slice(end + "</h2>".length) }} />
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
 /** `back` is the roles list this page came from. `job` undefined: the placeholder for no open roles. */
 export function JobDetail({ job, back }: { job?: Job; back: string }) {
   if (!job) {
@@ -71,8 +102,7 @@ export function JobDetail({ job, back }: { job?: Job; back: string }) {
         <div className="mr-wrap mr-split">
           <span className="mr-eyebrow">The role</span>
           <div>
-            {/* sanitized when it was fetched: see scripts/update-jobs.mjs */}
-            <div className="mr-job__body" dangerouslySetInnerHTML={{ __html: job.descriptionHtml }} />
+            <Description html={job.descriptionHtml} />
             <Apply job={job}>Apply for this role</Apply>
           </div>
         </div>
